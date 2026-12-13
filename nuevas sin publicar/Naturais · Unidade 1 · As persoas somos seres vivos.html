@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naturais · Unidade 1 · As persoas somos seres vivos</title>
+<style>
+:root{--bg:#eef7f0;--card:#fff;--tx:#1d2b22;--mu:#5d6b62;--ac:#1f8a4c;--acb:#dff3e6;--bd:#cfe3d6;--warn:#c0392b;--ok:#1f8a4c;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:20px;margin:24px 0 8px;color:var(--ac)}h3{font-size:17px;margin:14px 0 6px}
+p{margin:6px 0}.mu{color:var(--mu);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin:12px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:2px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit}
+.tab.on{border-color:var(--ac);background:var(--acb)}
+.sec{display:none}.sec.on{display:block}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin:4px 2px}
+button.b.alt{background:transparent;color:var(--tx);border:2px solid var(--bd)}
+button.b:disabled{opacity:.4;cursor:default}
+.chip{display:inline-block;border:2px solid var(--bd);background:#fff;border-radius:12px;padding:8px 12px;margin:4px;cursor:grab;user-select:none;font-weight:600}
+.chip.sel{border-color:var(--ac);background:var(--acb)}
+.bin{min-height:120px;border:2px dashed var(--ac);border-radius:14px;padding:8px;margin:8px 0;background:#fff}
+.bin h3{margin:2px 0 6px;text-align:center}
+.bin.over{background:var(--acb)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--ac);text-align:center;padding:0 6px;font-weight:700}
+select{font:inherit;padding:6px;border-radius:8px;border:2px solid var(--bd);background:#fff}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--warn);font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;font:inherit}
+.opt.right{border-color:var(--ok);background:#e3f6ea}.opt.wrong{border-color:var(--warn);background:#fbe7e4}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{height:74px;border-radius:12px;border:2px solid var(--bd);background:#fff;font:inherit;font-weight:700;cursor:pointer;padding:4px;font-size:14px}
+.mc.open{background:var(--acb);border-color:var(--ac)}
+.mc.done{background:#e3f6ea;border-color:var(--ok);opacity:.7}
+.step{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:8px 10px;margin:6px 0}
+.step span{flex:1}
+.big{font-size:22px;text-align:center;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>As persoas somos seres vivos</h1>
+<p class="mu">Naturais · Unidade 1 · páx. 6 · Libro <em>Que vas aprender?</em></p>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-t="teo">📖 Teoría</button>
+  <button class="tab" data-t="cla">🗂️ Seres vivos</button>
+  <button class="tab" data-t="ord">🔢 Ordenar</button>
+  <button class="tab" data-t="com">✏️ Completar</button>
+  <button class="tab" data-t="mem">🧠 Xogo</button>
+  <button class="tab" data-t="qui">✅ Test</button>
+</div>
+
+<!-- TEORÍA -->
+<section class="sec on" id="teo">
+  <div class="card">
+    <h2>1. Somos seres vivos</h2>
+    <p>Os seres vivos <b>nacen, crecen, se alimentan, se relacionan, se reproducen e morren</b>. As persoas somos seres vivos, como as plantas e os animais.</p>
+    <p>As pedras, as mesas ou a auga non son seres vivos: non crecen por si mesmas nin se reproducen.</p>
+  </div>
+  <div class="card">
+    <h2>2. Como é o noso corpo</h2>
+    <p>O noso corpo tén <b>cabeza, tronco e extremidades</b> (brazos e pernas). Dentro del hai órganos que traballan xuntos:</p>
+    <ul>
+      <li><b>Cerebro</b>: pensa e controla o corpo.</li>
+      <li><b>Corazón</b>: bombea o sangue.</li>
+      <li><b>Pulmóns</b>: collen o aire.</li>
+      <li><b>Estómago</b>: axuda a dixerir os alimentos.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>3. Crecemos e cambiamos</h2>
+    <p>Ao longo da vida pasamos por etapas: <b>bebé → nena ou neno → adolescente → persoa adulta → persoa maior</b>. Cambiamos por fóra (altura, dentes) e por dentro.</p>
+  </div>
+  <div class="card">
+    <h2>4. Temos hábitos saudables</h2>
+    <p>Para coidar a saúde propia e a das demais persoas:</p>
+    <ul>
+      <li>Lavarnos as mans antes de comer e despois de ir ao baño.</li>
+      <li>Comer froitas, verduras e legumes todos os días.</li>
+      <li>Durmir as horas necesarias.</li>
+      <li>Facer exercicio e xogar ao aire libre.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLASIFICAR (arrastrar / tocar) -->
+<section class="sec" id="cla">
+  <div class="card">
+    <h2>Arrastra cada elemento ao seu grupo</h2>
+    <p class="mu">Podes arrastrar a tarxeta ou tocala e despois tocar o grupo onde vai.</p>
+    <div id="pool"></div>
+    <div class="grid2">
+      <div class="bin" data-bin="vivo"><h3>Ser vivo</h3></div>
+      <div class="bin" data-bin="nono"><h3>Non é ser vivo</h3></div>
+    </div>
+    <p id="claMsg" class="mu"></p>
+    <button class="b alt" id="claReset">Reiniciar</button>
+  </div>
+</section>
+
+<!-- ORDENAR -->
+<section class="sec" id="ord">
+  <div class="card">
+    <h2>Ordena as etapas da vida</h2>
+    <p class="mu">Usa as frechas para pór as etapas da primeira á última.</p>
+    <div id="ordList"></div>
+    <button class="b" id="ordCheck">Comprobar</button>
+    <button class="b alt" id="ordReset">Mesturar de novo</button>
+    <p id="ordMsg" class="mu"></p>
+  </div>
+</section>
+
+<!-- COMPLETAR -->
+<section class="sec" id="com">
+  <div class="card">
+    <h2>Completa o texto</h2>
+    <p>Os seres vivos <span class="blank" data-ans="nacen">
+      <select><option value="">—</option><option>nacen</option><option>son pedras</option><option>dormen sempre</option></select></span>,
+      <span class="blank" data-ans="crecen"><select><option value="">—</option><option>crecen</option><option>se rompen</option><option>cambian de cor</option></select></span>,
+      <span class="blank" data-ans="reproducen"><select><option value="">—</option><option>se reproducen</option><option>se fan de ferro</option><option>non comen</option></select></span> e morren.</p>
+    <p>O noso <span class="blank" data-ans="corazon"><select><option value="">—</option><option>corazón</option><option>estómago</option><option>cerebro</option></select></span> bombea o sangue e os <span class="blank" data-ans="pulmons"><select><option value="">—</option><option>pulmóns</option><option>ósos</option><option>músculos</option></select></span> collen o aire.</p>
+    <p>Na infancia somos <span class="blank" data-ans="nenos"><select><option value="">—</option><option>nenos e nenas</option><option>adultos</option><option>persoas maiores</option></select></span>, e cando medramos chegamos a ser <span class="blank" data-ans="adultos"><select><option value="">—</option><option>adultos</option><option>bebés</option><option>pedras</option></select></span>.</p>
+    <button class="b" id="comCheck">Comprobar</button>
+    <button class="b alt" id="comReset">Reiniciar</button>
+    <p id="comMsg" class="mu"></p>
+  </div>
+</section>
+
+<!-- MEMORIA -->
+<section class="sec" id="mem">
+  <div class="card">
+    <h2>Xogo: une o órgano coa súa función</h2>
+    <p class="mu">Descobre dúas tarxetas e atopa o par.</p>
+    <div class="mem" id="memGrid"></div>
+    <p id="memMsg" class="big"></p>
+    <button class="b alt" id="memReset">Novo xogo</button>
+  </div>
+</section>
+
+<!-- TEST -->
+<section class="sec" id="qui">
+  <div class="card" id="quiz"></div>
+</section>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+
+  /* Pestañas */
+  $$(".tab").forEach(function(b){b.addEventListener("click",function(){
+    $$(".tab").forEach(function(x){x.classList.remove("on")});
+    $$(".sec").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");
+  })});
+
+  /* 1. Clasificar */
+  var items=[
+    ["Unha árbore","vivo"],["Un can","vivo"],["Unha pedra","nono"],["Unha mesa","nono"],
+    ["Unha flor","vivo"],["Unha persoa","vivo"],["Unha botella","nono"],["Un peixe","vivo"],
+    ["Un coche","nono"],["Unha formiga","vivo"]
+  ];
+  var sel=null;
+  function claInit(){
+    var pool=$("#pool");pool.innerHTML="";
+    $$(".bin").forEach(function(b){b.querySelectorAll(".chip").forEach(function(c){c.remove()})});
+    $("#claMsg").textContent="";sel=null;
+    shuf(items).forEach(function(it){
+      var c=document.createElement("span");c.className="chip";c.textContent=it[0];c.dataset.k=it[1];
+      c.draggable=true;
+      c.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",it[0])});
+      c.addEventListener("click",function(){
+        $$(".chip.sel").forEach(function(x){x.classList.remove("sel")});
+        sel=c;c.classList.add("sel");
+      });
+      pool.appendChild(c);
+    });
+  }
+  function claDrop(bin,chip){
+    if(!chip)return;
+    bin.appendChild(chip);chip.classList.remove("sel");
+    var ok=chip.dataset.k===bin.dataset.bin;
+    chip.style.borderColor=ok?"#1f8a4c":"#c0392b";
+    chip.dataset.done="1";
+    sel=null;
+    if(!ok){$("#claMsg").innerHTML='<span class="bad">Hmm, revisa ese elemento.</span>'}
+    else{$("#claMsg").innerHTML='<span class="ok">Ben! ✔</span>'}
+    if($("#pool").children.length===0){
+      var bad=$$(".bin .chip").filter(function(c){return c.dataset.k!==c.parentNode.dataset.bin}).length;
+      $("#claMsg").innerHTML=bad?'<span class="bad">Hai '+bad+' para revisar.</span>':'<span class="ok">Todo correcto! 🎉</span>';
+    }
+  }
+  $$(".bin").forEach(function(bin){
+    bin.addEventListener("dragover",function(e){e.preventDefault();bin.classList.add("over")});
+    bin.addEventListener("dragleave",function(){bin.classList.remove("over")});
+    bin.addEventListener("drop",function(e){
+      e.preventDefault();bin.classList.remove("over");
+      var txt=e.dataTransfer.getData("text/plain");
+      var chip=$$("#pool .chip").concat($$(".bin .chip")).filter(function(c){return c.textContent===txt})[0];
+      claDrop(bin,chip);
+    });
+    bin.addEventListener("click",function(){ if(sel) claDrop(bin,sel) });
+  });
+  $("#claReset").addEventListener("click",claInit);
+  claInit();
+
+  /* 2. Ordenar etapas */
+  var etapas=["Bebé","Nena ou neno","Adolescente","Persoa adulta","Persoa maior"];
+  var cur=[];
+  function ordRender(){
+    var box=$("#ordList");box.innerHTML="";
+    cur.forEach(function(e,i){
+      var row=document.createElement("div");row.className="step";
+      row.innerHTML='<span>'+(i+1)+'. '+e+'</span>';
+      var up=document.createElement("button");up.className="b alt";up.textContent="↑";up.disabled=i===0;
+      up.onclick=function(){var t=cur[i-1];cur[i-1]=cur[i];cur[i]=t;ordRender()};
+      var dn=document.createElement("button");dn.className="b alt";dn.textContent="↓";dn.disabled=i===cur.length-1;
+      dn.onclick=function(){var t=cur[i+1];cur[i+1]=cur[i];cur[i]=t;ordRender()};
+      row.appendChild(up);row.appendChild(dn);box.appendChild(row);
+    });
+  }
+  function ordReset(){cur=shuf(etapas);ordRender();$("#ordMsg").textContent=""}
+  $("#ordCheck").addEventListener("click",function(){
+    $("#ordMsg").innerHTML=cur.join("")===etapas.join("")?'<span class="ok">Correcto! Esa é a orde da vida. 🎉</span>':'<span class="bad">Ainda non. Tenta outra vez.</span>';
+  });
+  $("#ordReset").addEventListener("click",ordReset);
+  ordReset();
+
+  /* 3. Completar */
+  $("#comCheck").addEventListener("click",function(){
+    var sels=$$("#com .blank select"),good=0;
+    sels.forEach(function(s){
+      var ans=s.parentNode.dataset.ans;
+      var v=s.value;
+      var ok=v===({nacen:"nacen",crecen:"crecen",reproducen:"se reproducen",corazon:"corazón",pulmons:"pulmóns",nenos:"nenos e nenas",adultos:"adultos"})[ans];
+      s.style.borderColor=ok?"#1f8a4c":"#c0392b";
+      if(ok)good++;
+    });
+    $("#comMsg").innerHTML='<span class="'+(good===sels.length?"ok":"bad")+'">'+good+' de '+sels.length+' correctas</span>';
+  });
+  $("#comReset").addEventListener("click",function(){
+    $$("#com select").forEach(function(s){s.value="";s.style.borderColor=""});$("#comMsg").textContent="";
+  });
+
+  /* 4. Memoria */
+  var pares=[["Cerebro","Pensa e controla o corpo"],["Corazón","Bombea o sangue"],["Pulmóns","Collen o aire"],["Estómago","Dixire os alimentos"]];
+  var first=null,lock=false,found=0;
+  function memInit(){
+    first=null;lock=false;found=0;$("#memMsg").textContent="";
+    var cartas=[];pares.forEach(function(p,i){cartas.push({t:p[0],id:i});cartas.push({t:p[1],id:i})});
+    var g=$("#memGrid");g.innerHTML="";
+    shuf(cartas).forEach(function(c){
+      var b=document.createElement("button");b.className="mc";b.textContent="?";b.dataset.id=c.id;b.dataset.t=c.t;
+      b.onclick=function(){
+        if(lock||b.classList.contains("done")||b.classList.contains("open"))return;
+        b.textContent=c.t;b.classList.add("open");
+        if(!first){first=b;return}
+        lock=true;
+        if(first.dataset.id===b.dataset.id){
+          first.classList.remove("open");b.classList.remove("open");
+          first.classList.add("done");b.classList.add("done");
+          found++;first=null;lock=false;
+          if(found===pares.length)$("#memMsg").textContent="Moi ben! Atopaches todos os pares 🎉";
+        }else{
+          var a=first;first=null;
+          setTimeout(function(){
+            a.textContent="?";a.classList.remove("open");
+            b.textContent="?";b.classList.remove("open");lock=false;
+          },900);
+        }
+      };
+      g.appendChild(b);
+    });
+  }
+  $("#memReset").addEventListener("click",memInit);
+  memInit();
+
+  /* 5. Test */
+  var Q=[
+    {q:"Cal destes é un ser vivo?",o:["Unha árbore","Unha pedra","Unha mesa"],a:0},
+    {q:"Que órgano bombea o sangue?",o:["O corazón","Os pulmóns","O estómago"],a:0},
+    {q:"Que órgano pensa e controla o corpo?",o:["O cerebro","O corazón","O estómago"],a:0},
+    {q:"Cal é a etapa da vida despois de ser nena ou neno?",o:["Adolescente","Bebé","Persoa maior"],a:0},
+    {q:"Cal destes hábitos é saudable?",o:["Lavar as mans antes de comer","Non durmir nunca","Comer só doces"],a:0}
+  ];
+  var score=0,idx=0;
+  function quizRender(){
+    var box=$("#quiz");
+    if(idx>=Q.length){
+      box.innerHTML='<h2>Resultado</h2><p class="big">'+score+' / '+Q.length+'</p><p>'+(score>=4?"Moi ben! Dominas a unidade.":score>=2?"Vai ben. Repasa a teoría.":"Repasa a teoría e inténtao de novo.")+'</p><button class="b" id="again">Repetir</button>';
+      $("#again").onclick=function(){score=0;idx=0;quizRender()};return;
+    }
+    var q=Q[idx];
+    box.innerHTML='<p class="mu">Pregunta '+(idx+1)+' de '+Q.length+'</p><h2>'+q.q+'</h2><div id="opts"></div>';
+    shuf(q.o.map(function(t,i){return {t:t,i:i}})).forEach(function(o){
+      var b=document.createElement("button");b.className="opt";b.textContent=o.t;
+      b.onclick=function(){
+        $$("#opts .opt").forEach(function(x){x.disabled=true});
+        if(o.i===q.a){b.classList.add("right");score++}
+        else{b.classList.add("wrong");
+          $$("#opts .opt").forEach(function(x){if(x.textContent===q.o[q.a])x.classList.add("right")})}
+        setTimeout(function(){idx++;quizRender()},900);
+      };
+      $("#opts").appendChild(b);
+    });
+  }
+  quizRender();
+})();
+</script>
+</body>
+</html>

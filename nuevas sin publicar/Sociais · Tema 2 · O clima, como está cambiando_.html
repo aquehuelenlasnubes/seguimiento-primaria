@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sociais · Tema 2 · O clima, como está cambiando?</title>
+<style>
+:root { color-scheme: light; --bg:#f5fbf6; --card:#ffffff; --ink:#1d2540; --brand:#1f8a5b; --ok:#18a058; --bad:#d64545; --soft:#e3f3ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#121d18; --card:#1a2a23; --ink:#eefaf3; --brand:#4fd29a; --ok:#3ccf7e; --bad:#ff7a7a; --soft:#22382e; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121d18; --card:#1a2a23; --ink:#eefaf3; --brand:#4fd29a; --ok:#3ccf7e; --bad:#ff7a7a; --soft:#22382e; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); padding: env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px); }
+header { padding:16px 4px 8px; }
+h1 { font-size:1.4rem; margin:0; }
+h2 { font-size:1.15rem; margin:.2rem 0 .6rem; color:var(--brand); }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding:6px 0 12px; }
+.tabs button { border:0; background:var(--soft); color:var(--ink); padding:9px 12px; border-radius:999px; font-size:.9rem; cursor:pointer; white-space:nowrap; }
+.tabs button.on { background:var(--brand); color:#fff; }
+.card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+p, li { line-height:1.5; }
+.opts { display:grid; gap:8px; }
+.opt { text-align:left; border:2px solid var(--soft); background:var(--card); color:var(--ink); padding:11px 12px; border-radius:10px; font-size:.97rem; cursor:pointer; }
+.opt.ok { border-color:var(--ok); background:rgba(24,160,88,.12); }
+.opt.bad { border-color:var(--bad); background:rgba(214,69,69,.12); }
+.fb { margin-top:8px; font-weight:600; min-height:1.3em; }
+.btn { border:0; background:var(--brand); color:#fff; padding:10px 16px; border-radius:10px; font-size:.95rem; cursor:pointer; margin-top:10px; }
+.score { font-weight:700; color:var(--brand); }
+.hidden { display:none; }
+.tag { display:inline-block; background:var(--soft); padding:2px 8px; border-radius:6px; font-size:.82rem; margin:2px; }
+.row { margin:8px 0; }
+.row p { margin:0 0 4px; }
+.row span.mark { font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tema 2 · O clima, como está cambiando?</h1>
+  <div>Puntuación: <span class="score" id="total">0</span> pts</div>
+</header>
+
+<nav class="tabs">
+  <button class="on" data-s="s1">1. Climas da Terra</button>
+  <button data-s="s2">2. España e Galicia</button>
+  <button data-s="s3">3. Cambio climático</button>
+  <button data-s="s4">Xogo final</button>
+</nav>
+
+<!-- 1. CLIMAS DA TERRA -->
+<section id="s1" class="sec">
+  <div class="card">
+    <h2>Os climas da Terra</h2>
+    <p>O <b>clima</b> é o conxunto de condicións do tempo (temperatura e precipitacións) dunha zona durante moitos anos. O <b>tempo</b> é o que fai hoxe; o clima é o que adoita facer.</p>
+    <p>Os factores que o modifican son a <b>latitude</b>, a <b>altitude</b>, a <b>proximidade ao mar</b> e as <b>correntes mariñas</b>.</p>
+    <p>Os grandes tipos de clima son:</p>
+    <ul>
+      <li><span class="tag">Cálido</span> Preto do Ecuador: moi calor e chuvioso ou seco segundo a zona.</li>
+      <li><span class="tag">Temperado</span> Entre os trópicos e os círculos polares: estacións marcadas.</li>
+      <li><span class="tag">Frío</span> Perto dos polos: temperaturas baixas todo o ano.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Relaciona: clima ou factor?</h2>
+    <div id="c1"></div>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q1"></div>
+  </div>
+</section>
+
+<!-- 2. ESPAÑA E GALICIA -->
+<section id="s2" class="sec hidden">
+  <div class="card">
+    <h2>Climas de España e Galicia</h2>
+    <p>España ten sobre todo <b>clima mediterráneo</b>: veráns secos e cálidos, invernos suaves e chuvias concentradas no outono e na primavera.</p>
+    <p>No interior aparece un <b>clima continental</b>, con maior amplitude térmica (veráns quentes, invernos fríos).</p>
+    <p>Galicia ten <b>clima oceánico</b>: temperaturas suaves, pouca diferenza entre veráns e invernos, e moitas chuvias durante todo o ano.</p>
+    <p>Nas zonas de montaña, como os Picos de Europa ou a Serra do Courel, o <b>clima de montaña</b> é máis frío e con neve no inverno.</p>
+  </div>
+  <div class="card">
+    <h2>Actividade: verdadeiro ou falso?</h2>
+    <div id="vf"></div>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q2"></div>
+  </div>
+</section>
+
+<!-- 3. CAMBIO CLIMÁTICO -->
+<section id="s3" class="sec hidden">
+  <div class="card">
+    <h2>Cambio climático</h2>
+    <p>O <b>cambio climático</b> é a alteración do clima a longo prazo. Hoxe a Terra quéntase máis rápido do normal, sobre todo pola <b>emisión de gases de efecto invernadoiro</b> (como o CO₂) xerada pola actividade humana.</p>
+    <p><b>Causas principais:</b> queima de combustibles fósiles (carbón, petróleo, gas), desforestación e xeración de residuos.</p>
+    <p><b>Consecuencias:</b> subida do nivel do mar, secas, ondas de calor, inundacións e perda de biodiversidade.</p>
+    <p><b>Que podemos facer?</b> Aforrar enerxía, usar transporte sostible (camiñar, bici, transporte público), reciclar e consumir de forma responsable.</p>
+  </div>
+  <div class="card">
+    <h2>Causa ou consecuencia?</h2>
+    <div id="cc"></div>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q3"></div>
+  </div>
+</section>
+
+<!-- 4. XOGO FINAL -->
+<section id="s4" class="sec hidden">
+  <div class="card">
+    <h2>Xogo final: que accións axudan?</h2>
+    <p>Marca só as accións que reducen o cambio climático.</p>
+    <div id="acc"></div>
+    <button class="btn" id="comproba">Comprobar</button>
+    <div class="fb" id="fbAcc"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  let total = 0;
+  const addPts = n => { total += n; document.getElementById('total').textContent = total; };
+
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.sec').forEach(s => s.classList.add('hidden'));
+    document.getElementById(b.dataset.s).classList.remove('hidden');
+  }));
+
+  function quiz(id, pregunta, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p>${pregunta}</p><div class="opts"></div><div class="fb"></div>`;
+    const cont = box.querySelector('.opts'), fb = box.querySelector('.fb');
+    opciones.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return;
+        cont.dataset.done = '1';
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Correcto! ' + explica; addPts(10); }
+        else { btn.classList.add('bad'); cont.children[correcta].classList.add('ok'); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  // Lista de items con dous botóns
+  function pares(id, items, optA, optB) {
+    const box = document.getElementById(id);
+    items.forEach(([txt, ans]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<p>${txt}</p><button class="opt" data-v="${optA[0]}">${optA[1]}</button> <button class="opt" data-v="${optB[0]}">${optB[1]}</button> <span class="mark"></span>`;
+      row.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        if (row.dataset.done) return; row.dataset.done = 1;
+        const ok = b.dataset.v === ans; b.classList.add(ok ? 'ok' : 'bad');
+        row.querySelector('.mark').textContent = ok ? ' ✔' : ' ✘';
+        if (ok) addPts(5);
+      }));
+      box.appendChild(row);
+    });
+  }
+
+  pares('c1', [
+    ['Estar a 70º de latitude norte', 'factor'],
+    ['Un clima chuvioso e fresco', 'clima'],
+    ['Altitude elevada', 'factor'],
+    ['Unha zona con temperaturas suaves todo o ano', 'clima']
+  ], ['factor', 'Factor'], ['clima', 'Clima']);
+
+  pares('vf', [
+    ['Galicia ten clima oceánico.', 'v'],
+    ['O clima mediterráneo ten invernos moi fríos e secos todo o ano.', 'f'],
+    ['No interior de España predomina o clima continental.', 'v'],
+    ['As zonas de montaña teñen temperaturas máis altas que o nivel do mar.', 'f']
+  ], ['v', 'Verdadeiro'], ['f', 'Falso']);
+
+  function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]); }
+
+  function quiz(id, pregunta, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p>${pregunta}</p><div class='opts'></div><div class='fb'></div>`;
+    const cont = box.querySelector('.opts'), fb = box.querySelector('.fb');
+    shuffle(opciones.map((o, i) => i)).forEach(i => {
+      const btn = document.createElement('button');
+      btn.className = 'opt'; btn.textContent = opciones[i];
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return; cont.dataset.done = '1';
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Correcto! ' + explica; addPts(10); }
+        else { btn.classList.add('bad'); [...cont.children].forEach(c => { if (c.textContent === opciones[correcta]) c.classList.add('ok'); }); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non. A resposta correcta é: ' + opciones[correcta] + '. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  function pares(id, items, optA, optB) {
+    const box = document.getElementById(id);
+    shuffle(items).forEach(([txt, ans]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<p>${txt}</p><div class='opts-inline'></div> <span class='mk'></span>`;
+      const wrap = row.querySelector('.opts-inline');
+      shuffle([optA, optB]).forEach(([val, label]) => {
+        const b = document.createElement('button');
+        b.className = 'opt'; b.dataset.v = val; b.textContent = label;
+        b.addEventListener('click', () => {
+          if (row.dataset.done) return; row.dataset.done = 1;
+          const ok = val === ans;
+          b.classList.add(ok ? 'ok' : 'bad');
+          if (!ok) [...wrap.children].forEach(c => { if (c.dataset.v === ans) c.classList.add('ok'); });
+          const good = ans === optA[0] ? optA[1] : optB[1];
+          row.querySelector('.mk').textContent = ok ? ' ✔' : ' ✘ A resposta correcta é: ' + good;
+          if (ok) addPts(5);
+        });
+        wrap.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  quiz('q1', 'Que factor fai que as zonas perto do mar teñan temperaturas máis suaves?',
+    ['A altitude', 'A proximidade ao mar', 'A cor do chan', 'O vento solar'], 1, 'O mar regula as temperaturas.');
+  quiz('q2', 'Que tipo de clima ten Galicia?',
+    ['Mediterráneo', 'Continental', 'Oceánico', 'Desértico'], 2, 'Galicia ten clima oceánico.');
+  quiz('q3', 'Cal é o principal gas responsable do quecemento global?',
+    ['Osíxeno', 'Nitróxeno', 'Dióxido de carbono (CO₂)', 'Helio'], 2, 'O CO₂ é o gas de efecto invernadoiro máis abundante de orixe humana.');
+
+  pares('cc', [
+    ['Queimar carbón nas centrais térmicas', 'causa'],
+    ['Subida do nivel do mar', 'consecuencia'],
+    ['Desforestación de bosques', 'causa'],
+    ['Ondas de calor máis frecuentes', 'consecuencia']
+  ], ['causa', 'Causa'], ['consecuencia', 'Consecuencia']);
+
+  // Xogo final: accións
+  const acciones = [
+    ['Ir ao colexio a pé ou en bici', true],
+    ['Deixar as luces acesas sen usar', false],
+    ['Reciclar o papel e o vidro', true],
+    ['Usar o coche para trayectos de 100 metros', false],
+    ['Aforrar auga e enerxía en casa', true],
+    ['Queimar lixo ao aire libre', false]
+  ];
+  const acc = document.getElementById('acc');
+  acciones.forEach(([txt], i) => {
+    const lab = document.createElement('label');
+    lab.style.display = 'block'; lab.style.padding = '8px 0';
+    lab.innerHTML = `<input type="checkbox" data-i="${i}"> ${txt}`;
+    acc.appendChild(lab);
+  });
+  document.getElementById('comproba').addEventListener('click', () => {
+    let ok = 0, err = 0;
+    acc.querySelectorAll('input').forEach(c => {
+      const good = acciones[+c.dataset.i][1];
+      if (c.checked === good) ok++; else err++;
+    });
+    const fb = document.getElementById('fbAcc');
+    if (err === 0) { fb.style.color = 'var(--ok)'; fb.textContent = '✔ Perfecto! Todas as respostas son correctas.'; addPts(20); }
+    else { fb.style.color = 'var(--bad)'; fb.textContent = `Acertaches ${ok} de ${acciones.length}. Revisa as que quedaron mal.`; }
+  });
+})();
+</script>
+</body>
+</html>

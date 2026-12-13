@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sociais · Tema 1 · Como é a Terra?</title>
+<style>
+:root { color-scheme: light; --bg:#f5f8ff; --card:#ffffff; --ink:#1d2540; --brand:#2f6fed; --ok:#18a058; --bad:#d64545; --soft:#e6eefc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141a2b; --card:#1d2640; --ink:#eef2ff; --brand:#6d9bff; --ok:#3ccf7e; --bad:#ff7a7a; --soft:#25304f; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141a2b; --card:#1d2640; --ink:#eef2ff; --brand:#6d9bff; --ok:#3ccf7e; --bad:#ff7a7a; --soft:#25304f; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); padding: env(safe-area-inset-top,0px) 14px env(safe-area-inset-bottom,0px); }
+header { padding:16px 4px 8px; }
+h1 { font-size:1.4rem; margin:0; }
+h2 { font-size:1.15rem; margin:.2rem 0 .6rem; color:var(--brand); }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding:6px 0 12px; }
+.tabs button { border:0; background:var(--soft); color:var(--ink); padding:9px 12px; border-radius:999px; font-size:.9rem; cursor:pointer; white-space:nowrap; }
+.tabs button.on { background:var(--brand); color:#fff; }
+.card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+p, li { line-height:1.5; }
+.opts { display:grid; gap:8px; }
+.opt { text-align:left; border:2px solid var(--soft); background:var(--card); color:var(--ink); padding:11px 12px; border-radius:10px; font-size:.97rem; cursor:pointer; }
+.opt.ok { border-color:var(--ok); background:rgba(24,160,88,.12); }
+.opt.bad { border-color:var(--bad); background:rgba(214,69,69,.12); }
+.fb { margin-top:8px; font-weight:600; min-height:1.3em; }
+.btn { border:0; background:var(--brand); color:#fff; padding:10px 16px; border-radius:10px; font-size:.95rem; cursor:pointer; margin-top:10px; }
+.score { font-weight:700; color:var(--brand); }
+.drag-list { display:flex; flex-direction:column; gap:8px; }
+.drag-item { background:var(--soft); padding:11px; border-radius:10px; cursor:grab; user-select:none; }
+.drag-item.over { outline:2px dashed var(--brand); }
+.row { margin:10px 0; }
+.row p { margin:0 0 6px; }
+.row .mk { font-weight:700; }
+.opts-inline { display:flex; flex-wrap:wrap; gap:6px; }
+.opts-inline .opt { flex:1 1 auto; text-align:center; }
+.hidden { display:none; }
+.planets { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px 0; }
+.planet { width:84px; display:flex; flex-direction:column; align-items:center; cursor:pointer; border:0; background:none; }
+.map { width:100%; max-width:420px; display:block; margin:0 auto; }
+.tag { display:inline-block; background:var(--soft); padding:2px 8px; border-radius:6px; font-size:.82rem; margin:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tema 1 · Como é a Terra?</h1>
+  <div>Puntuación: <span class="score" id="total">0</span> pts</div>
+</header>
+
+<nav class="tabs">
+  <button class="on" data-s="s0">Lectura: A Terra</button>
+  <button data-s="s1">1. Sistema solar</button>
+  <button data-s="s2">2. Terra activa</button>
+  <button data-s="s3">3. Representación</button>
+  <button data-s="s4">4. Mapas</button>
+  <button data-s="s5">Xogo final</button>
+</nav>
+
+<!-- LECTURA -->
+<section id="s0" class="sec">
+  <div class="card">
+    <h2>Lectura: A Terra</h2>
+    <p>A Terra é o planeta onde vivimos. Forma parte dun sistema planetario, o sistema solar, e é un planeta activo: o seu interior se move, a superficie cambia e a auga, o aire e os seres vivos transforman o paisaxe.</p>
+    <p>Neste tema imos ver como é o sistema solar, de que capas se compón a Terra, como se producen as catástrofes naturais, como a representamos en globos e mapas e como nos orientamos.</p>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q0"></div>
+  </div>
+</section>
+
+<!-- 1. SISTEMA SOLAR -->
+<section id="s1" class="sec hidden">
+  <div class="card">
+    <h2>O sistema solar</h2>
+    <p>O planeta Terra forma parte dun <b>sistema planetario</b>, o <b>sistema solar</b>: un conxunto de astros cunha estrela, o <b>Sol</b>, arredor da cal xiran planetas, cometas e satélites.</p>
+    <p><span class="tag">O Sol</span> É unha enorme bola de <b>gases</b> a temperatura altísima. Emite luz e calor continuamente. Parécenos máis grande e brillante ca as outras estrelas porque está máis preto da Terra.</p>
+    <p><span class="tag">Os planetas</span> Son corpos esféricos sen luz propia. Son oito: Mercurio, Venus, Terra, Marte, Xúpiter, Saturno, Urano e Neptuno. Xiran arredor do Sol nunha <b>órbita</b> con forma de elipse.</p>
+    <p><span class="tag">Outros astros</span> <b>Satélite</b>: corpo celeste sen luz que xira arredor dun planeta. <b>Cometa</b>: astro con cola que xira arredor do Sol. Entre Marte e Xúpiter está o <b>cinto de asteroides</b>.</p>
+  </div>
+  <div class="card">
+    <h2>Actividade: clasifica os astros</h2>
+    <svg viewBox='0 0 300 200' width='100%' role='img' aria-label='Sistema solar' style='max-width:380px;display:block;margin:0 auto 10px'>
+      <circle cx='150' cy='100' r='18' fill='#f5b942'/>
+      <circle cx='150' cy='100' r='40' fill='none' stroke='#7d8bb8' stroke-dasharray='3 3'/>
+      <circle cx='150' cy='100' r='62' fill='none' stroke='#7d8bb8' stroke-dasharray='3 3'/>
+      <circle cx='150' cy='100' r='86' fill='none' stroke='#7d8bb8' stroke-dasharray='3 3'/>
+      <circle cx='150' cy='100' r='110' fill='none' stroke='#7d8bb8' stroke-dasharray='3 3'/>
+      <circle cx='190' cy='100' r='4' fill='#9a8f84'/>
+      <circle cx='212' cy='100' r='5' fill='#d9a441'/>
+      <circle cx='236' cy='100' r='5' fill='#2f6fed'/>
+      <circle cx='260' cy='100' r='4' fill='#c4553a'/>
+      <text x='150' y='192' text-anchor='middle' style='fill:var(--ink);font-size:11px'>O Sol no centro e os planetas en órbita</text>
+    </svg>
+    <div id="astros"></div>
+  </div>
+  <div class="card">
+    <h2>Actividade: ordena os planetas</h2>
+    <p>Arrastra os planetas para ordenalos desde o máis próximo ao Sol ata o máis lonxe.</p>
+    <div class="drag-list" id="ordenaList"></div>
+    <button class="btn" id="checkOrden">Comprobar</button>
+    <div class="fb" id="fbOrden"></div>
+  </div>
+  <div class="card">
+    <h2>Por que hai noites e días?</h2>
+    <p>A Terra non está quieta: <b>xira sobre si mesma</b>. Tarda <b>24 horas</b> (un día) en completar unha volta. Este xiro chámase <b>movemento de rotación</b> e dá lugar aos días e ás noites: na parte onde chega a luz do Sol é de día, e na parte onde non chega é de noite.</p>
+    <div id="q1"></div>
+  </div>
+  <div class="card">
+    <h2>Por que hai estacións?</h2>
+    <p>A Terra tarda <b>365 días</b> en dar unha volta ao Sol. Este percorrido chámase <b>movemento de translación</b>. Ademais, o eixe da Terra está inclinado, así que os raios do Sol chegan con distinta inclinación ao longo do ano.</p>
+    <div id="estacions"></div>
+  </div>
+</section>
+
+<!-- 2. TERRA ACTIVA -->
+<section id="s2" class="sec hidden">
+  <div class="card">
+    <h2>A Terra, un planeta activo</h2>
+    <p>A Terra é un planeta rochoso e contén outros elementos organizados en <b>capas</b>:</p>
+    <p><span class="tag">Atmosfera</span> É a capa que contén os <b>gases</b>. O máis abundante é o nitróxeno; tamén hai osíxeno, que necesitamos para respirar. Nela prodúcense os <b>fenómenos atmosféricos</b>.</p>
+    <p><span class="tag">Hidrosfera</span> É toda a auga do planeta: océanos, mares, ríos, lagos, nubes e augas subterráneas.</p>
+    <p><span class="tag">Xeosfera</span> É a parte sólida, formada por rochas e minerais. Nela están os continentes e as illas.</p>
+  </div>
+  <div class="card">
+    <h2>A Terra por dentro</h2>
+    <p>A xeosfera estende desde a superficie ata o centro da Terra e nela distínguense tres partes:</p>
+    <p><b>Codia:</b> a parte exterior e máis estreita da xeosfera. É a terra firme, o leito dos ríos e o fondo dos mares e océanos.</p>
+    <p><b>Manto:</b> a parte intermedia. A súa temperatura é elevada e contén rochas fundidas, chamadas <b>magma</b>.</p>
+    <p><b>Núcleo:</b> chega ata o centro da Terra e é sólido. Arredor del hai rochas líquidas a moi alta temperatura.</p>
+    <svg viewBox='0 0 320 220' width='100%' role='img' aria-label='Capas da Terra' style='max-width:360px;display:block;margin:0 auto 10px'>
+      <circle cx='130' cy='110' r='95' fill='#8a5a3c'/>
+      <circle cx='130' cy='110' r='68' fill='#e89a3c'/>
+      <circle cx='130' cy='110' r='32' fill='#d64545'/>
+      <line x1='200' y1='40' x2='225' y2='40' stroke='currentColor'/>
+      <line x1='188' y1='70' x2='225' y2='110' stroke='currentColor'/>
+      <line x1='130' y1='110' x2='225' y2='180' stroke='currentColor'/>
+      <text x='230' y='44' style='fill:var(--ink);font-size:12px'>Codia</text>
+      <text x='230' y='114' style='fill:var(--ink);font-size:12px'>Manto</text>
+      <text x='230' y='184' style='fill:var(--ink);font-size:12px'>Núcleo</text>
+    </svg>
+    <div id="capas"></div>
+  </div>
+  <div class="card">
+    <h2>A actividade da Terra</h2>
+    <p>A Terra contén moita enerxía e, algunhas veces, manifestase provocando <b>catástrofes</b>.</p>
+    <p><span class="tag">Na xeosfera</span> <b>Terremoto</b>: tremor na codia terrestre, que se mide cun <b>sismógrafo</b>. <b>Erupción volcánica</b>: expulsión de magma, lava e gases polo cráter dun volcán.</p>
+    <p><span class="tag">Na atmosfera e na hidrosfera</span> <b>Furacán</b>: tormenta con chuvias e ventos moi violentos. <b>Inundación</b>: desbordamento do caudal dun río ou torrente por chuvias extremas. <b>Seca</b>: período longo sen precipitacións. <b>Incendio</b>: na natureza prodúcense por raios, pero a maioría son provocados polas persoas.</p>
+    <div id="catastrofes"></div>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q2"></div>
+    <div id="q2b"></div>
+  </div>
+</section>
+
+<!-- 3. REPRESENTACIÓN -->
+<section id="s3" class="sec hidden">
+  <div class="card">
+    <h2>Como se representa a Terra?</h2>
+    <p>A Terra, coma os demais planetas, ten forma de esfera. Por iso, a mellor maneira de representala é noutra esfera: o <b>globo terráqueo</b>.</p>
+    <p>O globo terráqueo é unha esfera que reproduce a Terra case sen distorsionar. É coma unha miniatura do planeta.</p>
+    <p><span class="tag">O ecuador</span> É a liña imaxinaria que divide a Terra en dúas metades: o <b>hemisferio norte</b> e o <b>hemisferio sur</b>.</p>
+    <p><span class="tag">Os polos</span> Son os puntos arredor dos cales xira o globo. Son dous: o <b>Polo Norte</b> e o <b>Polo Sur</b>.</p>
+    <p><span class="tag">O eixe terrestre</span> É unha liña imaxinaria que une o Polo Norte e o Polo Sur. Está un pouco inclinado.</p>
+  </div>
+  <div class="card">
+    <h2>Actividade: do globo ao mapa</h2>
+    <svg viewBox='0 0 220 220' width='100%' role='img' aria-label='Globo terráqueo' style='max-width:240px;display:block;margin:0 auto 10px'>
+      <circle cx='110' cy='110' r='90' fill='#4a9fd8' stroke='#1d2540' stroke-width='2'/>
+      <ellipse cx='110' cy='110' rx='40' ry='90' fill='none' stroke='#fff' stroke-opacity='.5'/>
+      <line x1='20' y1='110' x2='200' y2='110' stroke='#ffd166' stroke-width='3'/>
+      <line x1='110' y1='10' x2='110' y2='210' stroke='#d64545' stroke-width='2' stroke-dasharray='4 3'/>
+      <text x='118' y='22' style='fill:var(--ink);font-size:12px'>Polo Norte</text>
+      <text x='118' y='206' style='fill:var(--ink);font-size:12px'>Polo Sur</text>
+      <text x='122' y='104' style='fill:var(--ink);font-size:11px'>Ecuador</text>
+    </svg>
+    <div id="globo"></div>
+  </div>
+  <div class="card">
+    <h2>Pregunta rápida</h2>
+    <div id="q3"></div>
+    <div id="q3b"></div>
+  </div>
+</section>
+
+<!-- 4. MAPAS -->
+<section id="s4" class="sec hidden">
+  <div class="card">
+    <h2>Os mapas</h2>
+    <p>Os <b>mapas</b> son representacións planas da Terra ou dunha parte dela. Por iso existen:</p>
+    <ul>
+      <li><b>Mapamundis</b>: representan todos os continentes.</li>
+      <li><b>Mapas de países ou de rexións</b>.</li>
+      <li><b>Planos</b>: mostran as rúas dunha localidade.</li>
+    </ul>
+    <p>Ao pasar dunha forma esférica a outra plana, proxéctanse os puntos da esfera nun cilindro. Nesa proxección prodúcense <b>deformacións</b> na forma e na distancia entre os continentes.</p>
+  </div>
+  <div class="card">
+    <h2>Actividade: tipos de mapa</h2>
+    <div id="tipos"></div>
+  </div>
+  <div class="card">
+    <h2>A linguaxe dos mapas</h2>
+    <p>Para ler un mapa hai que coñecer os seus elementos:</p>
+    <ul>
+      <li><b>Orientación</b>: serve para situar os puntos cardinais no mapa.</li>
+      <li><b>Rotulación</b>: son os textos do mapa.</li>
+      <li><b>Escala</b>: indica cantas veces se reduciu o territorio.</li>
+      <li><b>Lenda</b>: explica os símbolos e as cores utilizados.</li>
+    </ul>
+    <p>Os mapas <b>físicos</b> mostran o relevo (altitude, cores); os <b>temáticos</b> informan de como se distribúe un tema no territorio (ex.: os parques nacionais).</p>
+    <div id="linguaxe"></div>
+  </div>
+  <div class="card">
+    <h2>Mapa de símbolos</h2>
+    <svg class="map" viewBox="0 0 300 200" role="img" aria-label="Mapa con símbolos">
+      <rect width="300" height="200" fill="#bfe3c0"/>
+      <path d="M40 40 L120 30 L160 70 L140 150 L60 170 L30 110 Z" fill="#e8d8a8" stroke="#8a7a4a"/>
+      <path d="M190 40 L270 60 L260 150 L200 160 Z" fill="#e8d8a8" stroke="#8a7a4a"/>
+      <circle cx="90" cy="95" r="5" fill="#d64545"/>
+      <circle cx="235" cy="115" r="5" fill="#d64545"/>
+      <path d="M180 170 Q200 180 280 175" stroke="#2f6fed" stroke-width="8" fill="none"/>
+      <text x="100" y="92" font-size="10" fill="#1d2540">Vigo</text>
+      <text x="240" y="112" font-size="10" fill="#1d2540">Madrid</text>
+      <text x="150" y="168" font-size="9" fill="#1d2540">Mar</text>
+    </svg>
+    <div id="mapq"></div>
+  </div>
+  <div class="card">
+    <h2>Para que utilizamos os mapas?</h2>
+    <p>Os mapas e os planos serven para <b>trazar itinerarios</b> e <b>localizar lugares</b>, para <b>orientarnos</b> no territorio e para desenvolver tecnoloxías de información xeográfica.</p>
+    <p>Un <b>SIX (sistema de información xeográfica)</b> é unha aplicación que combina diferente información sobre calquera punto da Terra e mostra os resultados en mapas. Úsase para avaliar o territorio afectado por unha catástrofe, decidir que servizos necesita un barrio ou localizar unha avaría na subministración de auga.</p>
+    <div id="six"></div>
+  </div>
+  <div class="card">
+    <h2>Orientarnos</h2>
+    <p>Os mapas inclúen unha <b>rosa dos ventos</b>, que representa os puntos cardinais: norte, sur, leste e oeste.</p>
+    <p><span class="tag">Polo Sol</span> O Sol sae polo leste e pon polo oeste. Ao amencer, se estendes a man dereita cara ao Sol, es mirando ao leste; o norte está na fronte, o oeste á esquerda e o sur ás costas.</p>
+    <p><span class="tag">Polas montañas</span> As ladeiras orientadas ao norte chámanse <b>avesedo</b> e teñen máis humidade e vexetación. As ladeiras orientadas ao sur chámanse <b>solleiro</b> e reciben máis horas de Sol.</p>
+    <p><span class="tag">Con aparellos</span> O <b>compás</b> ten unha agulla imantada que sempre sinala o norte. O <b>GPS</b> recibe información de satélites artificiais e indica na pantalla o lugar exacto onde nos atopamos.</p>
+    <div id="orient"></div>
+  </div>
+</section>
+
+<!-- 5. XOGO FINAL -->
+<section id="s5" class="sec hidden">
+  <div class="card">
+    <h2>Xogo final: planetas</h2>
+    <p>Toca o planeta que che pidan.</p>
+    <p id="pidePlaneta" style="font-weight:700"></p>
+    <div class="planets" id="planetas"></div>
+    <button class="btn" id="novoXogo">Nova ronda</button>
+    <div class="fb" id="fbXogo"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  let total = 0;
+  const addPts = n => { total += n; document.getElementById('total').textContent = total; };
+
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.sec').forEach(s => s.classList.add('hidden'));
+    document.getElementById(b.dataset.s).classList.remove('hidden');
+  }));
+
+  function quiz(id, pregunta, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p>${pregunta}</p><div class="opts"></div><div class="fb"></div>`;
+    const cont = box.querySelector('.opts'), fb = box.querySelector('.fb');
+    opciones.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return;
+        cont.dataset.done = '1';
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Correcto! ' + explica; addPts(10); }
+        else { btn.classList.add('bad'); cont.children[correcta].classList.add('ok'); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  function pistas(id, titulo, pistasArr, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p style='font-weight:700'>${titulo}</p><ol></ol><div class='opts'></div><button class='btn' style='background:var(--soft);color:var(--ink)'>Pedir pista (-2 pts)</button><div class='fb'></div>`;
+    const ol = box.querySelector('ol'), cont = box.querySelector('.opts'), fb = box.querySelector('.fb'), extra = box.querySelector('.btn');
+    let n = 0, pts = 10;
+    const mostra = () => { ol.innerHTML = pistasArr.slice(0, n + 1).map(t => `<li>${t}</li>`).join(''); };
+    mostra();
+    extra.addEventListener('click', () => { if (n < pistasArr.length - 1) { n++; pts -= 2; mostra(); } else { extra.disabled = true; } });
+    opciones.forEach((o, i) => {
+      const btn = document.createElement('button'); btn.className = 'opt'; btn.textContent = o;
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return; cont.dataset.done = 1; extra.disabled = true;
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Acertaches! ' + explica; addPts(Math.max(pts, 2)); }
+        else { btn.classList.add('bad'); cont.children[correcta].classList.add('ok'); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non era. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  function pares(id, items, opts) {
+    const box = document.getElementById(id);
+    items.forEach(([txt, ans]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<p>${txt}</p><div class="opts-inline"></div> <span class="mk"></span>`;
+      const wrap = row.querySelector('.opts-inline');
+      opts.forEach(([val, label]) => {
+        const b = document.createElement('button');
+        b.className = 'opt'; b.dataset.v = val; b.textContent = label;
+        b.addEventListener('click', () => {
+          if (row.dataset.done) return; row.dataset.done = 1;
+          const ok = val === ans; b.classList.add(ok ? 'ok' : 'bad');
+          row.querySelector('.mk').textContent = ok ? ' ✔' : ' ✘';
+          if (ok) addPts(5);
+        });
+        wrap.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function shuffle(a) { return a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]); }
+
+  function quiz(id, pregunta, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p>${pregunta}</p><div class='opts'></div><div class='fb'></div>`;
+    const cont = box.querySelector('.opts'), fb = box.querySelector('.fb');
+    shuffle(opciones.map((o, i) => i)).forEach(i => {
+      const btn = document.createElement('button');
+      btn.className = 'opt'; btn.textContent = opciones[i];
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return; cont.dataset.done = '1';
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Correcto! ' + explica; addPts(10); }
+        else { btn.classList.add('bad'); [...cont.children].forEach(c => { if (c.textContent === opciones[correcta]) c.classList.add('ok'); }); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non. A resposta correcta é: ' + opciones[correcta] + '. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  function pistas(id, titulo, pistasArr, opciones, correcta, explica) {
+    const box = document.getElementById(id);
+    box.innerHTML = `<p style='font-weight:700'>${titulo}</p><ol></ol><div class='opts'></div><button class='btn' style='background:var(--soft);color:var(--ink)'>Pedir pista (-2 pts)</button><div class='fb'></div>`;
+    const ol = box.querySelector('ol'), cont = box.querySelector('.opts'), fb = box.querySelector('.fb'), extra = box.querySelector('.btn');
+    let n = 0, pts = 10;
+    const mostra = () => { ol.innerHTML = pistasArr.slice(0, n + 1).map(t => `<li>${t}</li>`).join(''); };
+    mostra();
+    extra.addEventListener('click', () => { if (n < pistasArr.length - 1) { n++; pts -= 2; mostra(); } else { extra.disabled = true; } });
+    shuffle(opciones.map((o, i) => i)).forEach(i => {
+      const btn = document.createElement('button'); btn.className = 'opt'; btn.textContent = opciones[i];
+      btn.addEventListener('click', () => {
+        if (cont.dataset.done) return; cont.dataset.done = 1; extra.disabled = true;
+        if (i === correcta) { btn.classList.add('ok'); fb.style.color = 'var(--ok)'; fb.textContent = '✔ Acertaches! ' + explica; addPts(Math.max(pts, 2)); }
+        else { btn.classList.add('bad'); [...cont.children].forEach(c => { if (c.textContent === opciones[correcta]) c.classList.add('ok'); }); fb.style.color = 'var(--bad)'; fb.textContent = '✘ Non era. A resposta correcta é: ' + opciones[correcta] + '. ' + explica; }
+      });
+      cont.appendChild(btn);
+    });
+  }
+
+  function pares(id, items, opts) {
+    const box = document.getElementById(id);
+    shuffle(items).forEach(([txt, ans]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<p>${txt}</p><div class='opts-inline'></div> <span class='mk'></span>`;
+      const wrap = row.querySelector('.opts-inline');
+      shuffle(opts).forEach(([val, label]) => {
+        const b = document.createElement('button');
+        b.className = 'opt'; b.dataset.v = val; b.textContent = label;
+        b.addEventListener('click', () => {
+          if (row.dataset.done) return; row.dataset.done = 1;
+          const ok = val === ans;
+          b.classList.add(ok ? 'ok' : 'bad');
+          if (!ok) [...wrap.children].forEach(c => { if (c.dataset.v === ans) c.classList.add('ok'); });
+          row.querySelector('.mk').textContent = ok ? ' ✔' : ' ✘ A resposta correcta é: ' + opts.find(o => o[0] === ans)[1];
+          if (ok) addPts(5);
+        });
+        wrap.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  // Lectura
+  pistas('q0', 'Adiviña o planeta', ['É o terceiro planeta contando desde o Sol.', 'Nel hai vida tal como a coñecemos.', 'Ten unha soa Lúa.', 'É o noso fogar.'], ['Marte', 'Venus', 'A Terra', 'Xúpiter'], 2, 'É a Terra.');
+
+  // 1. Sistema solar
+  pares('astros', [
+    ['Corpo celeste sen luz que xira arredor dun planeta', 'satelite'],
+    ['Astro con cola que xira arredor do Sol', 'cometa'],
+    ['Corpo esférico sen luz propia que xira arredor do Sol', 'planeta'],
+    ['Enorme bola de gases que emite luz e calor', 'estrela']
+  ], [['satelite', 'Satélite'], ['cometa', 'Cometa'], ['planeta', 'Planeta'], ['estrela', 'Estrela']]);
+
+  const planetasOrde = ['Mercurio', 'Venus', 'Terra', 'Marte', 'Xúpiter', 'Saturno', 'Urano', 'Netuno'];
+  const orden = planetasOrde.slice().sort(() => Math.random() - 0.5);
+  const list = document.getElementById('ordenaList');
+  let dragEl = null;
+  function renderOrden() {
+    list.innerHTML = '';
+    orden.forEach((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'drag-item'; d.draggable = true; d.textContent = p; d.dataset.i = i;
+      d.addEventListener('dragstart', () => dragEl = i);
+      d.addEventListener('dragover', e => { e.preventDefault(); d.classList.add('over'); });
+      d.addEventListener('dragleave', () => d.classList.remove('over'));
+      d.addEventListener('drop', e => {
+        e.preventDefault(); d.classList.remove('over');
+        const from = dragEl, to = i;
+        const [m] = orden.splice(from, 1); orden.splice(to, 0, m);
+        renderOrden();
+      });
+      list.appendChild(d);
+    });
+  }
+  renderOrden();
+  document.getElementById('checkOrden').addEventListener('click', () => {
+    const fb = document.getElementById('fbOrden');
+    if (orden.join() === planetasOrde.join()) { fb.style.color = 'var(--ok)'; fb.textContent = '✔ Moi ben! Ordenástelos todos.'; addPts(20); }
+    else { const i = orden.findIndex((p, k) => p !== planetasOrde[k]); fb.style.color = 'var(--bad)'; fb.textContent = '✘ O lugar ' + (i + 1) + ' non é correcto. Revisa a posición de ' + orden[i] + '.'; }
+  });
+
+  pistas('q1', 'Que movemento é?', ['Dura 24 horas.', 'Produce os días e as noites.', 'A Terra xira sobre si mesma.'], ['Translación', 'Rotación', 'Órbita', 'Inclinación'], 1, 'É o movemento de rotación.');
+
+  pares('estacions', [
+    ['Raios moi inclinados, días curtos e frío', 'inverno'],
+    ['Raios máis perpendiculares, días longos e calor', 'verán'],
+    ['Os días alónganse e as temperaturas aumentan', 'primavera'],
+    ['Os días acurtanse e as temperaturas baixan', 'outono']
+  ], [['inverno', 'Inverno'], ['primavera', 'Primavera'], ['verán', 'Verán'], ['outono', 'Outono']]);
+
+  // 2. Terra activa
+  pares('capas', [
+    ['Parte exterior e máis estreita da xeosfera', 'codia'],
+    ['Parte intermedia, con rochas fundidas (magma)', 'manto'],
+    ['Centro sólido da Terra', 'nucleo']
+  ], [['codia', 'Codia'], ['manto', 'Manto'], ['nucleo', 'Núcleo']]);
+
+  pares('catastrofes', [
+    ['Tremor na codia terrestre', 'terremoto'],
+    ['Expulsión de magma, lava e gases por un cráter', 'erupcion'],
+    ['Tormenta con chuvias e ventos moi violentos', 'furacan'],
+    ['Desbordamento dun río por chuvias extremas', 'inundacion']
+  ], [['terremoto', 'Terremoto'], ['erupcion', 'Erupción'], ['furacan', 'Furacán'], ['inundacion', 'Inundación']]);
+
+  pistas('q2', 'Que capa é?', ['Está onde respiramos.', 'Ten nitróxeno e osíxeno.', 'Nela se forman as nubes e o vento.'], ['Hidrosfera', 'Xeosfera', 'Atmosfera', 'Codia'], 2, 'A atmosfera é a capa dos gases.');
+  quiz('q2b', 'Cal é o instrumento que mide os terremotos?',
+    ['Termómetro', 'Sismógrafo', 'Barómetro', 'Pluviómetro'], 1, 'O sismógrafo rexistra os tremores.');
+
+  // 3. Representación
+  pares('globo', [
+    ['Esfera que reproduce a Terra case sen distorsionar', 'globo'],
+    ['Plano dunha localidade, con as rúas', 'plano'],
+    ['Representa todos os continentes', 'mapamundi'],
+    ['Mostra os países dun territorio', 'mapa_pais']
+  ], [['globo', 'Globo'], ['plano', 'Plano'], ['mapamundi', 'Mapamundi'], ['mapa_pais', 'Mapa de país']]);
+
+  quiz('q3', 'Que liña imaxinaria divide a Terra en hemisferio norte e hemisferio sur?',
+    ['O meridiano', 'O ecuador', 'O eixe', 'O paralelo'], 1, 'O ecuador divide a Terra en dúas metades.');
+  quiz('q3b', 'Que nome teñen os dous puntos arredor dos cales xira o globo?',
+    ['Os continentes', 'Os polos', 'As latitudes', 'Os hemisferios'], 1, 'Os polos son o Norte e o Sur.');
+
+  // 4. Mapas
+  pares('tipos', [
+    ['Representa todos os continentes', 'mapamundi'],
+    ['Mostra as rúas dunha localidade', 'plano'],
+    ['Mostra un relevo con altitudes e cores', 'fisico'],
+    ['Mostra como se distribúen os parques nacionais', 'tematico']
+  ], [['mapamundi', 'Mapamundi'], ['plano', 'Plano'], ['fisico', 'Mapa físico'], ['tematico', 'Mapa temático']]);
+
+  pares('linguaxe', [
+    ['Serve para situar os puntos cardinais no mapa', 'orientacion'],
+    ['Son os textos do mapa', 'rotulacion'],
+    ['Indica cantas veces se reduciu o territorio', 'escala'],
+    ['Explica os símbolos e as cores', 'lenda']
+  ], [['orientacion', 'Orientación'], ['rotulacion', 'Rotulación'], ['escala', 'Escala'], ['lenda', 'Lenda']]);
+
+  pistas('mapq', 'Que representa a franxa azul?', ['Está no bordo do mapa, preto da costa.', 'É unha zona sen terra firme.', 'Pode ser auga salgada.'], ['Un río', 'O mar', 'Unha estrada', 'Unha montaña'], 1, 'A franxa azul é o mar.');
+
+  pares('six', [
+    ['Avaliar o territorio afectado por unha catástrofe', 'six'],
+    ['Localizar unha avaría na subministración de auga', 'six'],
+    ['Seguir un itinerario para chegar a un destino', 'mapa'],
+    ['Saber onde estamos con exactitude', 'gps']
+  ], [['six', 'SIX'], ['mapa', 'Mapa'], ['gps', 'GPS']]);
+
+  pares('orient', [
+    ['O Sol sae por este lado', 'leste'],
+    ['A ladeira orientada ao norte, con máis humidade', 'avesedo'],
+    ['A ladeira orientada ao sur, con máis Sol', 'solleiro'],
+    ['Aparello cunha agulla que sinala sempre o norte', 'compas']
+  ], [['leste', 'Leste'], ['avesedo', 'Avesedo'], ['solleiro', 'Solleiro'], ['compas', 'Compás']]);
+
+  // Xogo final
+  const xogo = ['Mercurio', 'Venus', 'Terra', 'Marte', 'Xúpiter', 'Saturno', 'Urano', 'Netuno'];
+  const cores = ['#9a8f84', '#d9a441', '#2f6fed', '#c4553a', '#b88a5a', '#d7c08a', '#6fc3d6', '#3b5bd6'];
+  const pl = document.getElementById('planetas');
+  let objetivo = null;
+  function ronda() {
+    pl.innerHTML = '';
+    document.getElementById('fbXogo').textContent = '';
+    objetivo = xogo[Math.floor(Math.random() * xogo.length)];
+    document.getElementById('pidePlaneta').textContent = 'Busca: ' + objetivo;
+    xogo.forEach((p, i) => {
+      const ring = i === 5 ? '<ellipse cx="40" cy="40" rx="38" ry="9" fill="none" stroke="#d7c08a" stroke-width="5" transform="rotate(-18 40 40)"/>' : '';
+      const d = document.createElement('button');
+      d.className = 'planet';
+      d.innerHTML = `<svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><defs><radialGradient id="g${i}" cx="35%" cy="35%"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="${cores[i]}"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs><circle cx="40" cy="40" r="28" fill="url(#g${i})"/>${ring}</svg><div style="font-size:.75rem;font-weight:700;color:var(--ink)">${p}</div>`;
+      d.addEventListener('click', () => {
+        const fb = document.getElementById('fbXogo');
+        if (p === objetivo) { fb.style.color = 'var(--ok)'; fb.textContent = '✔ Correcto!'; addPts(5); setTimeout(ronda, 900); }
+        else { fb.style.color = 'var(--bad)'; fb.textContent = '✘ Ese non é. Inténtao de novo.'; }
+      });
+      pl.appendChild(d);
+    });
+  }
+  document.getElementById('novoXogo').addEventListener('click', ronda);
+  ronda();
+})();
+</script>
+</body>
+</html>

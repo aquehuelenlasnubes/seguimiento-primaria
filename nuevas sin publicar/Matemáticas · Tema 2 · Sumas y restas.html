@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matemáticas · Tema 2 · Sumas y restas</title>
+<style>
+:root{
+  --paper:#F6EEDB; --ink:#2A2521; --tomato:#D9482B; --leaf:#3E7B4E; --mustard:#E9A93B; --card:#FFFBF2; --muted:#7A6E62;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#1F1B17;--ink:#F3EBDD;--tomato:#F0704F;--leaf:#7CC08A;--mustard:#F2B957;--card:#2A251F;--muted:#B5A898;color-scheme:dark}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,sans-serif;font-size:1.05rem;line-height:1.6;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)}
+h2{font-size:1.8rem}
+h3{font-size:1.3rem}
+button,input{font:inherit}
+main{max-width:760px;margin:0 auto;padding:0 1.1rem 4rem}
+
+/* Cabecera: toldo de mercado */
+.toldo{height:28px;background:repeating-linear-gradient(90deg,var(--tomato) 0 46px,var(--card) 46px 92px);border-radius:0 0 18px 18px;margin:0 -1.1rem}
+.hero{padding:2rem 0 1rem}
+.hero p{max-width:34ch;color:var(--muted);margin:0}
+
+/* Ticket de compra */
+.ticket{background:var(--card);border:2px dashed var(--ink);border-radius:6px;padding:1.2rem 1.4rem;margin:1.5rem 0;max-width:340px;transform:rotate(-1.2deg)}
+.ticket .fila{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.ticket .total{border-top:2px solid var(--ink);margin-top:.5rem;padding-top:.5rem;font-weight:800;font-family:"Fredoka",sans-serif;font-size:1.3rem}
+.ticket button{margin-top:.8rem;background:var(--leaf);color:#fff;border:0;border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+
+/* Secciones */
+section{margin-top:2.6rem}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.nav a{display:inline-block;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+
+/* Teoría con pestañas */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{background:none;border:2px solid var(--ink);border-radius:12px 12px 0 0;padding:.45rem .9rem;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.panel{background:var(--card);border-radius:14px;padding:1.2rem 1.3rem}
+.panel[hidden]{display:none}
+.caja{background:var(--paper);border-left:6px solid var(--mustard);padding:.7rem 1rem;border-radius:8px;margin:.8rem 0;font-family:"Fredoka",sans-serif;font-size:1.25rem}
+.caja b{color:var(--tomato)}
+
+/* Ejercicios */
+.ejercicio{background:var(--card);border-radius:14px;padding:1.2rem 1.3rem;margin-bottom:1.1rem}
+.ejercicio p.instruccion{color:var(--muted);margin:0 0 .8rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+.opciones button,.acciones button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;padding:.5rem .9rem;cursor:pointer;min-height:44px}
+.opciones button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.item{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.5rem 0;font-family:"Fredoka",sans-serif;font-size:1.25rem}
+.item input{width:5.5rem;padding:.4rem .5rem;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-size:1.1rem}
+.acciones{margin-top:.8rem}
+.acciones button{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.feedback{margin-top:.6rem;font-weight:700;min-height:1.5em}
+.ok{color:var(--leaf)} .mal{color:var(--tomato)}
+
+/* Juego */
+.marcador{display:flex;justify-content:space-between;align-items:center;font-family:"Fredoka",sans-serif;font-size:1.2rem;margin-bottom:.8rem}
+.pregunta{font-family:"Fredoka",sans-serif;font-size:2.2rem;text-align:center;margin:1rem 0;min-height:1.4em}
+.juego-input{display:flex;gap:.6rem;justify-content:center;align-items:center}
+.juego-input input{width:7rem;font-size:1.6rem;text-align:center;padding:.4rem;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink)}
+.resultado{text-align:center;font-size:1.3rem;margin-top:1rem}
+.estrellas{font-size:2.2rem;letter-spacing:.2rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .ticket{transition:transform .3s}
+  .ticket:hover{transform:rotate(0deg)}
+}
+</style>
+</head>
+<body>
+<div class="toldo" aria-hidden="true"></div>
+<main>
+
+<header class="hero">
+  <h1>Sumas y restas</h1>
+  <p>Tema 2. Vamos a la tienda del mercado y hacemos cuentas con los precios.</p>
+  <ul class="nav">
+    <li><a href="#teoria">Aprendemos</a></li>
+    <li><a href="#ejercicios">Practicamos</a></li>
+    <li><a href="#juego">Jugamos</a></li>
+  </ul>
+</header>
+
+<div class="ticket" id="ticket" aria-live="polite">
+  <div class="fila"><span>Manzanas</span><span>23 €</span></div>
+  <div class="fila"><span>Peras</span><span>14 €</span></div>
+  <div class="fila"><span>Naranjas</span><span>0 €</span></div>
+  <div class="total"><span>Total: <span id="total">37</span> €</span></div>
+  <button type="button" id="btn-naranjas">Añadir 12 € de naranjas</button>
+</div>
+
+<section id="teoria" aria-labelledby="t-teoria">
+  <h2 id="t-teoria">Aprendemos</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="p1" id="b1">Orden de los sumandos</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="b2" tabindex="-1">Agrupar</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="b3" tabindex="-1">Operaciones combinadas</button>
+    <button role="tab" aria-selected="false" aria-controls="p4" id="b4" tabindex="-1">Estimar</button>
+  </div>
+
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="b1">
+    <h3>Propiedad conmutativa</h3>
+    <p>Puedes cambiar el orden de los sumandos y el resultado no cambia.</p>
+    <div class="caja"><b>7 + 15</b> = <b>15 + 7</b> = 22</div>
+  </div>
+
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="b2" hidden>
+    <h3>Propiedad asociativa</h3>
+    <p>Puedes agrupar los sumandos con paréntesis de distintas formas y el resultado no cambia.</p>
+    <div class="caja">(<b>4 + 6</b>) + 9 = 4 + (<b>6 + 9</b>) = 19</div>
+  </div>
+
+  <div class="panel" id="p3" role="tabpanel" aria-labelledby="b3" hidden>
+    <h3>Operaciones combinadas</h3>
+    <p>Primero se hacen las operaciones que están entre paréntesis. Después, las sumas y restas de izquierda a derecha.</p>
+    <div class="caja">(12 + 8) − 5 = <b>20 − 5</b> = 15</div>
+  </div>
+
+  <div class="panel" id="p4" role="tabpanel" aria-labelledby="b4" hidden>
+    <h3>Estimar</h3>
+    <p>Redondeamos a la decena para saber más o menos cuánto sale. Después comprobamos con la cuenta exacta.</p>
+    <div class="caja">38 + 21 ≈ <b>40 + 20</b> = 60</div>
+  </div>
+</section>
+
+<section id="ejercicios" aria-labelledby="t-ej">
+  <h2 id="t-ej">Practicamos</h2>
+
+  <div class="ejercicio" id="e1">
+    <h3>1. ¿Conmutativa o asociativa?</h3>
+    <p class="instruccion">Elige la propiedad que se usa en cada caso.</p>
+    <div id="e1-lista"></div>
+    <div class="feedback" id="e1-fb"></div>
+  </div>
+
+  <div class="ejercicio" id="e2">
+    <h3>2. Escribe el resultado</h3>
+    <p class="instruccion">Escribe el número que falta y pulsa comprobar.</p>
+    <div id="e2-lista"></div>
+    <div class="acciones"><button type="button" data-check="e2">Comprobar</button></div>
+    <div class="feedback" id="e2-fb"></div>
+  </div>
+
+  <div class="ejercicio" id="e3">
+    <h3>3. Operaciones combinadas</h3>
+    <p class="instruccion">Resuelve primero lo que está entre paréntesis.</p>
+    <div id="e3-lista"></div>
+    <div class="acciones"><button type="button" data-check="e3">Comprobar</button></div>
+    <div class="feedback" id="e3-fb"></div>
+  </div>
+
+  <div class="ejercicio" id="e4">
+    <h3>4. Estima</h3>
+    <p class="instruccion">Elige el resultado aproximado.</p>
+    <div id="e4-lista"></div>
+    <div class="feedback" id="e4-fb"></div>
+  </div>
+</section>
+
+<section id="juego" aria-labelledby="t-juego">
+  <h2 id="t-juego">Jugamos: el mercado rápido</h2>
+  <p>Responde 8 preguntas. Pulsa Enter para comprobar cada respuesta.</p>
+  <div class="ejercicio">
+    <div class="marcador"><span>Pregunta <span id="j-num">1</span> / 8</span><span>Aciertos: <span id="j-ok">0</span></span></div>
+    <div class="pregunta" id="j-preg">¡Empezamos!</div>
+    <div class="juego-input">
+      <input type="number" id="j-resp" inputmode="numeric" aria-label="Tu respuesta">
+      <button type="button" id="j-btn" class="acciones" style="background:var(--leaf);color:#fff;border:0;border-radius:12px;padding:.6rem 1rem;cursor:pointer;min-height:44px">Comprobar</button>
+    </div>
+    <div class="feedback" id="j-fb" aria-live="polite"></div>
+    <div class="resultado" id="j-final" hidden></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* Pestañas de teoría */
+(function(){
+  const tabs=[...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>seleccionar(i));
+    t.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'){seleccionar((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus();}
+      if(e.key==='ArrowLeft'){seleccionar((i-1+tabs.length)%tabs.length);tabs[(i-1+tabs.length)%tabs.length].focus();}
+    });
+  });
+  function seleccionar(n){
+    tabs.forEach((t,i)=>{
+      const on=i===n;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+})();
+
+/* Ticket: suma en vivo */
+(function(){
+  let total=37;
+  const btn=document.getElementById('btn-naranjas');
+  btn.addEventListener('click',()=>{
+    total+=12;
+    document.getElementById('total').textContent=total;
+    btn.disabled=true;
+    btn.textContent='Naranjas añadidas';
+    document.querySelector('.ticket .fila:nth-child(3) span:last-child').textContent='12 €';
+  });
+})();
+
+/* Ejercicio 1: elegir propiedad */
+(function(){
+  const datos=[
+    {t:'4 + 9 + 6 = 4 + (9 + 6)',r:'asociativa'},
+    {t:'12 + 5 = 5 + 12',r:'conmutativa'},
+    {t:'(3 + 2) + 8 = 3 + (2 + 8)',r:'asociativa'},
+    {t:'20 + 30 = 30 + 20',r:'conmutativa'}
+  ];
+  const cont=document.getElementById('e1-lista');
+  const fb=document.getElementById('e1-fb');
+  const marcas=[];
+  datos.forEach((d,i)=>{
+    const f=document.createElement('div');
+    f.className='item';
+    f.innerHTML='<span>'+d.t+'</span>';
+    const g=document.createElement('div');
+    g.className='opciones';
+    ['conmutativa','asociativa'].forEach(op=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=op;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{
+        g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed','true');
+        marcas[i]=op;
+        comprobar();
+      });
+      g.appendChild(b);
+    });
+    f.appendChild(g);
+    cont.appendChild(f);
+  });
+  function comprobar(){
+    if(marcas.filter(Boolean).length<datos.length){fb.textContent='';return;}
+    const ok=datos.filter((d,i)=>marcas[i]===d.r).length;
+    fb.className='feedback '+(ok===datos.length?'ok':'mal');
+    fb.textContent=ok===datos.length?'¡Muy bien! Las 4 son correctas.':'Has acertado '+ok+' de '+datos.length+'. Revisa la pestaña Orden de los sumandos y Agrupar.';
+  }
+})();
+
+/* Ejercicios 2 y 3: escribir resultado */
+function ejercicioEscribir(id,datos){
+  const cont=document.getElementById(id+'-lista');
+  datos.forEach((d,i)=>{
+    const f=document.createElement('div');
+    f.className='item';
+    f.innerHTML='<span>'+d.t+' =</span><input type="number" inputmode="numeric" aria-label="Resultado de '+d.t+'" data-i="'+i+'">';
+    cont.appendChild(f);
+  });
+  document.querySelector('[data-check="'+id+'"]').addEventListener('click',()=>{
+    let ok=0;
+    cont.querySelectorAll('input').forEach(inp=>{
+      const i=+inp.dataset.i;
+      const bien=Number(inp.value)===datos[i].r;
+      inp.style.borderColor=bien?'var(--leaf)':'var(--tomato)';
+      if(bien)ok++;
+    });
+    const fb=document.getElementById(id+'-fb');
+    fb.className='feedback '+(ok===datos.length?'ok':'mal');
+    fb.textContent=ok===datos.length?'¡Todo correcto!':ok+' de '+datos.length+' correctas. Las casillas rojas se pueden volver a intentar.';
+  });
+}
+ejercicioEscribir('e2',[
+  {t:'45 + 23',r:68},{t:'80 − 35',r:45},{t:'56 + 9',r:65},{t:'100 − 40',r:60}
+]);
+ejercicioEscribir('e3',[
+  {t:'(12 + 8) − 5',r:15},{t:'30 − (10 + 7)',r:13},{t:'25 + 10 − 4',r:31}
+]);
+
+/* Ejercicio 4: estimar */
+(function(){
+  const datos=[
+    {t:'38 + 21',ops:[50,60,70],r:60},
+    {t:'79 − 32',ops:[40,50,60],r:50}
+  ];
+  const cont=document.getElementById('e4-lista');
+  const fb=document.getElementById('e4-fb');
+  datos.forEach((d)=>{
+    const f=document.createElement('div');
+    f.className='item';
+    f.innerHTML='<span>'+d.t+' ≈</span>';
+    const g=document.createElement('div');
+    g.className='opciones';
+    d.ops.forEach(v=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=v;
+      b.addEventListener('click',()=>{
+        const bien=v===d.r;
+        b.style.background=bien?'var(--leaf)':'var(--tomato)';
+        b.style.color='#fff';
+        b.disabled=true;
+        fb.className='feedback '+(bien?'ok':'mal');
+        fb.textContent=bien?'¡Eso es! Redondeando: '+d.t+' ≈ '+d.r+'.':'Prueba de nuevo. Redondea primero a la decena.';
+      });
+      g.appendChild(b);
+    });
+    f.appendChild(g);
+    cont.appendChild(f);
+  });
+})();
+
+/* Juego: mercado rápido */
+(function(){
+  const total=8;
+  let num=0, ok=0, actual=null;
+  const preg=document.getElementById('j-preg'),
+        resp=document.getElementById('j-resp'),
+        btn=document.getElementById('j-btn'),
+        fb=document.getElementById('j-fb'),
+        fin=document.getElementById('j-final');
+  function aleatorio(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+  function generar(){
+    const tipo=aleatorio(0,2);
+    const d=aleatorio(1,9)*10;
+    if(tipo===0){ // complemento a 100
+      return {q:'¿Cuánto le falta a '+d+' para 100?',r:100-d};
+    }
+    if(tipo===1){ // sumar decenas
+      const e=aleatorio(1,9-(d/10)+1)*10;
+      const a=d>90?10:d, b=Math.min(e,90-a+10);
+      return {q:a+' + '+b+' = ?',r:a+b};
+    }
+    const a=aleatorio(5,9)*10, b=aleatorio(1,4)*10;
+    return {q:a+' − '+b+' = ?',r:a-b};
+  }
+  function siguiente(){
+    num++;
+    document.getElementById('j-num').textContent=Math.min(num,total);
+    actual=generar();
+    preg.textContent=actual.q;
+    resp.value='';
+    resp.focus();
+    fb.textContent='';
+  }
+  function comprobar(){
+    if(resp.value==='')return;
+    const bien=Number(resp.value)===actual.r;
+    if(bien){ok++;document.getElementById('j-ok').textContent=ok;}
+    fb.className='feedback '+(bien?'ok':'mal');
+    fb.textContent=bien?'¡Correcto!':'La respuesta era '+actual.r+'.';
+    if(num>=total){terminar();return;}
+    setTimeout(siguiente,700);
+    btn.disabled=true;
+    setTimeout(()=>{btn.disabled=false;},700);
+  }
+  function terminar(){
+    preg.textContent='¡Fin del mercado!';
+    resp.disabled=true;btn.disabled=true;
+    const estrellas=ok>=7?3:ok>=5?2:ok>=3?1:0;
+    fin.hidden=false;
+    fin.innerHTML='Has acertado '+ok+' de '+total+'.<div class="estrellas" aria-label="'+estrellas+' estrellas">'+'★'.repeat(estrellas)+'☆'.repeat(3-estrellas)+'</div>';
+  }
+  btn.addEventListener('click',()=>{ if(num===0){siguiente();return;} comprobar(); });
+  resp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(num===0){siguiente();return;} comprobar(); } });
+})();
+</script>
+</body>
+</html>
