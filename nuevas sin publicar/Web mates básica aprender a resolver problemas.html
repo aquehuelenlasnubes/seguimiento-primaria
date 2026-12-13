@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7ff">
+  <title>La misión de los números</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202641;
+      --muted: #59627c;
+      --paper: #ffffff;
+      --page: #f3f6ff;
+      --blue: #4058d6;
+      --blue-dark: #3045b3;
+      --green: #16744b;
+      --green-bg: #e8f7ef;
+      --red: #a93131;
+      --red-bg: #fff0ee;
+      --line: #dfe5f3;
+      --shadow: 0 12px 32px rgba(39, 54, 112, .09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      background: linear-gradient(120deg, #354bc1, #6575ed);
+      color: #fff;
+      padding: 24px 18px 28px;
+    }
+    .topbar-inner, main { width: min(1050px, calc(100% - 30px)); margin: 0 auto; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .brand h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+    .brand p { margin: 8px 0 0; color: #e8eaff; }
+    .score {
+      min-width: 124px;
+      border: 1px solid rgba(255,255,255,.4);
+      background: rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 10px 15px;
+      text-align: center;
+      font-weight: 750;
+    }
+    .score strong { display: block; font-size: 1.55rem; }
+    main { padding: 22px 0 45px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab, .secondary, .primary, .choice, .operation {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 13px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 650;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .tab:hover, .secondary:hover, .choice:hover, .operation:hover { background: #f0f3ff; }
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid #ffbf47;
+      outline-offset: 2px;
+    }
+    .tab[aria-current="page"] { background: #e8ebff; border-color: #9aa6f1; color: #293ca8; }
+    .primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { background: #fff; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: clamp(18px, 4vw, 30px);
+      box-shadow: var(--shadow);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 1.9rem); }
+    h3 { margin: 20px 0 8px; }
+    .lead { margin-top: 0; color: var(--muted); }
+    .steps, .operation-grid, .match-grid { display: grid; gap: 12px; }
+    .steps { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 20px 0; }
+    .step, .operation-card {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+    .step p, .operation-card p { margin: 5px 0 0; color: var(--muted); }
+    .operation-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 14px; }
+    .example {
+      margin-top: 18px;
+      background: #f5f6ff;
+      border-left: 4px solid var(--blue);
+      padding: 15px 18px;
+      border-radius: 9px;
+    }
+    .exercise {
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcff;
+      font-size: 1.05rem;
+    }
+    .answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .answer-row label { font-weight: 650; }
+    input[type="number"] {
+      width: 145px;
+      max-width: 100%;
+      padding: 10px 12px;
+      color: var(--ink);
+      border: 1px solid #b9c3da;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .feedback { min-height: 1.6em; margin: 12px 0 0; font-weight: 650; }
+    .feedback.success { color: var(--green); }
+    .feedback.error { color: var(--red); }
+    .hint { color: #414d75; background: #eef2ff; border-radius: 9px; padding: 11px 13px; margin-top: 12px; }
+    .hidden { display: none !important; }
+    .match-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 16px; }
+    .match-column h3 { margin-top: 0; }
+    .match-card {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+    .match-card.selected { border: 2px solid var(--blue); background: #eff1ff; }
+    .match-card.matched { border-color: #8ac5a5; background: var(--green-bg); }
+    .match-card:disabled { color: var(--ink); cursor: default; }
+    .drag-card { cursor: grab; }
+    .drop-zone {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 2px dashed #c4cce0;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      background: #fbfcff;
+    }
+    .drop-zone.over { border-color: var(--blue); background: #eff1ff; }
+    .drop-zone.matched { border-style: solid; border-color: #8ac5a5; background: var(--green-bg); }
+    .drop-zone button { border: 0; background: transparent; font-size: 1.1rem; font-weight: 750; color: var(--ink); }
+    .small-note { color: var(--muted); font-size: .94rem; }
+    .progress-track { height: 9px; overflow: hidden; background: #e4e8f5; border-radius: 99px; margin: 15px 0; }
+    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #52b788, #6b7df1); transition: width .2s; }
+    footer { color: var(--muted); text-align: center; padding: 20px 10px 0; }
+    @media (max-width: 600px) {
+      .topbar-inner { align-items: flex-start; }
+      .score { min-width: 94px; padding: 8px; }
+      .toolbar { align-items: stretch; }
+      .tabs { width: 100%; }
+      .tab { flex: 1 1 30%; }
+      .toolbar > button { width: 100%; }
+      .answer-row input { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>🧭 La misión de los números</h1>
+        <p>Lee · organiza · calcula · comprueba<br>Una aventura matemática para 4.º de Primaria.</p>
+      </div>
+      <div class="score" aria-live="polite">⭐ Puntos<strong id="score">0</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <nav class="tabs" aria-label="Secciones de la misión">
+        <button class="tab" type="button" data-target="learn" aria-current="page">1. Aprende</button>
+        <button class="tab" type="button" data-target="problem">2. Problemas</button>
+        <button class="tab" type="button" data-target="complete">3. Completa</button>
+        <button class="tab" type="button" data-target="match">4. Arrastra</button>
+        <button class="tab" type="button" data-target="quick">5. Juego rápido</button>
+      </nav>
+      <button id="restartButton" class="secondary" type="button">🔄 Reiniciar misión y cambiar los datos</button>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Progreso de la misión" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <section id="learn" class="panel section active" aria-labelledby="learnTitle">
+      <h2 id="learnTitle">Piensa paso a paso</h2>
+      <p class="lead">No elijas una operación solo porque aparece una palabra conocida. Averigua qué sucede y qué pregunta el problema.</p>
+      <div class="steps">
+        <article class="step"><strong>1 · Lee</strong><p>Busca los datos importantes y la pregunta. ¿Qué sabemos y qué necesitamos averiguar?</p></article>
+        <article class="step"><strong>2 · Organiza</strong><p>Cuenta la historia con tus palabras. Si pasan varias cosas, ordénalas en el tiempo.</p></article>
+        <article class="step"><strong>3 · Elige</strong><p>Decide qué operación representa cada cambio de la historia.</p></article>
+        <article class="step"><strong>4 · Calcula y comprueba</strong><p>Resuelve una operación cada vez y piensa si la respuesta tiene sentido.</p></article>
+      </div>
+      <h3>¿Qué operación puede ayudar?</h3>
+      <div class="operation-grid">
+        <article class="operation-card"><strong>➕ Suma</strong><p>Unir cantidades o añadir algo.</p></article>
+        <article class="operation-card"><strong>➖ Resta</strong><p>Quitar, averiguar cuánto queda o comparar.</p></article>
+        <article class="operation-card"><strong>✖️ Multiplicación</strong><p>Contar grupos iguales de una vez.</p></article>
+        <article class="operation-card"><strong>➗ División</strong><p>Repartir en partes iguales o averiguar cuántos grupos caben.</p></article>
+      </div>
+      <div class="example">
+        <strong>Ejemplo guiado</strong>
+        <p>Hay 4 cajas con 6 lápices en cada una. Después se añaden 3 lápices sueltos. ¿Cuántos lápices hay?</p>
+        <p>Primero contamos los grupos: 4 × 6 = 24. Después añadimos los lápices sueltos: 24 + 3 = 27.</p>
+        <p><strong>Respuesta:</strong> hay 27 lápices. La multiplicación cuenta los grupos y la suma incorpora los lápices sueltos.</p>
+      </div>
+    </section>
+
+    <section id="problem" class="panel section" aria-labelledby="problemTitle">
+      <h2 id="problemTitle">Resuelve un problema</h2>
+      <p class="lead">Lee la situación, organiza los pasos y escribe una respuesta. Cada problema combina operaciones.</p>
+      <div id="problemPrompt" class="exercise" aria-live="polite"></div>
+      <div class="answer-row">
+        <label for="problemAnswer">Tu respuesta:</label>
+        <input id="problemAnswer" type="number" inputmode="numeric" autocomplete="off">
+        <button id="checkProblem" class="primary" type="button">Comprobar</button>
+        <button id="hintProblem" class="secondary" type="button">Dame una pista</button>
+        <button id="newProblem" class="secondary" type="button">Otro problema</button>
+      </div>
+      <p id="problemFeedback" class="feedback" aria-live="polite"></p>
+      <p id="problemHint" class="hint hidden"></p>
+    </section>
+
+    <section id="complete" class="panel section" aria-labelledby="completeTitle">
+      <h2 id="completeTitle">Completa la operación que falta</h2>
+      <p class="lead">Averigua el número que hace verdadera la igualdad.</p>
+      <div id="completePrompt" class="exercise" aria-live="polite"></div>
+      <div class="answer-row">
+        <label for="completeAnswer">Número que falta:</label>
+        <input id="completeAnswer" type="number" inputmode="numeric" autocomplete="off">
+        <button id="checkComplete" class="primary" type="button">Comprobar</button>
+        <button id="hintComplete" class="secondary" type="button">Dame una pista</button>
+        <button id="newComplete" class="secondary" type="button">Otra igualdad</button>
+      </div>
+      <p id="completeFeedback" class="feedback" aria-live="polite"></p>
+      <p id="completeHint" class="hint hidden"></p>
+    </section>
+
+    <section id="match" class="panel section" aria-labelledby="matchTitle">
+      <h2 id="matchTitle">Une cada historia con su operación</h2>
+      <p class="lead">Arrastra una historia hasta su operación o usa la alternativa táctil: pulsa primero una tarjeta y luego una operación.</p>
+      <p class="small-note">Con teclado, enfoca una historia y pulsa Intro o la barra espaciadora; después elige una operación.</p>
+      <div id="matchGame" class="match-grid"></div>
+      <div class="answer-row">
+        <button id="newMatch" class="secondary" type="button">Nueva ronda</button>
+      </div>
+      <p id="matchFeedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="quick" class="panel section" aria-labelledby="quickTitle">
+      <h2 id="quickTitle">Juego rápido: una cuenta nueva</h2>
+      <p class="lead">Resuelve la cuenta y comprueba tu cálculo. La siguiente ronda tendrá otros números y otra operación.</p>
+      <div id="quickPrompt" class="exercise" aria-live="polite"></div>
+      <div class="answer-row">
+        <label for="quickAnswer">Tu respuesta:</label>
+        <input id="quickAnswer" type="number" inputmode="numeric" autocomplete="off">
+        <button id="checkQuick" class="primary" type="button">Comprobar</button>
+        <button id="hintQuick" class="secondary" type="button">Dame una pista</button>
+        <button id="nextQuick" class="secondary" type="button">Siguiente ronda</button>
+      </div>
+      <p id="quickFeedback" class="feedback" aria-live="polite"></p>
+      <p id="quickHint" class="hint hidden"></p>
+    </section>
+
+    <footer>Lee, organiza, calcula y comprueba. ¡Tú puedes!</footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+      const state = {
+        score: 0,
+        answered: new Set(),
+        problem: null,
+        complete: null,
+        quick: null,
+        matches: [],
+        selectedStory: null,
+        dragStory: null
+      };
+
+      function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function setFeedback(element, message, type) {
+        if (!element) return;
+        element.textContent = message || "";
+        element.classList.remove("success", "error");
+        if (type) element.classList.add(type);
+      }
+
+      function clearHint(element) {
+        if (!element) return;
+        element.textContent = "";
+        element.classList.add("hidden");
+      }
+
+      function showHint(element, text) {
+        if (!element) return;
+        element.textContent = text;
+        element.classList.remove("hidden");
+      }
+
+      function addPoint(key) {
+        if (state.answered.has(key)) return;
+        state.answered.add(key);
+        state.score += 1;
+        const scoreElement = $("#score");
+        if (scoreElement) scoreElement.textContent = String(state.score);
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const bar = $("#progressBar");
+        const track = $(".progress-track");
+        if (!bar || !track) return;
+        const percent = Math.min(100, state.answered.size * 20);
+        bar.style.width = percent + "%";
+        track.setAttribute("aria-valuenow", String(percent));
+      }
+
+      function showSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        $$(".section").forEach((section) => section.classList.toggle("active", section.id === id));
+        $$(".tab").forEach((tab) => {
+          if (tab.dataset.target === id) tab.setAttribute("aria-current", "page");
+          else tab.removeAttribute("aria-current");
+        });
+      }
+
+      function generateProblem() {
+        const type = randomInt(0, 3);
+        let data;
+        if (type === 0) {
+          const groups = randomInt(3, 8);
+          const each = randomInt(4, 12);
+          const extra = randomInt(2, 15);
+          data = {
+            prompt: `La biblioteca recibe ${groups} cajas con ${each} libros en cada una y después añade ${extra} libros sueltos. ¿Cuántos libros recibe en total?`,
+            answer: groups * each + extra,
+            hint: `Primero averigua cuántos libros hay en las cajas (${groups} grupos de ${each}). Después suma los ${extra} libros sueltos.`,
+            explanation: `${groups} × ${each} = ${groups * each}; después, ${groups * each} + ${extra} = ${groups * each + extra}.`
+          };
+        } else if (type === 1) {
+          const groups = randomInt(3, 8);
+          const each = randomInt(4, 12);
+          const used = randomInt(2, Math.min(15, groups * each - 1));
+          data = {
+            prompt: `En el almacén hay ${groups} cajas con ${each} cuadernos en cada una. Se usan ${used} cuadernos. ¿Cuántos quedan?`,
+            answer: groups * each - used,
+            hint: `Calcula primero cuántos cuadernos hay en todas las cajas. Luego resta los ${used} que se usan.`,
+            explanation: `${groups} × ${each} = ${groups * each}; después, ${groups * each} − ${used} = ${groups * each - used}.`
+          };
+        } else if (type === 2) {
+          const groups = randomInt(3, 9);
+          const each = randomInt(4, 12);
+          const shared = groups * each;
+          const extra = randomInt(2, 15);
+          data = {
+            prompt: `Se preparan ${shared} pegatinas y se reparten por igual entre ${groups} equipos. Después, cada equipo recibe ${extra} pegatinas más. ¿Cuántas tiene cada equipo?`,
+            answer: shared / groups + extra,
+            hint: `Reparte las ${shared} pegatinas entre los ${groups} equipos. Después suma las ${extra} que recibe cada equipo.`,
+            explanation: `${shared} ÷ ${groups} = ${shared / groups}; después, ${shared / groups} + ${extra} = ${shared / groups + extra}.`
+          };
+        } else {
+          const groups = randomInt(3, 8);
+          const each = randomInt(5, 12);
+          const total = groups * each;
+          const teams = randomInt(2, 5);
+          const perTeam = total / teams;
+          const removed = randomInt(1, Math.max(1, Math.min(10, perTeam - 1)));
+          data = {
+            prompt: `Hay ${total} fichas para repartir por igual entre ${teams} equipos. Cada equipo usa ${removed} de sus fichas. ¿Cuántas le quedan a cada equipo?`,
+            answer: perTeam - removed,
+            hint: `Divide las ${total} fichas en partes iguales entre ${teams} equipos. Después resta las ${removed} fichas que usa cada equipo.`,
+            explanation: `${total} ÷ ${teams} = ${perTeam}; después, ${perTeam} − ${removed} = ${perTeam - removed}.`
+          };
+        }
+        state.problem = data;
+        const prompt = $("#problemPrompt");
+        const input = $("#problemAnswer");
+        if (prompt) prompt.textContent = data.prompt;
+        if (input) input.value = "";
+        setFeedback($("#problemFeedback"), "");
+        clearHint($("#problemHint"));
+      }
+
+      function checkProblem() {
+        if (!state.problem) return;
+        const input = $("#problemAnswer");
+        const value = input ? input.value.trim() : "";
+        if (value === "") {
+          setFeedback($("#problemFeedback"), "Escribe primero tu respuesta.", "error");
+          return;
+        }
+        if (Number(value) === state.problem.answer) {
+          setFeedback($("#problemFeedback"), `¡Correcto! ${state.problem.explanation}`, "success");
+          addPoint("problem");
+        } else {
+          setFeedback($("#problemFeedback"), `Todavía no. La respuesta correcta es ${state.problem.answer}. ${state.problem.explanation}`, "error");
+        }
+      }
+
+      function generateComplete() {
+        const type = randomInt(0, 3);
+        let a, b, answer, text, hint;
+        if (type === 0) {
+          a = randomInt(12, 80); b = randomInt(10, 60); answer = a + b;
+          text = `${a} + ___ = ${answer}`;
+          hint = `¿Qué número hay que añadir a ${a} para llegar a ${answer}? Puedes calcular ${answer} − ${a}.`;
+        } else if (type === 1) {
+          a = randomInt(15, 90); b = randomInt(5, Math.min(45, a)); answer = a - b;
+          text = `${a} − ___ = ${answer}`;
+          hint = `Busca la diferencia entre ${a} y ${answer}.`;
+        } else if (type === 2) {
+          a = randomInt(3, 12); b = randomInt(3, 12); answer = b;
+          text = `${a} × ___ = ${a * b}`;
+          hint = `Piensa qué número multiplicado por ${a} da ${a * b}.`;
+        } else {
+          b = randomInt(3, 12); answer = randomInt(3, 12); a = b * answer;
+          text = `${a} ÷ ___ = ${answer}`;
+          hint = `¿Entre qué número hay que dividir ${a} para obtener ${answer}?`;
+        }
+        state.complete = { answer, text, hint };
+        const prompt = $("#completePrompt");
+        const input = $("#completeAnswer");
+        if (prompt) prompt.textContent = text;
+        if (input) input.value = "";
+        setFeedback($("#completeFeedback"), "");
+        clearHint($("#completeHint"));
+      }
+
+      function checkComplete() {
+        if (!state.complete) return;
+        const input = $("#completeAnswer");
+        const value = input ? input.value.trim() : "";
+        if (value === "") {
+          setFeedback($("#completeFeedback"), "Escribe primero el número que falta.", "error");
+          return;
+        }
+        if (Number(value) === state.complete.answer) {
+          setFeedback($("#completeFeedback"), "¡Muy bien! La igualdad es correcta.", "success");
+          addPoint("complete");
+        } else {
+          setFeedback($("#completeFeedback"), `No es ese número. La respuesta correcta es ${state.complete.answer}. Comprueba la operación inversa.`, "error");
+        }
+      }
+
+      function generateMatches() {
+        const pool = [
+          { text: "Tenía 28 cromos y me regalaron 17 más. ¿Cuántos tengo ahora?", op: "suma" },
+          { text: "Había 63 globos y se pincharon 24. ¿Cuántos quedan?", op: "resta" },
+          { text: "Hay 6 bolsas con 8 naranjas en cada una. ¿Cuántas naranjas hay?", op: "multiplicacion" },
+          { text: "Se reparten 48 cartas por igual entre 6 jugadores. ¿Cuántas recibe cada uno?", op: "division" },
+          { text: "Una caja tenía 75 piezas y se sacaron 29. ¿Cuántas quedan?", op: "resta" },
+          { text: "Se preparan 9 filas con 7 sillas en cada fila. ¿Cuántas sillas hay?", op: "multiplicacion" },
+          { text: "A una colección de 36 piedras se añaden 25. ¿Cuántas hay ahora?", op: "suma" },
+          { text: "Se colocan 54 lápices en 9 botes iguales. ¿Cuántos van en cada bote?", op: "division" }
+        ];
+        const chosen = [];
+        const ops = ["suma", "resta", "multiplicacion", "division"];
+        ops.forEach((op) => {
+          const candidates = pool.filter((item) => item.op === op && !chosen.includes(item));
+          chosen.push(candidates[randomInt(0, candidates.length - 1)]);
+        });
+        for (let i = chosen.length - 1; i > 0; i--) {
+          const j = randomInt(0, i);
+          [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
+        }
+        state.matches = chosen.map((item, index) => ({ ...item, id: `story-${index}`, matched: false }));
+        state.selectedStory = null;
+        const game = $("#matchGame");
+        if (!game) return;
+        game.innerHTML = `
+          <div class="match-column">
+            <h3>Historias</h3>
+            ${state.matches.map((item) => `
+              <button type="button" class="match-card drag-card" draggable="true" tabindex="0" data-story="${item.id}" aria-label="Historia: ${item.text}">${item.text}</button>
+            `).join("")}
+          </div>
+          <div class="match-column">
+            <h3>Operaciones</h3>
+            ${[
+              ["suma", "➕ Suma"],
+              ["resta", "➖ Resta"],
+              ["multiplicacion", "✖️ Multiplicación"],
+              ["division", "➗ División"]
+            ].map(([key, label]) => `
+              <div class="drop-zone" data-operation="${key}">
+                <button type="button" data-operation="${key}" aria-label="Elegir ${label}">${label}</button>
+              </div>
+            `).join("")}
+          </div>`;
+        setFeedback($("#matchFeedback"), "Elige una historia y su operación.");
+      }
+
+      function matchStory(storyId, operation) {
+        const story = state.matches.find((item) => item.id === storyId);
+        if (!story || story.matched) return;
+        if (story.op === operation) {
+          story.matched = true;
+          const card = document.querySelector(`[data-story="${storyId}"]`);
+          const zone = document.querySelector(`.drop-zone[data-operation="${operation}"]`);
+          if (card) {
+            card.classList.remove("selected");
+            card.classList.add("matched");
+            card.disabled = true;
+            card.setAttribute("draggable", "false");
+          }
+          if (zone) {
+            zone.classList.add("matched");
+            zone.setAttribute("aria-label", "Operación correcta: " + operation);
+          }
+          setFeedback($("#matchFeedback"), "¡Correcto! Esa historia se resuelve con " + operation.replace("multiplicacion", "multiplicación") + ".", "success");
+          addPoint("match-" + storyId);
+          if (state.matches.every((item) => item.matched)) {
+            setFeedback($("#matchFeedback"), "¡Ronda completada! Has unido todas las historias correctamente.", "success");
+          }
+        } else {
+          const explanation = {
+            suma: "La suma reúne cantidades o añade algo.",
+            resta: "La resta sirve para quitar o comparar.",
+            multiplicacion: "La multiplicación cuenta grupos iguales.",
+            division: "La división reparte en partes iguales."
+          };
+          setFeedback($("#matchFeedback"), `No coincide. ${explanation[story.op]} Prueba con otra operación.`, "error");
+        }
+      }
+
+      function generateQuick() {
+        const op = randomInt(0, 3);
+        let a, b, symbol, answer, hint;
+        if (op === 0) {
+          a = randomInt(15, 150); b = randomInt(10, 120); symbol = "+"; answer = a + b;
+          hint = "Suma primero las decenas y después las unidades, o calcula por partes.";
+        } else if (op === 1) {
+          a = randomInt(40, 180); b = randomInt(10, Math.min(90, a)); symbol = "−"; answer = a - b;
+          hint = "Resta las decenas y las unidades; comprueba sumando la respuesta y el número que quitas.";
+        } else if (op === 2) {
+          a = randomInt(3, 12); b = randomInt(3, 12); symbol = "×"; answer = a * b;
+          hint = "Piensa en tantas veces el primer número como indica el segundo.";
+        } else {
+          b = randomInt(3, 12); answer = randomInt(3, 12); a = b * answer; symbol = "÷";
+          hint = "Busca qué número multiplicado por el divisor da el dividendo.";
+        }
+        state.quick = { a, b, symbol, answer, hint };
+        const prompt = $("#quickPrompt");
+        const input = $("#quickAnswer");
+        if (prompt) prompt.textContent = `${a} ${symbol} ${b} = ?`;
+        if (input) input.value = "";
+        setFeedback($("#quickFeedback"), "");
+        clearHint($("#quickHint"));
+      }
+
+      function checkQuick() {
+        if (!state.quick) return;
+        const input = $("#quickAnswer");
+        const value = input ? input.value.trim() : "";
+        if (value === "") {
+          setFeedback($("#quickFeedback"), "Escribe primero tu respuesta.", "error");
+          return;
+        }
+        if (Number(value) === state.quick.answer) {
+          setFeedback($("#quickFeedback"), `¡Correcto! ${state.quick.a} ${state.quick.symbol} ${state.quick.b} = ${state.quick.answer}.`, "success");
+          addPoint("quick");
+        } else {
+          setFeedback($("#quickFeedback"), `La respuesta correcta es ${state.quick.answer}. Comprueba el cálculo paso a paso.`, "error");
+        }
+      }
+
+      function resetMission(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        state.score = 0;
+        state.answered.clear();
+        state.selectedStory = null;
+        state.dragStory = null;
+        const scoreElement = $("#score");
+        if (scoreElement) scoreElement.textContent = "0";
+        ["problemAnswer", "completeAnswer", "quickAnswer"].forEach((id) => {
+          const input = document.getElementById(id);
+          if (input) input.value = "";
+        });
+        ["problemFeedback", "completeFeedback", "quickFeedback", "matchFeedback"].forEach((id) => {
+          setFeedback(document.getElementById(id), "");
+        });
+        ["problemHint", "completeHint", "quickHint"].forEach((id) => {
+          clearHint(document.getElementById(id));
+        });
+        generateProblem();
+        generateComplete();
+        generateMatches();
+        generateQuick();
+        updateProgress();
+        showSection("learn");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      $$(".tab").forEach((tab) => {
+        tab.addEventListener("click", function (event) {
+          event.preventDefault();
+          const target = tab.dataset.target;
+          if (target) showSection(target);
+        });
+      });
+
+      const restartButton = $("#restartButton");
+      if (restartButton) restartButton.addEventListener("click", resetMission);
+
+      const bindClick = (selector, handler) => {
+        const element = $(selector);
+        if (element) element.addEventListener("click", function (event) {
+          event.preventDefault();
+          handler();
+        });
+      };
+
+      bindClick("#checkProblem", checkProblem);
+      bindClick("#hintProblem", () => state.problem && showHint($("#problemHint"), state.problem.hint));
+      bindClick("#newProblem", generateProblem);
+      bindClick("#checkComplete", checkComplete);
+      bindClick("#hintComplete", () => state.complete && showHint($("#completeHint"), state.complete.hint));
+      bindClick("#newComplete", generateComplete);
+      bindClick("#newMatch", generateMatches);
+      bindClick("#checkQuick", checkQuick);
+      bindClick("#hintQuick", () => state.quick && showHint($("#quickHint"), state.quick.hint));
+      bindClick("#nextQuick", generateQuick);
+
+      const matchGame = $("#matchGame");
+      if (matchGame) {
+        matchGame.addEventListener("click", function (event) {
+          const storyCard = event.target.closest("[data-story]");
+          const operationButton = event.target.closest("button[data-operation]");
+          if (storyCard && !storyCard.disabled) {
+            state.selectedStory = storyCard.dataset.story;
+            $$(".drag-card").forEach((card) => card.classList.toggle("selected", card.dataset.story === state.selectedStory));
+            setFeedback($("#matchFeedback"), "Ahora pulsa una operación o arrastra la historia hasta ella.");
+          } else if (operationButton) {
+            if (!state.selectedStory) {
+              setFeedback($("#matchFeedback"), "Primero elige una tarjeta de historia.", "error");
+              return;
+            }
+            const selected = state.selectedStory;
+            state.selectedStory = null;
+            matchStory(selected, operationButton.dataset.operation);
+          }
+        });
+
+        matchGame.addEventListener("keydown", function (event) {
+          const card = event.target.closest("[data-story]");
+          if (card && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            if (!card.disabled) {
+              state.selectedStory = card.dataset.story;
+              $$(".drag-card").forEach((item) => item.classList.toggle("selected", item.dataset.story === state.selectedStory));
+              setFeedback($("#matchFeedback"), "Historia elegida. Ahora enfoca una operación y pulsa Intro o la barra espaciadora.");
+            }
+          }
+        });
+
+        matchGame.addEventListener("dragstart", function (event) {
+          const card = event.target.closest("[data-story]");
+          if (!card || card.disabled) return;
+          state.dragStory = card.dataset.story;
+          if (event.dataTransfer) {
+            event.dataTransfer.setData("text/plain", state.dragStory);
+            event.dataTransfer.effectAllowed = "move";
+          }
+        });
+
+        matchGame.addEventListener("dragover", function (event) {
+          const zone = event.target.closest(".drop-zone");
+          if (!zone) return;
+          event.preventDefault();
+          zone.classList.add("over");
+        });
+
+        matchGame.addEventListener("dragleave", function (event) {
+          const zone = event.target.closest(".drop-zone");
+          if (zone) zone.classList.remove("over");
+        });
+
+        matchGame.addEventListener("drop", function (event) {
+          const zone = event.target.closest(".drop-zone");
+          if (!zone) return;
+          event.preventDefault();
+          zone.classList.remove("over");
+          const storyId = event.dataTransfer ? event.dataTransfer.getData("text/plain") : state.dragStory;
+          if (storyId) matchStory(storyId, zone.dataset.operation);
+          state.dragStory = null;
+        });
+      }
+
+      [$("#problemAnswer"), $("#completeAnswer"), $("#quickAnswer")].forEach((input) => {
+        if (!input) return;
+        input.addEventListener("keydown", function (event) {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          if (input.id === "problemAnswer") checkProblem();
+          if (input.id === "completeAnswer") checkComplete();
+          if (input.id === "quickAnswer") checkQuick();
+        });
+      });
+
+      generateProblem();
+      generateComplete();
+      generateMatches();
+      generateQuick();
+      updateProgress();
+      showSection("learn");
+    });
+  </script>
+</body>
+</html>
+

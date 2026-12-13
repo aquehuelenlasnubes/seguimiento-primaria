@@ -1,0 +1,14 @@
+Seguimiento de primaria
+
+PUBLICAR EN NETLIFY (sin instalar nada)
+1. Descomprime el zip.
+2. Entra en https://app.netlify.com/drop e inicia sesión.
+3. Arrastra la carpeta «primaria» entera a la zona de subida.
+4. Netlify te da un enlace https. Ábrelo en el móvil y usa «Añadir a pantalla de inicio».
+
+SIN PUBLICAR
+Abre index.html en el navegador. Las notas se guardan solo en ese navegador y dispositivo.
+
+NOTAS
+- La web no guarda nada en servidor: cada dispositivo tiene sus propias notas. Para pasarlas de uno a otro, usa Exportar/Importar en Ajustes.
+- La página lleva noindex y robots.txt para que los buscadores no la indexen, pero cualquiera con el enlace puede abrirla (sin datos de alumnos, que solo viven en cada navegador).

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Super Sports · Go Far! 4 · Unit 1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5ea;--card:#fff;--ink:#14301f;--soft:#58705f;--line:#cfe0c8;--acc:#d9480f;--onacc:#fff;--sun:#ffd43b;--good:#1b8a4a;--ongood:#fff;--bad:#c92a2a;--onbad:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d15;--card:#182a1f;--ink:#eef7ee;--soft:#a2b9a8;--line:#2d4636;--acc:#ff8a4d;--onacc:#1a0d05;--good:#4cd07f;--ongood:#0b2415;--bad:#ff7b7b;--onbad:#2a0b0b}}
+:root[data-theme="dark"]{--bg:#0f1d15;--card:#182a1f;--ink:#eef7ee;--soft:#a2b9a8;--line:#2d4636;--acc:#ff8a4d;--onacc:#1a0d05;--good:#4cd07f;--ongood:#0b2415;--bad:#ff7b7b;--onbad:#2a0b0b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 "Nunito","Trebuchet MS",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+h1,h2,h3,.hd{font-family:"Lexend","Trebuchet MS",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,8vw,48px)}
+h2{font-size:24px;margin:30px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+.sub{color:var(--soft);margin:6px 0 16px}
+.tabs{display:flex;gap:8px;margin:14px 0 6px}
+.tab{flex:1;font:700 18px "Lexend",sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vc{position:relative}
+.vcard{width:100%;min-height:120px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;font:700 19px "Lexend",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.vcard.back{background:var(--sun);color:#14301f;border-color:var(--sun)}
+.vcard .em{font-size:40px;line-height:1}
+.spk{position:absolute;top:6px;right:6px;border:0;background:transparent;font-size:20px;cursor:pointer;padding:4px;border-radius:10px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.three .card{padding:14px}
+.k{display:inline-block;background:var(--acc);color:var(--onacc);border-radius:10px;padding:0 10px;font:800 20px "Lexend",sans-serif}
+.es{color:var(--soft);font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{font-family:"Lexend",sans-serif;font-size:15px;color:var(--soft)}
+.ex{background:var(--bg);border-left:6px solid var(--sun);border-radius:10px;padding:10px 14px;margin:10px 0}
+ul.r{padding-left:20px;margin:6px 0}
+.pg{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:0 0 10px}
+.pg i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.cnt{color:var(--soft);font-size:15px;margin:0 0 4px}
+#big{font-size:60px;text-align:center;line-height:1.1}
+#big:empty{display:none}
+#q{font:800 24px/1.3 "Lexend",sans-serif;text-align:center;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:700 19px "Nunito",sans-serif;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:12px 8px;min-height:60px;cursor:pointer}
+.opt.ok{background:var(--good);color:var(--ongood);border-color:var(--good)}
+.opt.no{background:var(--bad);color:var(--onbad);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+#fb{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:17px}
+.btn{font:700 19px "Lexend",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:12px 24px;min-height:50px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.foot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.score{font:800 44px "Lexend",sans-serif;margin:4px 0}
+.wr{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.wr em{color:var(--good);font-style:normal;font-weight:700}
+@media (max-width:420px){.opts{gap:8px}.opt{font-size:17px}#q{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Super Sports 🏅</h1>
+<p class="sub">Go Far! 4 · Unit 1. Aprende el vocabulario y la gramática, y luego practica.</p>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="learn">Aprender</button>
+  <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="practice">Practicar</button>
+</div>
+
+<section id="learn" role="tabpanel">
+  <h2>Vocabulary: sports</h2>
+  <p class="sub">Toca una tarjeta para ver la traducción. Toca 🔊 para escuchar.</p>
+  <div class="grid" id="vg"></div>
+
+  <h2>Play, go or do?</h2>
+  <div class="three">
+    <div class="card"><h3><span class="k">play</span> + ball sports</h3><p>I play basketball / football / table tennis.</p><p class="es">Yo juego a…</p></div>
+    <div class="card"><h3><span class="k">go</span> + sports with -ing</h3><p>I go running / skateboarding / swimming.</p><p class="es">Yo voy a…</p></div>
+    <div class="card"><h3><span class="k">do</span> + other sports</h3><p>I do gymnastics / yoga / karate.</p><p class="es">Yo hago…</p></div>
+  </div>
+
+  <h2>Questions and short answers</h2>
+  <div class="card">
+    <table class="tbl">
+      <tr><th>Question</th><th>Short answers</th></tr>
+      <tr><td><b>Do</b> I / you / we / they play football? do yoga?</td><td>Yes, I / you / we / they <b>do</b>.<br>No, I / you / we / they <b>don’t</b>.</td></tr>
+      <tr><td><b>Does</b> she / he play football? do yoga?</td><td>Yes, she / he <b>does</b>.<br>No, she / he <b>doesn’t</b>.</td></tr>
+    </table>
+  </div>
+
+  <h2>Good at / bad at</h2>
+  <div class="card">
+    <p><b>I’m</b> / <b>You’re</b> / <b>She’s</b> / <b>He’s</b> / <b>We’re</b> / <b>They’re</b> + good at / bad at / not good at + singing, music…</p>
+    <div class="ex">Tim is good at singing, but he’s bad at playing the drums.<br><span class="es">A Tim se le da bien cantar, pero es malo tocando la batería.</span></div>
+    <p class="es">I’m = I am · You’re = You are · She’s = She is · We’re = We are</p>
+  </div>
+
+  <h2>Word work: capital letters</h2>
+  <div class="card">
+    <p>Usa mayúscula:</p>
+    <ul class="r">
+      <li>en nombres, países y ciudades: Lillian, Australia, Madrid</li>
+      <li>al empezar una frase: Basketball’s my favourite sport.</li>
+      <li>cuando escribes <b>I</b></li>
+      <li>en días y meses: On Monday, I’ve got PE. Tuesday, June</li>
+      <li>en idiomas y nacionalidades: I speak English.</li>
+    </ul>
+  </div>
+  <div class="foot"><button class="btn" id="goP">¡A practicar!</button></div>
+</section>
+
+<section id="practice" role="tabpanel" hidden>
+  <div id="qz" class="card">
+    <div class="pg" role="progressbar" aria-label="Progreso"><i id="pb"></i></div>
+    <p class="cnt" id="cn"></p>
+    <div id="big" aria-hidden="true"></div>
+    <p id="q"></p>
+    <div class="opts" id="op"></div>
+    <p id="fb" hidden></p>
+    <div class="foot"><button class="btn" id="nx" hidden>Siguiente</button></div>
+  </div>
+  <div id="rs" class="card" hidden>
+    <p class="cnt">Resultado</p>
+    <p class="score" id="sc"></p>
+    <p id="ms"></p>
+    <div id="wl"></div>
+    <div class="foot">
+      <button class="btn alt" id="rt" hidden>Repetir las que fallé</button>
+      <button class="btn" id="rs0">Empezar de nuevo</button>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+var $=function(s){return document.querySelector(s)};
+var V=[["basketball","baloncesto","🏀"],["football","fútbol","⚽"],["gymnastics","gimnasia","🤸"],["running","correr","🏃"],["skateboarding","patinaje","🛹"],["swimming","natación","🏊"],["table tennis","tenis de mesa","🏓"],["yoga","yoga","🧘"]];
+var Q=[
+{big:"🛹",q:"What sport is it?",o:["skateboarding","swimming","running","yoga"],e:"Skateboarding = patinaje (en monopatín)."},
+{big:"🏓",q:"What sport is it?",o:["table tennis","basketball","football","gymnastics"],e:"Table tennis = tenis de mesa."},
+{q:"¿Cómo se dice “natación” en inglés?",o:["swimming","running","gymnastics","yoga"],e:"Natación = swimming."},
+{q:"I ___ basketball.",o:["play","go","do","am"],e:"Con deportes de pelota usamos play."},
+{q:"I ___ swimming.",o:["go","play","do","am"],e:"Con deportes en -ing usamos go: go swimming, go running."},
+{q:"I ___ yoga.",o:["do","play","go","am"],e:"Con otros deportes usamos do: do yoga, do gymnastics, do karate."},
+{q:"I ___ gymnastics.",o:["do","play","go","have"],e:"Gymnastics va con do."},
+{q:"___ you play football?",o:["Do","Does","Are","Is"],e:"Con you usamos Do."},
+{q:"___ she do yoga?",o:["Does","Do","Is","Are"],e:"Con she / he usamos Does."},
+{q:"Does he play table tennis? Yes, he ___.",o:["does","do","is","plays"],e:"Respuesta corta: Yes, he does."},
+{q:"Do they go running? No, they ___.",o:["don’t","doesn’t","aren’t","not"],e:"Respuesta corta: No, they don’t."},
+{q:"Tim ___ good at singing.",o:["is","are","am","do"],e:"He / She / Tim + is: Tim is good at…"},
+{q:"We ___ bad at skateboarding.",o:["are","is","am","does"],e:"We + are: We’re bad at…"},
+{q:"Which sentence is correct?",o:["I speak English.","i speak english.","I speak english.","i speak English."],e:"I y los idiomas siempre llevan mayúscula."},
+{q:"Which sentence is correct?",o:["On Monday, I’ve got PE.","On monday, I’ve got PE.","on Monday, i’ve got PE.","On monday, i’ve got pe."],e:"Los días de la semana llevan mayúscula, y también I."},
+{q:"Which word needs a capital letter?",o:["madrid","sport","play","swim"],e:"Las ciudades llevan mayúscula: Madrid."}
+];
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function speak(w){if(!w||!window.speechSynthesis)return;try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.8;var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+V.forEach(function(v){
+  var d=document.createElement("div");d.className="vc";
+  var b=document.createElement("button");b.className="vcard";
+  var show=function(back){b.classList.toggle("back",back);b.innerHTML=back?"<b>"+v[1]+"</b>":'<span class="em">'+v[2]+"</span><b>"+v[0]+"</b>"};
+  var back=false;show(false);
+  b.onclick=function(){back=!back;show(back)};
+  var s=document.createElement("button");s.className="spk";s.textContent="🔊";s.setAttribute("aria-label","Escuchar "+v[0]);
+  s.onclick=function(){speak(v[0])};
+  d.appendChild(b);d.appendChild(s);$("#vg").appendChild(d);
+});
+function tab(n){
+  $("#learn").hidden=n!==0;$("#practice").hidden=n!==1;
+  $("#t0").setAttribute("aria-selected",n===0);$("#t1").setAttribute("aria-selected",n===1);
+  window.scrollTo(0,0);if(n===1&&!list.length)start(Q);
+}
+var list=[],i=0,score=0,wrong=[];
+function start(arr){
+  list=shuf(arr.slice());list.forEach(function(q){q.ord=shuf([0,1,2,3].slice(0,q.o.length))});
+  i=0;score=0;wrong=[];$("#qz").hidden=false;$("#rs").hidden=true;render();
+}
+function render(){
+  var q=list[i];
+  $("#cn").textContent="Pregunta "+(i+1)+" de "+list.length;
+  $("#pb").style.width=(i/list.length*100)+"%";
+  $("#big").textContent=q.big||"";$("#q").textContent=q.q;
+  $("#fb").hidden=true;$("#nx").hidden=true;
+  var box=$("#op");box.innerHTML="";
+  q.ord.forEach(function(idx){
+    var b=document.createElement("button");b.className="opt";b.textContent=q.o[idx];
+    b.onclick=function(){
+      var good=idx===0;
+      box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.textContent===q.o[0])x.classList.add("ok")});
+      if(good)score++;else{b.classList.add("no");wrong.push(q)}
+      $("#fb").textContent=(good?"✅ ¡Correcto! ":"❌ La respuesta es “"+q.o[0]+"”. ")+q.e;
+      $("#fb").hidden=false;
+      $("#nx").textContent=(i===list.length-1)?"Ver resultado":"Siguiente";$("#nx").hidden=false;$("#nx").focus();
+    };
+    box.appendChild(b);
+  });
+}
+function end(){
+  $("#qz").hidden=true;$("#rs").hidden=false;$("#pb").style.width="100%";
+  $("#sc").textContent=score+" / "+list.length;
+  var p=score/list.length;
+  $("#ms").textContent=p===1?"¡Perfecto! Dominas el Tema 1. 🏆":p>=.7?"¡Muy bien! Repasa lo que has fallado y lo tendrás.":"Buen intento. Vuelve a “Aprender”, repasa y prueba otra vez.";
+  $("#wl").innerHTML=wrong.map(function(q){return '<div class="wr">'+q.q+'<br>Correcta: <em>'+q.o[0]+"</em></div>"}).join("");
+  $("#rt").hidden=!wrong.length;
+}
+$("#nx").onclick=function(){if(i<list.length-1){i++;render()}else end()};
+$("#rt").onclick=function(){start(wrong.slice())};
+$("#rs0").onclick=function(){start(Q)};
+$("#t0").onclick=function(){tab(0)};$("#t1").onclick=function(){tab(1)};$("#goP").onclick=function(){tab(1)};
+</script>
+</body>
+</html>

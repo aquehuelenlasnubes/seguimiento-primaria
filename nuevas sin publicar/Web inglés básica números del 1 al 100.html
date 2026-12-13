@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Numbers Lab</title>
+<style>
+:root{
+  --bg:#10182d;--panel:#192544;--panel2:#223258;--text:#f4f7ff;
+  --muted:#b9c5e2;--accent:#62e6c5;--accent2:#ffcf66;
+  --danger:#ff7890;--good:#76e39b;--shadow:0 15px 40px #0005;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);
+  background:radial-gradient(circle at top right,#315c87 0,#10182d 45%);
+  min-height:100vh;
+}
+header{padding:28px 7%;text-align:center}
+h1{margin:0;font-size:clamp(2rem,5vw,4rem);color:var(--accent)}
+h2{color:var(--accent2)}
+p{color:var(--muted);line-height:1.6}
+nav{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  padding:12px 5%;position:sticky;top:0;z-index:3;
+  background:#10182ddd;backdrop-filter:blur(10px)
+}
+button,.tab{
+  border:0;border-radius:12px;padding:12px 16px;font-weight:700;
+  cursor:pointer;background:var(--accent);color:#102030;
+  transition:.2s
+}
+button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.tab.active{background:var(--accent2)}
+main{max-width:1150px;margin:auto;padding:24px 5% 70px}
+.section{display:none;animation:appear .3s ease}
+.section.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{
+  background:linear-gradient(145deg,var(--panel),#131d36);
+  border:1px solid #ffffff18;border-radius:22px;padding:24px;
+  margin:18px 0;box-shadow:var(--shadow)
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.number-card{
+  background:var(--panel2);padding:16px;border-radius:16px;
+  text-align:center;font-size:1.2rem
+}
+.number-card strong{display:block;color:var(--accent2);font-size:1.8rem}
+.example{color:var(--accent);font-weight:700}
+input,select{
+  background:#0e172c;border:2px solid #ffffff22;color:white;
+  padding:12px;border-radius:10px;font-size:1rem
+}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;display:none}
+.feedback.good{display:block;background:#1d633d;color:#caffd7}
+.feedback.bad{display:block;background:#702d40;color:#ffd0d9}
+.option-list{display:grid;gap:10px;margin-top:15px}
+.option-list button{background:#304368;color:white;text-align:left}
+.dropzone{
+  min-height:60px;border:2px dashed var(--accent);
+  border-radius:12px;padding:15px;margin:12px 0;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center
+}
+.draggable{
+  background:var(--accent2);color:#182238;padding:10px 14px;
+  border-radius:10px;cursor:grab;font-weight:800
+}
+.score{font-size:1.1rem;color:var(--accent2);font-weight:800}
+.timer{font-size:2rem;color:var(--danger);font-weight:900}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #ffffff18;text-align:left}
+footer{text-align:center;color:var(--muted);padding:25px}
+.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>English Numbers Lab</h1>
+  <p>Aprende, practica y juega con los números en inglés.</p>
+</header>
+
+<nav>
+  <button class="tab active" data-section="home">Inicio</button>
+  <button class="tab" data-section="ten">Del 1 al 10</button>
+  <button class="tab" data-section="hundred">Del 1 al 100</button>
+  <button class="tab" data-section="practice">Ejercicios</button>
+  <button class="tab" data-section="games">Juegos</button>
+</nav>
+
+<main>
+<section id="home" class="section active">
+  <div class="card">
+    <h2>Bienvenido/a</h2>
+    <p>Explora la teoría y después practica con actividades que cambian cada vez que cargas la página.</p>
+    <div class="grid">
+      <div class="number-card"><strong>1–10</strong>Base esencial</div>
+      <div class="number-card"><strong>1–100</strong>Decenas y unidades</div>
+      <div class="number-card"><strong>★</strong>Juegos interactivos</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Reglas rápidas</h2>
+    <ul>
+      <li>Los números del 13 al 19 suelen terminar en <b>-teen</b>.</li>
+      <li>Las decenas terminan en <b>-ty</b>: twenty, thirty, forty...</li>
+      <li>Entre decena y unidad se usa un guion: <b>twenty-one</b>.</li>
+      <li><b>Forty</b> no se escribe “fourty”.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ten" class="section">
+  <div class="card">
+    <h2>Números del 1 al 10</h2>
+    <div id="tenGrid" class="grid"></div>
+  </div>
+  <div class="card">
+    <h2>Pronunciación aproximada</h2>
+    <p>Escucha mentalmente el ritmo y repite en voz alta.</p>
+    <table>
+      <tr><th>Número</th><th>Inglés</th><th>Ayuda</th></tr>
+      <tr><td>1</td><td>one</td><td>uan</td></tr>
+      <tr><td>2</td><td>two</td><td>tu</td></tr>
+      <tr><td>3</td><td>three</td><td>zri</td></tr>
+      <tr><td>5</td><td>five</td><td>faiv</td></tr>
+      <tr><td>8</td><td>eight</td><td>eit</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="hundred" class="section">
+  <div class="card">
+    <h2>Números del 1 al 100</h2>
+    <p>Consulta cualquier número. La tabla se muestra por decenas para facilitar la comprensión.</p>
+    <div id="hundredGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="practice" class="section">
+  <div class="card">
+    <h2>Ejercicios variados</h2>
+    <p class="score">Puntuación: <span id="score">0</span></p>
+    <div id="exercise"></div>
+    <button id="newExercise">Nuevo ejercicio</button>
+  </div>
+</section>
+
+<section id="games" class="section">
+  <div class="card">
+    <h2>Number Rush</h2>
+    <p>Responde tantas preguntas como puedas antes de que termine el tiempo.</p>
+    <div class="timer" id="timer">30</div>
+    <p class="score">Puntos: <span id="gameScore">0</span></p>
+    <div id="gameQuestion"></div>
+    <button id="startGame">Comenzar / reiniciar</button>
+  </div>
+  <div class="card">
+    <h2>Ordena la secuencia</h2>
+    <p>Arrastra los números para colocarlos de menor a mayor.</p>
+    <div id="sortGame"></div>
+    <button id="newSort">Nueva secuencia</button>
+  </div>
+</section>
+</main>
+
+<footer>English Numbers Lab · Aprende jugando</footer>
+
+<script>
+const ones=["zero","one","two","three","four","five","six","seven","eight","nine"];
+const teens=["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+
+function word(n){
+  if(n<10)return ones[n];
+  if(n<20)return teens[n-10];
+  if(n===100)return "one hundred";
+  return tens[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"");
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.section).classList.add("active");
+  };
+});
+
+function renderTheory(){
+  tenGrid.innerHTML=Array.from({length:10},(_,i)=>`
+    <div class="number-card"><strong>${i+1}</strong>${word(i+1)}</div>`).join("");
+  hundredGrid.innerHTML=Array.from({length:10},(_,row)=>{
+    let start=row*10+1;
+    return `<div class="number-card"><strong>${start}–${Math.min(start+9,100)}</strong>
+      ${Array.from({length:10},(_,i)=>{
+        let n=start+i; return n<=100?`${n}: ${word(n)}<br>`:"";
+      }).join("")}</div>`;
+  }).join("");
+}
+
+let score=0;
+function feedback(ok,text,answer){
+  return `<div class="feedback ${ok?"good":"bad"}">${ok?"✅ ¡Correcto!":"❌ "+text}
+  ${!ok?`<br><b>Respuesta:</b> ${answer}`:""}</div>`;
+}
+function newExercise(){
+  let type=rand(1,4), n=rand(1,100), html="";
+  if(type===1){
+    html=`<h3>Escribe el número: <b>${word(n)}</b></h3>
+    <input id="answer" type="number" min="1" max="100" placeholder="Número">
+    <button onclick="checkNumber(${n})">Comprobar</button><div id="result"></div>`;
+  }
+  if(type===2){
+    let opts=shuffle([n,rand(1,100),rand(1,100),rand(1,100)]);
+    html=`<h3>¿Cómo se escribe <b>${n}</b>?</h3><div class="option-list">
+    ${opts.map(x=>`<button onclick="checkWord('${word(n)}','${word(x)}')">${word(x)}</button>`).join("")}
+    </div><div id="result"></div>`;
+  }
+  if(type===3){
+    let parts=word(n).split("-");
+    html=`<h3>Completa la palabra para el número <b>${n}</b></h3>
+    <p>Escribe: <b>${parts[0]}${parts[1]?"-":""}</b></p>
+    <input id="answer" placeholder="Palabra completa">
+    <button onclick="checkText('${word(n)}')">Comprobar</button><div id="result"></div>`;
+  }
+  if(type===4){
+    let nums=shuffle([n,rand(1,100),rand(1,100)]);
+    html=`<h3>Arrastra las tarjetas en orden ascendente</h3>
+    <div class="dropzone" id="dragArea">${nums.map(x=>
+      `<span class="draggable" draggable="true" data-value="${x}">${x}</span>`).join("")}</div>
+    <button onclick="checkDrag()">Comprobar orden</button><div id="result"></div>`;
+    setTimeout(enableDrag,50);
+  }
+  exercise.innerHTML=html;
+}
+function checkNumber(correct){
+  let val=Number(answer.value),ok=val===correct;
+  result.innerHTML=feedback(ok,"Ese número no corresponde.",correct);
+  if(ok){score++;document.getElementById("score").textContent=score}
+}
+function checkWord(correct,given){
+  let ok=correct===given;
+  result.innerHTML=feedback(ok,"Esa forma escrita no corresponde.",correct);
+  if(ok){score++;document.getElementById("score").textContent=score}
+}
+function checkText(correct){
+  let given=answer.value.trim().toLowerCase(),ok=given===correct;
+  result.innerHTML=feedback(ok,"Revisa la ortografía.",correct);
+  if(ok){score++;document.getElementById("score").textContent=score}
+}
+function enableDrag(){
+  let dragged;
+  document.querySelectorAll(".draggable").forEach(el=>{
+    el.addEventListener("dragstart",()=>dragged=el);
+    el.addEventListener("dragover",e=>e.preventDefault());
+    el.addEventListener("drop",e=>{
+      e.preventDefault();
+      if(dragged!==el){
+        let area=dragArea;
+        let items=[...area.children],a=items.indexOf(dragged),b=items.indexOf(el);
+        if(a<b)area.insertBefore(dragged,el.nextSibling);
+        else area.insertBefore(dragged,el);
+      }
+    });
+  });
+}
+function checkDrag(){
+  let vals=[...document.querySelectorAll("#dragArea .draggable")].map(x=>+x.dataset.value);
+  let correct=[...vals].sort((a,b)=>a-b),ok=JSON.stringify(vals)===JSON.stringify(correct);
+  result.innerHTML=feedback(ok,"El orden todavía no es correcto.",correct.join(" → "));
+  if(ok){score++;document.getElementById("score").textContent=score}
+}
+
+let gameTimer,gamePoints=0;
+function startGame(){
+  clearInterval(gameTimer);gamePoints=0;gameScore.textContent=0;
+  let time=30;timer.textContent=time;nextGameQuestion();
+  gameTimer=setInterval(()=>{
+    timer.textContent=--time;
+    if(time<=0){clearInterval(gameTimer);gameQuestion.innerHTML="<h3>⏰ Tiempo terminado</h3>"}
+  },1000);
+}
+function nextGameQuestion(){
+  let n=rand(1,100),options=shuffle([n,rand(1,100),rand(1,100)]);
+  gameQuestion.innerHTML=`<h3>Elige el número correspondiente a <b>${word(n)}</b></h3>
+  <div class="option-list">${options.map(x=>`<button onclick="gameAnswer(${x},${n})">${x}</button>`).join("")}</div>`;
+}
+function gameAnswer(x,n){
+  if(Number(timer.textContent)<=0)return;
+  if(x===n){gamePoints++;gameScore.textContent=gamePoints}
+  else alert("Respuesta correcta: "+n+" ("+word(n)+")");
+  nextGameQuestion();
+}
+function newSort(){
+  let nums=shuffle([rand(1,30),rand(31,70),rand(71,100)]);
+  sortGame.innerHTML=`<div class="dropzone" id="sortArea">${nums.map(n=>
+    `<span class="draggable" draggable="true" data-value="${n}">${n}</span>`).join("")}</div>
+    <button onclick="checkSort()">Comprobar orden</button><div id="sortResult"></div>`;
+  setTimeout(enableSortDrag,50);
+}
+function enableSortDrag(){
+  let dragged;
+  document.querySelectorAll("#sortArea .draggable").forEach(el=>{
+    el.ondragstart=()=>dragged=el;
+    el.ondragover=e=>e.preventDefault();
+    el.ondrop=e=>{
+      e.preventDefault();
+      if(dragged!==el){
+        if([...sortArea.children].indexOf(dragged)<[...sortArea.children].indexOf(el))
+          sortArea.insertBefore(dragged,el.nextSibling);
+        else sortArea.insertBefore(dragged,el);
+      }
+    };
+  });
+}
+function checkSort(){
+  let vals=[...sortArea.children].map(x=>+x.dataset.value);
+  let correct=[...vals].sort((a,b)=>a-b),ok=JSON.stringify(vals)===JSON.stringify(correct);
+  sortResult.innerHTML=feedback(ok,"Orden incorrecto.",correct.join(" → "));
+}
+newExercise();renderTheory();newSort();
+newExercise.onclick=newExercise;
+startGame.onclick=startGame;
+newSort.onclick=newSort;
+</script>
+</body>
+</html>

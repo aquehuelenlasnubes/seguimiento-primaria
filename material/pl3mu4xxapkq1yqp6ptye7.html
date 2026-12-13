@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>English Basics Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1edff;--card:#fff;--ink:#241a4a;--soft:#64598a;--line:#d9d1f5;--acc:#d6336c;--onacc:#fff;--teal:#0b8a7b;--sun:#ffcf33;--good:#1b8a4a;--ongood:#fff;--bad:#c92a2a;--onbad:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171230;--card:#241c4a;--ink:#f3f0ff;--soft:#b3a9dc;--line:#3b3270;--acc:#ff6b9a;--onacc:#2a0615;--teal:#3fd6c4;--good:#4cd07f;--ongood:#0b2415;--bad:#ff7b7b;--onbad:#2a0b0b}}
+:root[data-theme="dark"]{--bg:#171230;--card:#241c4a;--ink:#f3f0ff;--soft:#b3a9dc;--line:#3b3270;--acc:#ff6b9a;--onacc:#2a0615;--teal:#3fd6c4;--good:#4cd07f;--ongood:#0b2415;--bad:#ff7b7b;--onbad:#2a0b0b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Nunito","Trebuchet MS",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1,h2,.hd{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,7vw,40px)}
+h2{font-size:23px;margin:22px 0 10px}
+.top{display:flex;align-items:center;gap:12px}
+#mc{font-size:54px;line-height:1;display:inline-block}
+#mc.hop{animation:hop .6s}
+#mc.shake{animation:shake .5s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-22px) rotate(-10deg)}70%{transform:translateY(-8px) rotate(8deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.sub{color:var(--soft);margin:2px 0 0;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.tab{font:600 16px "Fredoka",sans-serif;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:600 17px "Fredoka",sans-serif;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--teal);color:var(--card);border-color:var(--teal)}
+.out{font:600 clamp(24px,6vw,32px)/1.25 "Fredoka",sans-serif;margin:12px 0 2px}
+.small{color:var(--soft);font-size:16px;margin:2px 0}
+.btn{font:600 18px "Fredoka",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:14px;padding:10px 20px;min-height:48px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw{border:3px solid var(--line);border-radius:16px;min-height:84px;cursor:pointer;font:600 17px "Fredoka",sans-serif;display:flex;align-items:flex-end;justify-content:center;padding:6px}
+.sw span{background:var(--card);color:var(--ink);border-radius:8px;padding:0 8px}
+.stage{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:14px;align-items:center}
+@media (max-width:520px){.stage{grid-template-columns:1fr}}
+#bd{width:100%;max-width:230px;margin:0 auto;display:block;overflow:visible}
+#bd [data-p]{cursor:pointer}
+#bd [data-p]:hover{filter:brightness(1.15)}
+#bd .hl{stroke:var(--sun);stroke-width:6}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+#armR{transform-box:fill-box;transform-origin:50% 8%}
+#bd.jump #hero{animation:jump .5s 3}
+#bd.wave #armR{animation:wave .45s 5}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-80deg)}}
+.cap{font:600 22px/1.3 "Fredoka",sans-serif;min-height:60px}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+#big{font-size:56px;text-align:center;line-height:1.1}
+#big:empty{display:none}
+#q{font:600 23px/1.3 "Fredoka",sans-serif;text-align:center;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:700 19px "Nunito",sans-serif;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:12px 8px;min-height:58px;cursor:pointer}
+.opt.ok{background:var(--good);color:var(--ongood);border-color:var(--good)}
+.opt.no{background:var(--bad);color:var(--onbad);border-color:var(--bad)}
+#fb,.msg{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:17px}
+.foot{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px}
+.slot{min-height:56px;border:3px dashed var(--line);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.score{font:600 40px "Fredoka",sans-serif}
+.wr{padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:2px 14px;margin:10px 0}
+summary{font:600 20px "Fredoka",sans-serif;cursor:pointer;padding:10px 0}
+.sc{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;font-size:16px;margin:6px 0 10px}
+.tt th,.tt td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tt th{color:var(--soft);font-weight:700;white-space:nowrap}
+.say{font:600 17px "Nunito",sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 10px;margin:3px 4px 3px 0;cursor:pointer;text-align:left}
+.warn{border-left:6px solid var(--bad);background:var(--bg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+.good{border-left:6px solid var(--good);background:var(--bg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span id="mc" aria-hidden="true">🦊</span><div><h1>English Basics Lab</h1><p class="sub">Verbos to be, have got y can, colores y cuerpo. ¡Con audio!</p></div></div>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" id="t0">Teoría</button>
+  <button class="tab" role="tab" aria-selected="false" id="t1">Vocab</button>
+  <button class="tab" role="tab" aria-selected="false" id="t2">Quiz</button>
+  <button class="tab" role="tab" aria-selected="false" id="t3">Juegos</button>
+</div>
+
+<section id="s0">
+  <h2 style="margin-top:6px">📖 Primero, entiende la idea</h2>
+  <p class="small">Abre cada apartado. Toca las frases con 🔊 para oírlas.</p>
+
+  <details open><summary>1. Los pronombres: ¿quién hace la acción?</summary>
+   <p>Un pronombre sustituye al nombre de una persona o cosa. En español muchas veces lo omitimos (“soy Leo”), pero <b>en inglés siempre hay que escribirlo</b>: <i>I am Leo</i>.</p>
+   <div class="sc"><table class="tt">
+    <tr><th>Pronombre</th><th>Significa</th><th>Se usa para…</th></tr>
+    <tr><td><b>I</b></td><td>yo</td><td>hablar de ti mismo (siempre con mayúscula)</td></tr>
+    <tr><td><b>You</b></td><td>tú, usted, vosotros, ustedes</td><td>la persona o personas con quien hablas</td></tr>
+    <tr><td><b>He</b></td><td>él</td><td>un chico o un hombre</td></tr>
+    <tr><td><b>She</b></td><td>ella</td><td>una chica o una mujer</td></tr>
+    <tr><td><b>It</b></td><td>(no se traduce)</td><td>cosas, animales o ideas: <i>It is a dog</i></td></tr>
+    <tr><td><b>We</b></td><td>nosotros</td><td>tú y otras personas juntas</td></tr>
+    <tr><td><b>They</b></td><td>ellos, ellas</td><td>varias personas, animales o cosas</td></tr>
+   </table></div>
+   <div class="good">Truco: agrupa los pronombres. <b>He / She / It</b> forman un grupo (una sola persona o cosa, “tercera persona”) y casi siempre cambian el verbo. <b>I, You, We, They</b> suelen llevar la forma básica.</div>
+  </details>
+
+  <details><summary>2. To be: ser o estar</summary>
+   <p>En inglés solo hay <b>un verbo</b> para <i>ser</i> y <i>estar</i>. Se usa para decir:</p>
+   <ul><li><b>quién eres</b> y tu profesión: <i>I am a student.</i></li><li><b>cómo estás</b> o cómo es algo: <i>She is happy. The ball is red.</i></li><li><b>la edad</b> (¡en inglés “eres” años!): <i>I am eight.</i></li><li><b>dónde estás</b>: <i>We are at school.</i></li></ul>
+   <div class="sc"><table class="tt">
+    <tr><th>Pronombre</th><th>Afirmativa</th><th>Corta</th><th>Negativa</th><th>Pregunta</th></tr>
+    <tr><td>I</td><td>I <b>am</b></td><td>I’m</td><td>I’m not</td><td><b>Am</b> I…?</td></tr>
+    <tr><td>You / We / They</td><td>You <b>are</b></td><td>You’re</td><td>aren’t</td><td><b>Are</b> you…?</td></tr>
+    <tr><td>He / She / It</td><td>She <b>is</b></td><td>She’s</td><td>isn’t</td><td><b>Is</b> she…?</td></tr>
+   </table></div>
+   <p><b>Cómo se forma:</b> negativa = verbo + <i>not</i> (<i>He is not tall</i>). Pregunta = el verbo pasa <b>delante</b> del pronombre (<i>Is he tall?</i>).</p>
+   <button class="say" data-s="I am eight.">🔊 I am eight.</button><button class="say" data-s="She is not sad.">🔊 She is not sad.</button><button class="say" data-s="Are they your friends?">🔊 Are they your friends?</button>
+  </details>
+
+  <details><summary>3. Have got: tener</summary>
+   <p>Significa <b>tener</b>. Sirve para hablar de:</p>
+   <ul><li><b>posesiones</b>: <i>I have got a bike.</i></li><li><b>cómo eres físicamente</b>: <i>She has got green eyes.</i></li><li><b>familia y mascotas</b>: <i>We have got two cats.</i></li></ul>
+   <div class="sc"><table class="tt">
+    <tr><th>Pronombre</th><th>Afirmativa</th><th>Corta</th><th>Negativa</th><th>Pregunta</th></tr>
+    <tr><td>I / You / We / They</td><td>I <b>have</b> got</td><td>I’ve got</td><td>haven’t got</td><td><b>Have</b> you got…?</td></tr>
+    <tr><td>He / She / It</td><td>He <b>has</b> got</td><td>He’s got</td><td>hasn’t got</td><td><b>Has</b> he got…?</td></tr>
+   </table></div>
+   <div class="warn">Cuidado: con he / she / it se dice <b>has</b>, nunca “he have”. Y <i>He’s got</i> significa “él tiene”, no “él es”.</div>
+   <button class="say" data-s="I have got a bike.">🔊 I have got a bike.</button><button class="say" data-s="She has got green eyes.">🔊 She has got green eyes.</button><button class="say" data-s="Have you got a pen?">🔊 Have you got a pen?</button>
+  </details>
+
+  <details><summary>4. Can: poder o saber hacer</summary>
+   <p>Se usa para decir lo que <b>sabes hacer</b> (<i>I can swim</i>) o lo que se <b>puede</b> hacer o pedir (<i>Can I play?</i>). Es el más fácil: <b>no cambia nunca</b>, con ningún pronombre.</p>
+   <div class="sc"><table class="tt">
+    <tr><th>Afirmativa</th><th>Negativa</th><th>Pregunta</th></tr>
+    <tr><td>She <b>can</b> swim.</td><td>She <b>can’t</b> swim.</td><td><b>Can</b> she swim?</td></tr>
+   </table></div>
+   <div class="warn">Después de <i>can</i> va el verbo sin cambios: <i>She can swim</i>, no “she can swims” ni “she can to swim”.</div>
+   <button class="say" data-s="I can jump.">🔊 I can jump.</button><button class="say" data-s="He can't swim.">🔊 He can’t swim.</button><button class="say" data-s="Can you run?">🔊 Can you run?</button>
+  </details>
+
+  <details><summary>5. ¿Cuál uso? Hazte esta pregunta</summary>
+   <div class="sc"><table class="tt">
+    <tr><th>Quiero decir…</th><th>Uso</th><th>Ejemplo</th></tr>
+    <tr><td>quién soy, cómo estoy o cómo es algo</td><td><b>to be</b></td><td>He is tired.</td></tr>
+    <tr><td>qué tengo o cómo es mi cuerpo</td><td><b>have got</b></td><td>He has got blue eyes.</td></tr>
+    <tr><td>qué sé hacer o qué puedo hacer</td><td><b>can</b></td><td>He can run.</td></tr>
+   </table></div>
+   <p><b>Errores típicos</b></p>
+   <div class="warn">❌ I have eight years → ✅ <b>I am eight.</b><br>❌ She have got a dog → ✅ <b>She has got a dog.</b><br>❌ He can swims → ✅ <b>He can swim.</b><br>❌ Am happy → ✅ <b>I am happy.</b> (el pronombre nunca se omite)</div>
+   <button class="say" data-s="He is tired. He has got blue eyes. He can run.">🔊 He is tired. He has got blue eyes. He can run.</button>
+  </details>
+
+  <h2>🛠 Ahora practica con la máquina de frases</h2>
+  <div class="card">
+    <p class="hd" style="font-size:20px">1. Elige un verbo</p>
+    <div class="chips" id="vb"></div>
+    <p class="hd" style="font-size:20px">2. Elige el tipo de frase</p>
+    <div class="chips" id="md"></div>
+    <p class="hd" style="font-size:20px">3. Toca un pronombre</p>
+    <div class="chips" id="pr"></div>
+    <p class="out" id="o1">Toca un pronombre</p>
+    <p class="small" id="o2"></p>
+    <p class="small" id="o3"></p>
+    <div class="foot"><button class="btn alt" id="hear">🔊 Escuchar</button></div>
+  </div>
+  <p class="small" id="tip" style="margin-top:12px"></p>
+</section>
+
+<section id="s1" hidden>
+  <h2>Colors</h2>
+  <div class="grid" id="cg"></div>
+  <h2>Body parts</h2>
+  <p class="small">Toca una parte del cuerpo para oírla. Pulsa “Cuéntame” para ver la mini animación.</p>
+  <div class="card stage">
+    <svg id="bd" viewBox="0 0 200 270" role="img" aria-label="Personaje con partes del cuerpo">
+     <g id="hero">
+      <rect data-p="legs" x="68" y="170" width="26" height="70" rx="12" fill="#4263eb"/>
+      <rect data-p="legs" x="106" y="170" width="26" height="70" rx="12" fill="#4263eb"/>
+      <ellipse data-p="feet" cx="80" cy="246" rx="22" ry="10" fill="#343a40"/>
+      <ellipse data-p="feet" cx="120" cy="246" rx="22" ry="10" fill="#343a40"/>
+      <rect data-p="body" x="60" y="108" width="80" height="76" rx="20" fill="#e64980"/>
+      <rect data-p="arms" x="34" y="114" width="20" height="62" rx="10" fill="#e64980"/>
+      <circle data-p="hands" cx="44" cy="184" r="12" fill="#ffd8a8"/>
+      <g id="armR"><rect data-p="arms" x="146" y="114" width="20" height="62" rx="10" fill="#e64980"/><circle data-p="hands" cx="156" cy="184" r="12" fill="#ffd8a8"/></g>
+      <ellipse data-p="ears" cx="52" cy="66" rx="9" ry="13" fill="#ffd8a8"/>
+      <ellipse data-p="ears" cx="148" cy="66" rx="9" ry="13" fill="#ffd8a8"/>
+      <circle data-p="head" cx="100" cy="64" r="48" fill="#ffd8a8"/>
+      <circle data-p="eyes" class="eye" cx="82" cy="56" r="7" fill="#212529"/>
+      <circle data-p="eyes" class="eye" cx="118" cy="56" r="7" fill="#212529"/>
+      <circle data-p="nose" cx="100" cy="72" r="6" fill="#f08c00"/>
+      <path data-p="mouth" d="M80 88 Q100 106 120 88" fill="none" stroke="#c92a2a" stroke-width="8" stroke-linecap="round"/>
+     </g>
+    </svg>
+    <div>
+      <p class="cap" id="cap">Hello! Tap me.</p>
+      <div class="foot" style="justify-content:flex-start"><button class="btn" id="story">▶ Cuéntame</button><button class="btn alt" id="tst">🎯 Reto</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2" hidden>
+  <div class="card" id="qz">
+    <div class="bar"><i id="pb"></i></div>
+    <p class="small" id="cn"></p>
+    <div id="big" aria-hidden="true"></div>
+    <p id="q"></p>
+    <div class="foot" style="justify-content:center;margin:0 0 10px"><button class="btn alt" id="qs" hidden>🔊 Escuchar</button></div>
+    <div class="opts" id="op"></div>
+    <p id="fb" hidden></p>
+    <div class="foot"><button class="btn" id="nx" hidden>Siguiente</button></div>
+  </div>
+  <div class="card" id="rs" hidden>
+    <p class="small">Resultado</p><p class="score" id="sc"></p><p id="ms"></p><div id="wl"></div>
+    <div class="foot"><button class="btn alt" id="rt" hidden>Repetir las falladas</button><button class="btn" id="rs0">Empezar de nuevo</button></div>
+  </div>
+</section>
+
+<section id="s3" hidden>
+  <h2>🎧 Color Tap</h2>
+  <div class="card">
+    <p class="small" id="cgi">Escucha el color y tócalo. 10 rondas.</p>
+    <div class="foot" style="justify-content:flex-start"><button class="btn" id="cgs">▶ Empezar</button><button class="btn alt" id="cgr" hidden>🔊 Repetir</button></div>
+    <div class="grid" id="cg2" style="margin-top:10px"></div>
+  </div>
+  <h2>🧩 Sentence Builder</h2>
+  <div class="card">
+    <p class="small">Toca las palabras en orden para formar la frase.</p>
+    <div class="slot" id="sl" aria-label="Tu frase"></div>
+    <div class="chips" id="pl"></div>
+    <p class="msg" id="sm" hidden></p>
+    <div class="foot"><button class="btn" id="sn" hidden>Otra frase</button></div>
+  </div>
+</section>
+</main>
+<script>
+var $=function(s){return document.querySelector(s)};
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function speak(w,cb){if(!w||!window.speechSynthesis)return;try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;if(cb)u.onend=cb;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function react(ok){var m=$("#mc");m.className="";void m.offsetWidth;m.className=ok?"hop":"shake";m.textContent=ok?"🦊":"🙈";if(ok)setTimeout(function(){m.textContent="🦊"},900)}
+function tab(n){for(var k=0;k<4;k++){$("#s"+k).hidden=k!==n;$("#t"+k).setAttribute("aria-selected",k===n)}if(n===2&&!list.length)qstart(Q)}
+for(var k=0;k<4;k++)(function(k){$("#t"+k).onclick=function(){tab(k)}})(k);
+
+/* ---- Teoría ---- */
+var PR=["I","You","He","She","It","We","They"];
+var VB={
+be:{n:"To be",t:"happy",
+ aux:["am","are","is","is","is","are","are"],
+ con:["I’m","You’re","He’s","She’s","It’s","We’re","They’re"],
+ neg:["I’m not","You aren’t","He isn’t","She isn’t","It isn’t","We aren’t","They aren’t"],
+ tip:"To be = ser / estar. I am, you are, he/she/it is, we/you/they are. Negativa: añade not. Pregunta: el verbo va primero."},
+have:{n:"Have got",t:"got a red ball",
+ aux:["have","have","has","has","has","have","have"],
+ con:["I’ve","You’ve","He’s","She’s","It’s","We’ve","They’ve"],
+ neg:["I haven’t","You haven’t","He hasn’t","She hasn’t","It hasn’t","We haven’t","They haven’t"],
+ tip:"Have got = tener. He / she / it usan has. Negativa: haven’t / hasn’t. Pregunta: Have I got…? Has she got…?"},
+can:{n:"Can",t:"swim",
+ aux:["can","can","can","can","can","can","can"],con:null,
+ neg:["I can’t","You can’t","He can’t","She can’t","It can’t","We can’t","They can’t"],
+ tip:"Can = poder / saber. Es igual para todos los pronombres. Negativa: can’t. Pregunta: Can you swim?"}
+};
+var cv="be",cm=0,cp=-1,MD=["✔ Afirmativa","✖ Negativa","? Pregunta"];
+function lc(s){return(s[0]==="I"&&(s.length===1||s[1]==="’"||s[1]===" "))?s:s[0].toLowerCase()+s.slice(1)}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function chips(id,arr,cur,fn){var b=$(id);b.innerHTML="";arr.forEach(function(x,i){var c=document.createElement("button");c.className="chip";c.textContent=x;c.setAttribute("aria-pressed",i===cur);c.onclick=function(){fn(i)};b.appendChild(c)})}
+function theory(sp){
+  var v=VB[cv];
+  chips("#vb",Object.keys(VB).map(function(k){return VB[k].n}),Object.keys(VB).indexOf(cv),function(i){cv=Object.keys(VB)[i];theory(1)});
+  chips("#md",MD,cm,function(i){cm=i;theory(1)});
+  chips("#pr",PR,cp,function(i){cp=i;theory(1)});
+  $("#tip").textContent="💡 "+v.tip;
+  if(cp<0)return;
+  var p=PR[cp],a=v.aux[cp],f,s="",l="";
+  if(cm===0){f=p+" "+a+" "+v.t+".";s=v.con?v.con[cp]+" "+v.t+".":"";}
+  else if(cm===1){f=p+" "+a+" not "+v.t+".";s=v.neg[cp]+" "+v.t+".";}
+  else{f=cap(a)+" "+lc(p)+" "+v.t+"?";l="Yes, "+lc(p)+" "+a+".  /  No, "+lc(v.neg[cp])+".";}
+  $("#o1").textContent=f;$("#o2").textContent=s?"Forma corta: "+s:"";$("#o3").textContent=l;
+  if(sp)speak(f);
+}
+$("#hear").onclick=function(){speak($("#o1").textContent)};
+theory(0);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".say");if(b)speak(b.getAttribute("data-s"))});
+
+/* ---- Vocab ---- */
+var C=[["red","#e03131"],["blue","#1c7ed6"],["green","#2f9e44"],["yellow","#fcc419"],["orange","#f76707"],["pink","#f06595"],["purple","#7048e8"],["black","#212529"],["white","#ffffff"],["brown","#8d5524"]];
+function swatches(id,label,fn){C.forEach(function(c){var b=document.createElement("button");b.className="sw";b.style.background=c[1];b.setAttribute("aria-label",c[0]);if(label)b.innerHTML="<span>"+c[0]+"</span>";b.onclick=function(){fn(c[0])};$(id).appendChild(b)})}
+swatches("#cg",true,function(n){speak(n)});
+var bd=$("#bd"),testing=null,PARTS=["head","eyes","nose","mouth","ears","arms","hands","legs","feet","body"];
+function hl(n){document.querySelectorAll('[data-p="'+n+'"]').forEach(function(e){e.classList.add("hl");setTimeout(function(){e.classList.remove("hl")},900)})}
+bd.addEventListener("click",function(e){
+  var n=e.target.getAttribute&&e.target.getAttribute("data-p");if(!n)return;
+  hl(n);
+  if(testing){var ok=n===testing;react(ok);if(ok){$("#cap").textContent="✅ Yes! "+n+"!";speak("Yes! "+n);testing=null;$("#tst").textContent="🎯 Reto"}else{$("#cap").textContent="❌ That’s the "+n+". Touch the "+testing+".";speak("Touch the "+testing)}}
+  else{$("#cap").textContent=n;speak(n)}
+});
+$("#tst").onclick=function(){testing=PARTS[Math.floor(Math.random()*PARTS.length)];$("#cap").textContent="Touch the "+testing+"!";speak("Touch the "+testing);$("#tst").textContent="🎯 Otra"};
+var ST=[["Hello! I am Leo.","wave"],["I am happy. I am not sad.","jump"],["I have got two eyes and one nose.",""],["I have got two arms and two legs.","wave"],["I can jump! Can you jump?","jump"],["Yes, I can! Bye!","wave"]],playing=false;
+$("#story").onclick=function(){
+  if(playing)return;playing=true;testing=null;var i=0;
+  (function step(){
+    if(i>=ST.length){playing=false;bd.className="";$("#cap").textContent="The end! 🎉";react(true);return}
+    var l=ST[i++];$("#cap").textContent=l[0];bd.className="";void bd.getBoundingClientRect();bd.className=l[1];
+    var done=false,go=function(){if(!done){done=true;setTimeout(step,500)}};
+    speak(l[0],go);setTimeout(go,l[0].length*90+2200);
+  })();
+};
+
+/* ---- Quiz ---- */
+var Q=[
+{q:"She ___ happy.",o:["is","am","are","have"],e:"She / he / it + is."},
+{q:"I ___ not a teacher.",o:["am","is","are","has"],e:"I + am: I am not (I’m not)."},
+{q:"They ___ my friends.",o:["are","is","am","has"],e:"They / we / you + are."},
+{q:"___ he a student?",o:["Is","Are","Am","Has"],e:"En preguntas con to be, el verbo va primero: Is he…?"},
+{q:"He ___ got a dog.",o:["has","have","is","can"],e:"He / she / it + has got."},
+{q:"We ___ got two cats.",o:["have","has","are","is"],e:"We / you / they / I + have got."},
+{q:"(−) I ___ got a bike.",o:["haven’t","hasn’t","isn’t","don’t"],e:"Negativa de have got con I: haven’t got."},
+{q:"(−) She ___ swim.",o:["can’t","isn’t","doesn’t","haven’t"],e:"Negativa de can: can’t."},
+{q:"(?) ___ you got a pen?",o:["Have","Has","Are","Do"],e:"Pregunta: Have you got…?"},
+{big:"👃",q:"What is it?",o:["nose","ear","eye","mouth"],e:"Nose = nariz."},
+{big:"🟣",q:"What color is it?",o:["purple","pink","brown","blue"],e:"Purple = morado."},
+{q:"We walk with our ___.",o:["legs","hands","eyes","ears"],e:"Legs = piernas."},
+{say:"I have got green eyes.",q:"Listen. What color are the eyes?",o:["green","blue","brown","black"],e:"I have got green eyes."},
+{say:"Is she happy?",q:"Listen. What did you hear?",o:["Is she happy?","Are you happy?","Is he happy?","Am I happy?"],e:"Is she happy?"}
+];
+var list=[],qi=0,qs=0,wrong=[];
+function qstart(a){list=shuf(a.slice());list.forEach(function(q){q.ord=shuf([0,1,2,3])});qi=0;qs=0;wrong=[];$("#qz").hidden=false;$("#rs").hidden=true;qr()}
+function qr(){
+  var q=list[qi];
+  $("#cn").textContent="Pregunta "+(qi+1)+" de "+list.length;$("#pb").style.width=(qi/list.length*100)+"%";
+  $("#big").textContent=q.big||"";$("#q").textContent=q.q;$("#fb").hidden=true;$("#nx").hidden=true;
+  $("#qs").hidden=!q.say;
+  var box=$("#op");box.innerHTML="";
+  q.ord.forEach(function(ix){
+    var b=document.createElement("button");b.className="opt";b.textContent=q.o[ix];
+    b.onclick=function(){
+      var g=ix===0;
+      box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(x.textContent===q.o[0])x.classList.add("ok")});
+      if(g)qs++;else{b.classList.add("no");wrong.push(q)}
+      react(g);$("#fb").textContent=(g?"✅ ¡Correcto! ":"❌ Es “"+q.o[0]+"”. ")+q.e;$("#fb").hidden=false;
+      $("#nx").textContent=qi===list.length-1?"Ver resultado":"Siguiente";$("#nx").hidden=false;$("#nx").focus();
+    };
+    box.appendChild(b);
+  });
+  if(q.say)setTimeout(function(){speak(q.say)},300);
+}
+$("#qs").onclick=function(){speak(list[qi].say)};
+$("#nx").onclick=function(){if(qi<list.length-1){qi++;qr()}else{
+  $("#qz").hidden=true;$("#rs").hidden=false;$("#sc").textContent=qs+" / "+list.length;
+  var p=qs/list.length;$("#ms").textContent=p===1?"¡Perfecto! 🏆":p>=.7?"¡Muy bien! Repasa lo fallado.":"Vuelve a Teoría y prueba otra vez.";
+  $("#wl").innerHTML=wrong.map(function(q){return'<div class="wr">'+q.q+" → <b>"+q.o[0]+"</b></div>"}).join("");$("#rt").hidden=!wrong.length;
+}};
+$("#rt").onclick=function(){qstart(wrong)};$("#rs0").onclick=function(){qstart(Q)};
+
+/* ---- Juegos ---- */
+var cr=0,csc=0,ct="";
+swatches("#cg2",false,function(n){
+  if(!ct)return;var ok=n===ct;react(ok);if(ok)csc++;
+  $("#cgi").textContent=(ok?"✅ ":"❌ Era "+ct+". ")+"Aciertos: "+csc+" / "+cr;cnext();
+});
+function cnext(){
+  if(cr>=10){ct="";$("#cgi").textContent="Final: "+csc+" de 10. "+(csc>=9?"🏆 ¡Genial!":csc>=6?"👏 ¡Bien!":"💪 ¡Sigue practicando!");$("#cgs").hidden=false;$("#cgs").textContent="▶ Jugar otra vez";$("#cgr").hidden=true;return}
+  cr++;ct=C[Math.floor(Math.random()*C.length)][0];setTimeout(function(){speak(ct)},500);
+}
+$("#cgs").onclick=function(){cr=0;csc=0;$("#cgs").hidden=true;$("#cgr").hidden=false;$("#cgi").textContent="Ronda 1 de 10. ¡Escucha!";cnext()};
+$("#cgr").onclick=function(){speak(ct)};
+var SB=[["I am happy","."],["She has got two dogs","."],["He is not a teacher","."],["Are you a student","?"],["We have got blue eyes","."],["They can swim","."],["Has he got a red ball","?"]],si=-1,sel=[],pool=[],cur=null;
+function sdraw(){
+  var s=$("#sl"),p=$("#pl");s.innerHTML="";p.innerHTML="";
+  sel.forEach(function(x,i){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){pool.push(sel.splice(i,1)[0]);sdraw()};s.appendChild(b)});
+  pool.forEach(function(x,i){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){sel.push(pool.splice(i,1)[0]);sdraw();scheck()};p.appendChild(b)});
+}
+function scheck(){
+  if(pool.length)return;var m=$("#sm"),ok=sel.join(" ")===cur[0];m.hidden=false;react(ok);
+  if(ok){m.textContent="✅ "+sel.join(" ")+cur[1];speak(sel.join(" ")+cur[1]);$("#sn").hidden=false}
+  else m.textContent="❌ Casi. Toca palabras de tu frase para quitarlas y prueba otra vez."
+}
+function snext(){si=(si+1)%SB.length;cur=SB[si];sel=[];pool=shuf(cur[0].split(" "));$("#sm").hidden=true;$("#sn").hidden=true;sdraw()}
+$("#sn").onclick=snext;snext();
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f7ff">
+<title>What time is it? — Aprende la hora en inglés</title>
+<style>
+:root{--ink:#172344;--muted:#596783;--blue:#3559d7;--pale:#edf1ff;--coral:#f47b67;--mint:#dff7ef;--yellow:#fff2c8;--line:#dce3f3;--white:#fff;--shadow:0 12px 32px #24345f14}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7ff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid #f1a62b;outline-offset:3px}
+header{background:linear-gradient(120deg,#243b91,#5775e6);color:white;padding:32px 20px 28px}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.78rem;text-transform:uppercase;opacity:.88}
+header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:.55rem 0}
+header p{max-width:700px;margin:.5rem 0 0;color:#e4eaff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff70;border-radius:999px;padding:7px 13px;font-size:.9rem}
+main{padding:26px 0 56px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);margin:18px 0}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 8px}
+h3{margin:0 0 7px;font-size:1.12rem}
+.lead{color:var(--muted);margin:.2rem 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.lesson{border-radius:18px;padding:18px;background:#f5f7ff;border:1px solid var(--line);min-height:100%}
+.lesson:nth-child(2){background:#fff8e9}.lesson:nth-child(3){background:#effbf7}.lesson:nth-child(4){background:#fff2ef}
+.rule{font-weight:800;color:var(--blue);font-size:1.2rem}
+.example{font-size:1.08rem}
+small,.muted{color:var(--muted)}
+.visual{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.clock{width:112px;height:112px;flex:none}
+.clock-face{fill:#fff;stroke:#cbd5ed;stroke-width:3}
+.tick{stroke:#9ba9cb;stroke-width:2}
+.hand{stroke:#273b76;stroke-width:4;stroke-linecap:round}
+.hand.minute{stroke:var(--coral);stroke-width:3}
+.pin{fill:var(--blue)}
+svg text{font:700 12px system-ui;fill:var(--ink)}
+.interactive{background:#edf1ff;border-radius:16px;padding:16px;margin-top:16px}
+.control-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+input[type=range]{accent-color:var(--blue);width:min(100%,360px)}
+output{font-size:1.3rem;font-weight:800;color:var(--blue)}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;background:#fff;font-weight:700;font-size:.85rem}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.time-half{border-radius:12px;padding:12px;background:#fff}
+.time-half:first-child{border-top:4px solid var(--coral)}
+.time-half:last-child{border-top:4px solid var(--blue)}
+.digital{font-size:1.65rem;letter-spacing:.08em;font-weight:850;background:#172344;color:#bfffe9;padding:9px 14px;border-radius:10px;display:inline-block}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}
+.btn.secondary{background:#e9edfb;color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.game-top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.badge{background:var(--pale);padding:7px 12px;border-radius:999px;font-weight:800}
+.question{font-size:1.35rem;font-weight:800;margin:20px 0 12px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.answer{padding:12px;border:2px solid var(--line);background:white;border-radius:13px;cursor:pointer;text-align:left;font-weight:700;color:var(--ink)}
+.answer:hover{border-color:var(--blue);background:#f6f8ff}
+.feedback{padding:13px 15px;border-radius:13px;margin-top:15px}
+.feedback.good{background:var(--mint);color:#145b43}
+.feedback.bad{background:#fff0ed;color:#842f25}
+[hidden]{display:none!important}
+.tokens{display:flex;gap:8px;flex-wrap:wrap;min-height:56px;padding:10px;border:2px dashed #bac6e2;border-radius:14px;background:#f9faff}
+.tokens.bank{background:#fff}
+.token{border:1px solid #bac6e2;border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);font-weight:750;cursor:grab;touch-action:manipulation;user-select:none}
+.token.selected{outline:3px solid #f1a62b;background:#fff7df}
+.token.dragging{opacity:.45}
+.zone-label{font-weight:750;margin:13px 0 5px}
+.game-help{font-size:.92rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:4px 16px 28px}
+@media(max-width:520px){header{padding-top:25px}.card{border-radius:17px}.timeline{grid-template-columns:1fr}.question{font-size:1.18rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Inglés · práctica interactiva</div>
+    <h1>What time is it?</h1>
+    <p>Aprende a leer el reloj y a decir la hora en inglés. Explora la guía visual y luego prueba varios retos.</p>
+    <nav aria-label="Secciones">
+      <a href="#guia">Guía visual</a><a href="#explora">Explora el reloj</a><a href="#juego">Jugar</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="guia" aria-labelledby="guide-title">
+    <h2 id="guide-title">La hora, de un vistazo</h2>
+    <p class="lead">En inglés puedes expresar la hora con la posición de las manecillas o con los números del reloj digital.</p>
+    <div class="grid">
+      <article class="lesson">
+        <h3>En punto</h3><div class="rule"> o’clock</div>
+        <div class="visual"><svg class="clock" viewBox="0 0 120 120" role="img" aria-label="Reloj con las dos manecillas en el doce"><circle class="clock-face" cx="60" cy="60" r="53"/><path class="tick" d="M60 12v8 M108 60h-8 M60 108v-8 M12 60h8"/><path class="hand" d="M60 60V27"/><path class="hand minute" d="M60 60V20"/><circle class="pin" cx="60" cy="60" r="4"/></svg><span class="example"><strong>3:00</strong><br>It’s three o’clock.</span></div>
+        <p>Usa <strong>o’clock</strong> para una hora exacta, sin minutos.</p>
+      </article>
+      <article class="lesson">
+        <h3>Y media</h3><div class="rule"> half past + hora</div>
+        <div class="visual"><svg class="clock" viewBox="0 0 120 120" role="img" aria-label="Reloj con el minutero apuntando al seis"><circle class="clock-face" cx="60" cy="60" r="53"/><path class="tick" d="M60 12v8 M108 60h-8 M60 108v-8 M12 60h8"/><path class="hand" d="M60 60L76 32"/><path class="hand minute" d="M60 60V100"/><circle class="pin" cx="60" cy="60" r="4"/></svg><span class="example"><strong>3:30</strong><br>It’s half past three.</span></div>
+        <p><strong>Half past three</strong> significa que han pasado treinta minutos de las tres.</p>
+      </article>
+      <article class="lesson">
+        <h3>Cuartos</h3><div class="rule"> quarter past / quarter to</div>
+        <div class="visual"><svg class="clock" viewBox="0 0 120 120" role="img" aria-label="Reloj de ejemplo para un cuarto de hora"><circle class="clock-face" cx="60" cy="60" r="53"/><path class="tick" d="M60 12v8 M108 60h-8 M60 108v-8 M12 60h8"/><path class="hand" d="M60 60L76 32"/><path class="hand minute" d="M60 60L96 39"/><circle class="pin" cx="60" cy="60" r="4"/></svg><span class="example"><strong>3:15</strong><br>It’s quarter past three.</span></div>
+        <p><strong>Quarter past three</strong> = 3:15. <strong>Quarter to four</strong> = 3:45: falta un cuarto para las cuatro.</p>
+      </article>
+      <article class="lesson">
+        <h3>Otros minutos</h3><div class="rule"> minutes past / to</div>
+        <div class="visual"><svg class="clock" viewBox="0 0 120 120" role="img" aria-label="Reloj de ejemplo con minutero apuntando aproximadamente al dos"><circle class="clock-face" cx="60" cy="60" r="53"/><path class="tick" d="M60 12v8 M108 60h-8 M60 108v-8 M12 60h8"/><path class="hand" d="M60 60L76 32"/><path class="hand minute" d="M60 60L83 20"/><circle class="pin" cx="60" cy="60" r="4"/></svg><span class="example"><strong>3:10</strong><br>It’s ten past three.</span></div>
+        <p>En la primera mitad se usa <strong>past</strong>; después de la media, se puede contar cuánto falta para la hora siguiente con <strong>to</strong>.</p>
+      </article>
+    </div>
+    <div class="interactive">
+      <h3>Infografía interactiva: mueve los minutos</h3>
+      <p class="game-help">Desliza el control para ver la hora en el reloj, en palabras y en formato digital.</p>
+      <div class="control-row">
+        <label for="minute-slider">Minutos después de las tres:</label>
+        <input id="minute-slider" type="range" min="0" max="55" step="5" value="0" aria-describedby="clock-readout">
+        <output id="clock-readout" for="minute-slider" aria-live="polite"></output>
+      </div>
+      <div class="visual">
+        <svg class="clock" viewBox="0 0 120 120" role="img" id="demo-clock"><circle class="clock-face" cx="60" cy="60" r="53"/><g id="clock-ticks"></g><path class="hand" id="hour-hand" d="M60 60V32"/><path class="hand minute" id="minute-hand" d="M60 60V19"/><circle class="pin" cx="60" cy="60" r="4"/></svg>
+        <div><span class="digital" id="digital-time">3:00</span><p id="spoken-time" class="example" aria-live="polite"></p></div>
+      </div>
+      <div class="timeline" aria-label="Cómo interpretar las dos mitades de la hora">
+        <div class="time-half"><strong>Minutos 1–30 · past</strong><br>Los minutos han pasado de la hora actual.</div>
+        <div class="time-half"><strong>Minutos 31–59 · to</strong><br>Cuenta los minutos que faltan para la hora siguiente.</div>
+      </div>
+    </div>
+    <div class="interactive">
+      <h3>Formato digital</h3>
+      <p>En un reloj digital se leen primero la hora y luego los minutos. Por ejemplo, <span class="pill">4:05</span> se puede decir <strong>five past four</strong> o leer los dígitos: <strong>four oh five</strong>. El cero de los minutos se pronuncia <strong>oh</strong> en esta lectura.</p>
+      <p class="muted">Las expresiones con past/to son una forma de decir la hora; leer los números es otra opción clara y directa.</p>
+    </div>
+  </section>
+  <section class="card" id="explora">
+    <h2>Pistas rápidas</h2>
+    <div class="grid">
+      <div class="lesson"><h3>Mira el minutero</h3><p>En :15 está en el tres: <strong>quarter past</strong>. En :30 está en el seis: <strong>half past</strong>. En :45 está en el nueve: <strong>quarter to</strong> la hora siguiente.</p></div>
+      <div class="lesson"><h3>Recuerda el cambio de hora</h3><p>Con <strong>to</strong>, di la hora que viene: 6:50 = <strong>ten to seven</strong>, no “ten to six”.</p></div>
+      <div class="lesson"><h3>Pregunta habitual</h3><p><strong>What time is it?</strong> significa “¿Qué hora es?”. Una respuesta puede empezar con <strong>It’s…</strong>.</p></div>
+    </div>
+  </section>
+  <section class="card" id="juego" aria-labelledby="game-title">
+    <div class="game-top"><div><h2 id="game-title">Reto mixto</h2><p class="lead">Elige la respuesta correcta o construye la frase con las palabras. Cada ronda cambia al iniciar o reiniciar.</p></div><div class="badge" aria-live="polite">Puntos: <span id="score">0</span></div></div>
+    <div class="game-top"><span class="pill" id="progress">Reto 1</span><button class="btn secondary" id="restart" type="button">Nueva partida</button></div>
+    <p class="question" id="question" aria-live="polite"></p>
+    <div id="choices" class="answers"></div>
+    <div id="ordering" hidden>
+      <p class="game-help">Pulsa una palabra para seleccionarla y otra posición para moverla. También puedes arrastrarla. Con teclado, usa Tab y Enter; con una palabra seleccionada, usa ←/→ para reordenar y Retroceso para devolverla.</p>
+      <div class="zone-label">Tu frase (también puedes soltar palabras aquí)</div>
+      <div id="answer-zone" class="tokens" role="group" aria-label="Frase construida; selecciona una palabra y elige otra posición para reordenar"></div>
+      <div class="zone-label">Palabras disponibles</div>
+      <div id="bank-zone" class="tokens bank" role="group" aria-label="Palabras disponibles para construir la frase"></div>
+      <div class="control-row" style="margin-top:12px"><button class="btn secondary" id="undo-word" type="button">Deshacer última palabra</button></div>
+    </div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <button class="btn" id="next" type="button" hidden style="margin-top:14px">Siguiente reto</button>
+  </section>
+</main>
+<footer>Practica a tu ritmo: puedes usar ratón, pantalla táctil o teclado.</footer>
+<script>
+"use strict";
+const slider=document.getElementById("minute-slider");
+const readout=document.getElementById("clock-readout");
+const digital=document.getElementById("digital-time");
+const spoken=document.getElementById("spoken-time");
+const minHand=document.getElementById("minute-hand");
+const hourHand=document.getElementById("hour-hand");
+const ticks=document.getElementById("clock-ticks");
+for(let i=0;i<12;i++){
+  const a=i*Math.PI/6, x1=60+43*Math.sin(a), y1=60-43*Math.cos(a), x2=60+48*Math.sin(a), y2=60-48*Math.cos(a);
+  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);line.setAttribute("class","tick");ticks.appendChild(line);
+}
+const numberWords=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];
+function timePhrase(m){
+  const h=3, next=numberWords[(h+(m>30?1:0))%12];
+  if(m===0)return "It’s three o’clock.";
+  if(m===15)return "It’s quarter past three.";
+  if(m===30)return "It’s half past three.";
+  if(m===45)return "It’s quarter to four.";
+  if(m<=30)return `It’s ${m} minutes past three.`;
+  return `It’s ${60-m} minutes to ${next}.`;
+}
+function updateClock(){
+  const m=Number(slider.value), hour=3+m/60;
+  minHand.setAttribute("transform",`rotate(${m*6} 60 60)`);
+  hourHand.setAttribute("transform",`rotate(${hour*30} 60 60)`);
+  digital.textContent=`3:${String(m).padStart(2,"0")}`;
+  spoken.textContent=timePhrase(m);
+  readout.textContent=`${m} minutos · ${timePhrase(m)}`;
+}
+slider.addEventListener("input",updateClock);updateClock();
+
+const rounds=[
+ {type:"choose",time:"3:00",ask:"Elige cómo decir 3:00.",correct:"It’s three o’clock.",wrong:["It’s half past three.","It’s quarter to three.","It’s three past o’clock."],why:"Para una hora exacta, se dice “three o’clock”."},
+ {type:"choose",time:"7:30",ask:"¿Cuál frase corresponde a 7:30?",correct:"It’s half past seven.",wrong:["It’s quarter past seven.","It’s half to eight.","It’s seven o’clock."],why:"A los treinta minutos se usa “half past” y se nombra la hora que acaba de empezar."},
+ {type:"choose",time:"2:15",ask:"Selecciona la expresión para 2:15.",correct:"It’s quarter past two.",wrong:["It’s quarter to two.","It’s half past two.","It’s fifteen to three."],why:"A los quince minutos se dice “quarter past” la hora actual."},
+ {type:"choose",time:"5:45",ask:"¿Cómo se expresa 5:45 con quarter?",correct:"It’s quarter to six.",wrong:["It’s quarter past five.","It’s quarter to five.","It’s half past six."],why:"A las :45 falta un cuarto para la hora siguiente: “quarter to six”."},
+ {type:"choose",time:"4:10",ask:"Elige una forma con past para 4:10.",correct:"It’s ten minutes past four.",wrong:["It’s ten minutes to four.","It’s half past four.","It’s ten past five."],why:"Diez minutos después de las cuatro se expresa con “ten minutes past four”."},
+ {type:"choose",time:"6:50",ask:"¿Qué frase significa 6:50?",correct:"It’s ten minutes to seven.",wrong:["It’s ten minutes past seven.","It’s fifty to six.","It’s quarter to six."],why:"Después de la media, “to” cuenta lo que falta para la hora siguiente: faltan diez para las siete."},
+ {type:"choose",time:"4:05",ask:"¿Cómo puedes leer 4:05 diciendo los dígitos?",correct:"Four oh five.",wrong:["Four five o’clock.","Five past five.","Four fifty."],why:"En la lectura digital, el 0 de 4:05 puede decirse “oh”: “four oh five”."},
+ {type:"order",time:"9:30",ask:"Ordena las palabras para decir 9:30.",words:["It’s","half","past","nine."],answer:["It’s","half","past","nine."],why:"La estructura es “It’s + half past + hora”: “It’s half past nine.”"},
+ {type:"order",time:"1:15",ask:"Construye la frase que expresa 1:15.",words:["quarter","It’s","one.","past"],answer:["It’s","quarter","past","one."],why:"A :15 se usa “quarter past” más la hora: “It’s quarter past one.”"},
+ {type:"order",time:"8:45",ask:"Ordena una frase con to para 8:45.",words:["nine.","to","quarter","It’s"],answer:["It’s","quarter","to","nine."],why:"A :45 se dice “quarter to” la hora siguiente: “It’s quarter to nine.”"},
+ {type:"order",time:"10:20",ask:"Forma una frase para 10:20.",words:["past","It’s","twenty","ten."],answer:["It’s","twenty","past","ten."],why:"Veinte minutos después de las diez: “It’s twenty past ten.”"},
+ {type:"order",time:"2:55",ask:"Ordena la frase digital para 2:55.",words:["two","It’s","fifty-five.","past"],answer:["It’s","two","fifty-five."],why:"En formato digital puedes leer 2:55 como “It’s two fifty-five.” La palabra “past” es un distractor."}
+];
+let deck=[],index=0,score=0,current=null,tokenItems=[],selectedId=null,dragId=null,locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(){
+  deck=shuffle(rounds.map(x=>({...x,words:x.words?[...x.words]:undefined,wrong:x.wrong?[...x.wrong]:undefined})));
+  index=0;score=0;$("score").textContent=score;showRound();
+}
+function showRound(){
+  if(index>=deck.length){$("question").textContent=`Partida terminada: ${score} de ${deck.length} puntos.`;$("choices").replaceChildren();$("ordering").hidden=true;$("feedback").hidden=false;$("feedback").className="feedback good";$("feedback").textContent="¡Buen trabajo! Pulsa «Nueva partida» para probar otra combinación.";$("next").hidden=true;$("progress").textContent="Final";return}
+  current=deck[index];locked=false;selectedId=null;
+  $("progress").textContent=`Reto ${index+1} de ${deck.length}`;
+  $("question").textContent=`${current.ask}  (${current.time})`;
+  $("feedback").hidden=true;$("next").hidden=true;$("choices").replaceChildren();
+  if(current.type==="choose"){
+    $("ordering").hidden=true;$("choices").hidden=false;
+    shuffle([current.correct,...current.wrong]).forEach(text=>{
+      const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=text;b.addEventListener("click",()=>checkChoice(text));$("choices").appendChild(b);
+    });
+  }else{
+    $("choices").hidden=true;$("ordering").hidden=false;
+    const distractors=current.time==="2:55"?[]:[]; // Las palabras de cada reto se mezclan al iniciar.
+    tokenItems=shuffle(current.words.map((word,i)=>({id:`w${index}-${i}-${Math.random().toString(36).slice(2,7)}`,word,zone:"bank"})));
+    renderTokens();
+  }
+}
+function giveFeedback(ok,message){
+  locked=true;
+  const box=$("feedback");box.hidden=false;box.className=`feedback ${ok?"good":"bad"}`;box.textContent=message;
+  if(ok){score++;$("score").textContent=score}
+  $("next").hidden=false;
+}
+function checkChoice(text){
+  if(locked)return;
+  const ok=text===current.correct;
+  giveFeedback(ok,ok?`¡Correcto! ${current.why}`:`No exactamente. La respuesta es “${current.correct}”. ${current.why}`);
+}
+function renderTokens(){
+  const bank=$("bank-zone"),answer=$("answer-zone");bank.replaceChildren();answer.replaceChildren();
+  tokenItems.filter(t=>t.zone==="answer").forEach(t=>answer.appendChild(tokenButton(t)));
+  tokenItems.filter(t=>t.zone==="bank").forEach(t=>bank.appendChild(tokenButton(t)));
+}
+function tokenButton(t){
+  const b=document.createElement("button");b.type="button";b.className="token"+(selectedId===t.id?" selected":"");b.textContent=t.word;b.dataset.id=t.id;b.draggable=true;
+  b.setAttribute("aria-pressed",selectedId===t.id?"true":"false");
+  b.setAttribute("aria-label",`${t.word}${t.zone==="answer"?", en la frase":", disponible"}. Pulsa para seleccionar y mover.`);
+  b.addEventListener("click",e=>{if(dragId===t.id){dragId=null;return}handleTokenClick(t.id,e)});
+  b.addEventListener("dragstart",e=>{dragId=t.id;b.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",t.id)});
+  b.addEventListener("dragend",()=>{dragId=null;b.classList.remove("dragging")});
+  b.addEventListener("keydown",e=>handleTokenKey(e,t.id));
+  return b;
+}
+function handleTokenClick(id,e){
+  if(locked)return;
+  const item=tokenItems.find(t=>t.id===id);
+  if(selectedId===id){selectedId=null;renderTokens();return}
+  if(selectedId){
+    const source=tokenItems.find(t=>t.id===selectedId);
+    const destination=item;
+    if(source&&destination&&source.id!==destination.id){
+      source.zone=destination.zone;
+      const from=tokenItems.indexOf(source),to=tokenItems.indexOf(destination);
+      tokenItems.splice(from,1);tokenItems.splice(tokenItems.indexOf(destination),0,source);
+      selectedId=null;renderTokens();focusToken(source.id);return;
+    }
+  }
+  if(item.zone==="bank"){
+    item.zone="answer";selectedId=null;renderTokens();focusToken(item.id);
+  }else{
+    selectedId=id;renderTokens();focusToken(id);
+  }
+}
+function focusToken(id){const b=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(b)b.focus()}
+function handleTokenKey(e,id){
+  if(locked)return;
+  const item=tokenItems.find(t=>t.id===id);
+  if((e.key==="Enter"||e.key===" ")&&selectedId===id){e.preventDefault();item.zone=item.zone==="bank"?"answer":"bank";selectedId=null;renderTokens();focusToken(id);return}
+  if(e.key==="Backspace"||e.key==="Delete"){
+    if(item.zone==="answer"){e.preventDefault();item.zone="bank";selectedId=null;renderTokens();focusToken(id)}return;
+  }
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    if(selectedId!==id){selectedId=id;renderTokens();focusToken(id);return}
+    const group=tokenItems.filter(t=>t.zone===item.zone),pos=group.findIndex(t=>t.id===id),step=e.key==="ArrowLeft"?-1:1,target=group[pos+step];
+    if(target){const from=tokenItems.indexOf(item),to=tokenItems.indexOf(target);tokenItems.splice(from,1);tokenItems.splice(tokenItems.indexOf(target)+(step>0?1:0),0,item);renderTokens();focusToken(id)}
+  }
+}
+function positionDrop(targetZone,targetId,id){
+  if(locked)return;
+  const item=tokenItems.find(t=>t.id===id);if(!item)return;
+  item.zone=targetZone;
+  const from=tokenItems.indexOf(item);tokenItems.splice(from,1);
+  if(targetId){const to=tokenItems.findIndex(t=>t.id===targetId);tokenItems.splice(to<0?tokenItems.length:to,0,item)}
+  else{const last=tokenItems.map((t,i)=>t.zone===targetZone?i:-1).filter(i=>i>=0).pop();tokenItems.splice(last===undefined?tokenItems.length:last+1,0,item)}
+  selectedId=null;renderTokens();
+}
+function setupDropZone(zoneId,zone){
+  zone.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="move"});
+  zone.addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain")||dragId;const target=e.target.closest(".token");positionDrop(zoneId,target?target.dataset.id:null,id)});
+  zone.addEventListener("click",e=>{
+    if(e.target.closest(".token")||!selectedId||locked)return;
+    const item=tokenItems.find(t=>t.id===selectedId);if(item){item.zone=zoneId;positionDrop(zoneId,null,item.id)}
+  });
+  zone.addEventListener("pointerup",e=>{
+    if(!dragId||e.pointerType==="mouse")return;
+    const target=e.target.closest(".token");positionDrop(zoneId,target?target.dataset.id:null,dragId);dragId=null;
+  });
+}
+setupDropZone("answer",$("answer-zone"));setupDropZone("bank",$("bank-zone"));
+$("undo-word").addEventListener("click",()=>{if(locked)return;const last=tokenItems.filter(t=>t.zone==="answer").pop();if(last){last.zone="bank";selectedId=null;renderTokens();focusToken(last.id)}});
+$("next").addEventListener("click",()=>{index++;showRound()});
+$("restart").addEventListener("click",startGame);
+$("answer-zone").addEventListener("dblclick",e=>{const b=e.target.closest(".token");if(!b||locked)return;const t=tokenItems.find(x=>x.id===b.dataset.id);t.zone="bank";selectedId=null;renderTokens()});
+$("bank-zone").addEventListener("dblclick",e=>{const b=e.target.closest(".token");if(!b||locked)return;const t=tokenItems.find(x=>x.id===b.dataset.id);t.zone="answer";selectedId=null;renderTokens()});
+function submitOrder(){
+  if(locked)return;
+  const words=tokenItems.filter(t=>t.zone==="answer").map(t=>t.word);
+  const ok=words.join(" ")===current.answer.join(" ");
+  giveFeedback(ok,ok?`¡Muy bien! ${current.why}`:`Aún no. La respuesta correcta es “${current.answer.join(" ")}”. ${current.why}`);
+}
+$("answer-zone").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===e.currentTarget)submitOrder()});
+$("undo-word").insertAdjacentHTML("afterend",' <button class="btn" id="check-order" type="button">Comprobar frase</button>');
+$("check-order").addEventListener("click",submitOrder);
+startGame();
+</script>
+</body>
+</html>
+

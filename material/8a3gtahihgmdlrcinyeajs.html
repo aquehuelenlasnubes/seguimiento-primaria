@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lengua Castellana · Tema 7</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--r1:#be185d;--r2:#4338ca;--r3:#15803d;--bg:#f3efff;--surf:#fff;--ink:#251c45;--on:#fff;--ok:#12805c;--bad:#c4321f;--rad:10px;--br:10px;--bw:2px;--bs:solid;--sd:none;
+--a1:var(--r1);--a2:var(--r2);--a3:var(--r3);
+--line:color-mix(in srgb,var(--ink) 22%,var(--bg));--a1s:color-mix(in srgb,var(--a1) 15%,var(--surf));--a2s:color-mix(in srgb,var(--a2) 15%,var(--surf));--a3s:color-mix(in srgb,var(--a3) 15%,var(--surf));--oks:color-mix(in srgb,var(--ok) 18%,var(--surf));--bads:color-mix(in srgb,var(--bad) 16%,var(--surf));
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:color-mix(in srgb,var(--r2) 14%,#0b0f1c);--surf:color-mix(in srgb,var(--r2) 22%,#0b0f1c);--ink:#eef1ff;--on:#0b0f1c;--a1:color-mix(in srgb,var(--r1) 58%,#fff);--a2:color-mix(in srgb,var(--r2) 58%,#fff);--a3:color-mix(in srgb,var(--r3) 58%,#fff);--ok:#4fd6a0;--bad:#ff8f7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:color-mix(in srgb,var(--r2) 14%,#0b0f1c);--surf:color-mix(in srgb,var(--r2) 22%,#0b0f1c);--ink:#eef1ff;--on:#0b0f1c;--a1:color-mix(in srgb,var(--r1) 58%,#fff);--a2:color-mix(in srgb,var(--r2) 58%,#fff);--a3:color-mix(in srgb,var(--r3) 58%,#fff);--ok:#4fd6a0;--bad:#ff8f7d;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);background-image:none;color:var(--ink);font:400 18px/1.6 'Nunito',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:'DM Serif Display','Nunito',system-ui,sans-serif;font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.5rem,4vw,2.1rem)}h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:64ch}b{color:var(--a1)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.25rem}
+.hero{padding:2rem 1.25rem 1.5rem}
+.badge{display:inline-block;background:var(--a1);color:var(--on);border-radius:var(--br);padding:.1rem .9rem;font-weight:800;margin-bottom:.7rem}
+.hook{font-size:1.15rem}
+.pill{display:inline-block;background:var(--surf);border:2px solid var(--line);border-radius:var(--br);padding:.15rem .9rem;font-weight:800;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:2px solid var(--line);display:flex;gap:.5rem;padding:.6rem 1rem;overflow-x:auto}
+.nb{flex:none;background:var(--surf);border:2px solid var(--line);border-radius:var(--br);padding:.3rem .9rem;font-weight:800;font-size:.95rem}
+.nb.cur{border-color:var(--a2);background:var(--a2s)}.nb.done{border-color:var(--ok)}.nb.done::after{content:" ✓";color:var(--ok)}
+section{padding:2rem 0}
+.tabs section{display:none}.tabs section.cur{display:block}
+.theory{background:var(--surf);border:2px solid var(--line);border-radius:var(--rad);padding:1rem 1.25rem}
+.theory p:last-child{margin-bottom:0}
+.ex{background:var(--a3s);border-left:6px solid var(--a3);padding:.5rem .9rem;margin:.6rem 0;border-radius:0 8px 8px 0}
+details{margin:.5rem 0}summary{cursor:pointer;font-weight:800}
+ul{margin:.3rem 0 1rem;padding-left:1.3rem}
+.act{background:var(--surf);border:var(--bw) var(--bs) var(--ink);border-radius:var(--rad);box-shadow:var(--sd);padding:1.1rem;margin:1.4rem 0}
+.act.done h3::after{content:" ✓";color:var(--ok)}
+.intro{color:color-mix(in srgb,var(--ink) 80%,var(--surf))}
+.msg{min-height:1.7em;font-weight:800;margin:.7rem 0 0}.ok{color:var(--ok)}.no{color:var(--bad)}
+.chip,.opt,.cell{border:2px solid var(--line);background:var(--bg);border-radius:var(--br);padding:.35rem .9rem;font-weight:800}
+.chip.on{border-color:var(--a2);background:var(--a2s);transform:translateY(-2px)}
+.chip.alt{background:var(--surf)}
+.chip.done{border-color:var(--ok);background:var(--oks);cursor:default}
+.pool{display:flex;flex-wrap:wrap;gap:.55rem}
+.opts{display:grid;gap:.5rem;margin:.6rem 0}.opt{text-align:left}
+.opt.good{border-color:var(--ok);background:var(--oks)}.opt.bad{border-color:var(--bad);background:var(--bads)}
+.go{background:var(--a1);color:var(--on);border:2px solid var(--a1);border-radius:var(--br);padding:.45rem 1.2rem;font-weight:800;margin-top:.5rem}
+.hide{display:none!important}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:.8rem}.bar i{display:block;height:100%;width:0;background:var(--a2);transition:width .3s}
+.qt{font-weight:800;font-size:1.15rem;margin-bottom:.4rem}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-top:1rem}
+.bucket{border:3px dashed var(--line);border-radius:var(--rad);padding:.5rem;min-height:120px}
+.bhead{width:100%;border:0;background:var(--a2s);border-radius:var(--br);padding:.4rem;font-weight:800}
+.bl{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.col{display:grid;gap:.5rem;align-content:start}
+.zone{min-height:3.4rem;border:3px dashed var(--line);border-radius:var(--rad);padding:.5rem;display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0}
+.sent{margin:0 0 .7rem;line-height:2}
+.w{border:2px solid transparent;background:transparent;border-radius:8px;padding:0 .25rem}
+.w.on{border-color:var(--a2);background:var(--a2s)}.w.good{border-color:var(--ok);background:var(--oks)}.w.bad{border-color:var(--bad);background:var(--bads)}.w.miss{border-color:var(--bad);border-style:dashed}
+.card{display:grid;place-items:center;text-align:center;width:100%;min-height:150px;font-size:1.3rem;font-weight:700;padding:1.2rem;background:var(--a1s);border:2px solid var(--a1);border-radius:var(--rad);margin-bottom:.6rem}
+.card.back{background:var(--a3s);border-color:var(--a3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem}
+.cell{min-height:72px;background:var(--a2s);font-size:.95rem;padding:.3rem}
+.cell.up{background:var(--surf);border-color:var(--a2)}.cell.done{background:var(--oks);border-color:var(--ok)}
+input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:var(--rad);padding:.5rem .8rem}
+.ck{display:block;margin:.35rem 0}
+.res{text-align:center}.res .big{font-family:'DM Serif Display',sans-serif;font-size:2.8rem;margin:0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+@media (max-width:520px){.mt{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+</style></head><body>
+<header class="hero wrap"><span class="badge">Tema 7</span><h1>¿Eso es verdad?</h1><p class="hook">Sufijos que crean nombres, la b en los verbos, personas del verbo, ritmo en los versos y noticias.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+<nav aria-label="Secciones"></nav>
+<main class="scroll"></main>
+<footer>Lengua castellana · Primaria · Tema 7</footer>
+<script>
+const D={"mode": "scroll", "s": [{"id": "voc", "t": "Sufijos para formar sustantivos", "th": "<p>Estos sufijos crean <b>sustantivos</b> a partir de adjetivos o verbos:</p><ul><li><b>-dad</b>: bueno → bon<b>dad</b></li><li><b>-ura</b>: alto → alt<b>ura</b></li><li><b>-eza</b>: bello → bell<b>eza</b></li><li><b>-ción</b>: actuar → a<b>cción</b></li><li><b>-miento</b>: mover → movi<b>miento</b></li></ul>", "acts": [{"type": "sort", "title": "Clasifica por sufijo", "intro": "", "buckets": ["-dad", "-ura", "-eza", "-miento"], "items": [["bondad", 0], ["felicidad", 0], ["verdad", 0], ["altura", 1], ["locura", 1], ["ternura", 1], ["belleza", 2], ["tristeza", 2], ["riqueza", 2], ["movimiento", 3], ["crecimiento", 3], ["pensamiento", 3]]}, {"type": "type", "title": "Forma el sustantivo", "intro": "", "n": 6, "items": [{"q": "bello (-eza)", "a": ["belleza"], "h": "", "e": ""}, {"q": "alto (-ura)", "a": ["altura"], "h": "", "e": ""}, {"q": "triste (-eza)", "a": ["tristeza"], "h": "", "e": ""}, {"q": "limpio (-eza)", "a": ["limpieza"], "h": "", "e": ""}, {"q": "mover (-miento)", "a": ["movimiento"], "h": "", "e": ""}, {"q": "feliz (-dad)", "a": ["felicidad"], "h": "", "e": ""}, {"q": "crecer (-miento)", "a": ["crecimiento"], "h": "", "e": ""}, {"q": "amable (-dad)", "a": ["amabilidad"], "h": "", "e": ""}]}]}, {"id": "ort", "t": "La b en los verbos", "th": "<p>Se escriben con <b>b</b> los verbos acabados en <b>-bir</b>: escribir, recibir, subir, prohibir. Excepciones: <b>hervir, servir, vivir</b>.</p><p>También con <b>b</b>: el pretérito imperfecto de los verbos en <b>-ar</b> (canta<b>ba</b>) y los verbos <b>deber, beber, saber, caber, haber</b>.</p>", "acts": [{"type": "choice", "title": "¿b o v?", "intro": "", "items": [{"q": "escri_ir", "o": ["b", "v"], "a": 0, "e": ""}, {"q": "reci_ir", "o": ["b", "v"], "a": 0, "e": ""}, {"q": "vi_ir", "o": ["v", "b"], "a": 0, "e": ""}, {"q": "ser_ir", "o": ["v", "b"], "a": 0, "e": ""}, {"q": "su_ir", "o": ["b", "v"], "a": 0, "e": ""}, {"q": "canta_a", "o": ["b", "v"], "a": 0, "e": ""}, {"q": "de_er", "o": ["b", "v"], "a": 0, "e": ""}, {"q": "her_ir", "o": ["v", "b"], "a": 0, "e": ""}]}, {"type": "type", "title": "Pretérito imperfecto (él)", "intro": "", "n": 5, "items": [{"q": "cantar", "a": ["cantaba"], "h": "", "e": ""}, {"q": "saltar", "a": ["saltaba"], "h": "", "e": ""}, {"q": "bailar", "a": ["bailaba"], "h": "", "e": ""}, {"q": "mirar", "a": ["miraba"], "h": "", "e": ""}, {"q": "estudiar", "a": ["estudiaba"], "h": "", "e": ""}, {"q": "jugar", "a": ["jugaba"], "h": "", "e": ""}]}]}, {"id": "gra", "t": "Número y persona del verbo", "th": "<p>El verbo cambia según la <b>persona</b> y el <b>número</b>.</p><ul><li>Singular: yo (1.ª), tú (2.ª), él/ella (3.ª)</li><li>Plural: nosotros (1.ª), vosotros (2.ª), ellos/ellas (3.ª)</li></ul><div class=\"ex\">cant<b>o</b> (1.ª sing.), cant<b>áis</b> (2.ª plural)</div>", "acts": [{"type": "sort", "title": "¿Qué persona es?", "intro": "", "buckets": ["1.ª persona", "2.ª persona", "3.ª persona"], "items": [["canto", 0], ["cantamos", 0], ["como", 0], ["vivimos", 0], ["cantas", 1], ["cantáis", 1], ["comes", 1], ["canta", 2], ["cantan", 2], ["escriben", 2]]}, {"type": "choice", "title": "Singular o plural", "intro": "", "items": [{"q": "«Cantan» está en...", "o": ["plural", "singular"], "a": 0, "e": ""}, {"q": "«Como» es...", "o": ["1.ª persona del singular", "3.ª del plural", "2.ª del singular"], "a": 0, "e": ""}, {"q": "«Vivimos» es...", "o": ["1.ª del plural", "1.ª del singular", "3.ª del plural"], "a": 0, "e": ""}, {"q": "«Escribes» es...", "o": ["2.ª del singular", "2.ª del plural", "3.ª del singular"], "a": 0, "e": ""}]}, {"type": "order", "title": "Ordena la frase", "intro": "", "items": [["Nosotros", "cantamos", "en", "el", "coro"], ["Ellos", "escriben", "una", "carta"], ["Yo", "leo", "cada", "noche"]]}]}, {"id": "txt", "t": "Con buen ritmo: la medida de los versos", "th": "<p>Para medir un verso se cuentan sus <b>sílabas métricas</b>. Con la <b>sinalefa</b>, la vocal final de una palabra y la vocal inicial de la siguiente se unen en una sola sílaba.</p><p>Verso de <b>arte menor</b>: hasta 8 sílabas. De <b>arte mayor</b>: 9 o más.</p>", "acts": [{"type": "flip", "title": "Vocabulario del poema", "intro": "", "cards": [["Verso", "Cada línea de un poema"], ["Estrofa", "Grupo de versos"], ["Rima", "Coincidencia de sonidos al final"], ["Sinalefa", "Unión de vocal final e inicial"], ["Arte menor", "Versos de hasta 8 sílabas"]]}, {"type": "choice", "title": "Cuenta las sílabas", "intro": "Con sinalefa.", "items": [{"q": "«Mi gato es muy pequeño»: sílabas métricas", "o": ["7", "8", "9"], "a": 0, "e": "Se une to-es en una sílaba (sinalefa)."}, {"q": "«La luna sale temprano»: sílabas métricas", "o": ["8", "7", "9"], "a": 0, "e": ""}, {"q": "«Canta el pájaro en la rama»: sílabas métricas", "o": ["8", "9", "10"], "a": 0, "e": "Se unen «canta el» y «pájaro en»."}, {"q": "«Mariposa» tiene...", "o": ["4 sílabas", "3 sílabas", "5 sílabas"], "a": 0, "e": ""}, {"q": "Un verso de 8 sílabas es de arte...", "o": ["menor", "mayor", "medio"], "a": 0, "e": ""}, {"q": "Un verso de 11 sílabas es de arte...", "o": ["mayor", "menor", "medio"], "a": 0, "e": ""}]}]}, {"id": "esc", "t": "Redacta una noticia", "th": "<p>Una <b>noticia</b> cuenta un hecho real. Tiene <b>titular</b>, <b>entradilla</b> (qué, quién, cuándo y dónde) y <b>cuerpo</b> con los detalles.</p>", "acts": [{"type": "write", "title": "Tu noticia", "intro": "Inventa una noticia del cole.", "min": 35, "ph": "TITULAR...", "checks": ["Tiene un titular claro", "La entradilla dice qué, quién, cuándo y dónde", "El cuerpo da más detalles", "No mezcla opiniones", "Está escrita en 3.ª persona"], "model": "El colegio planta 20 árboles. Ayer, los alumnos de 4.º plantaron 20 árboles en el patio con ayuda de las familias. Los árboles darán sombra al recreo el próximo verano."}]}, {"id": "reto", "t": "Reto final", "th": "<p>10 preguntas al azar de un repertorio más grande.</p>", "acts": [{"type": "choice", "title": "Cuestionario del Tema 7", "intro": "", "n": 10, "key": "lc_t7", "items": [{"q": "Los sufijos -dad, -ura, -eza y -miento forman...", "o": ["sustantivos", "adjetivos", "verbos"], "a": 0, "e": ""}, {"q": "«Felicidad» se forma con el sufijo...", "o": ["-dad", "-ura", "-eza"], "a": 0, "e": ""}, {"q": "«Altura» viene de...", "o": ["alto", "altar", "alzar"], "a": 0, "e": ""}, {"q": "«Tristeza» se forma con...", "o": ["-eza", "-dad", "-miento"], "a": 0, "e": ""}, {"q": "«Movimiento» viene del verbo...", "o": ["mover", "mojar", "morir"], "a": 0, "e": ""}, {"q": "¿Cómo se escribe bien?", "o": ["escribir", "escrivir", "escribír"], "a": 0, "e": ""}, {"q": "¿Cómo se escribe bien?", "o": ["recibir", "recivir", "resibir"], "a": 0, "e": ""}, {"q": "¿Qué verbo en -ir se escribe con v?", "o": ["vivir", "subir", "recibir"], "a": 0, "e": ""}, {"q": "¿Cómo se escribe bien?", "o": ["hervir", "herbir", "ervir"], "a": 0, "e": ""}, {"q": "El pretérito imperfecto de cantar es...", "o": ["cantaba", "cantava", "cantaua"], "a": 0, "e": ""}, {"q": "¿Cómo se escribe bien?", "o": ["beber", "bever", "vever"], "a": 0, "e": ""}, {"q": "«Cantamos» está en...", "o": ["1.ª persona del plural", "1.ª del singular", "2.ª del plural"], "a": 0, "e": ""}, {"q": "«Tú cantas» está en...", "o": ["2.ª persona del singular", "1.ª del singular", "3.ª del plural"], "a": 0, "e": ""}, {"q": "«Ellos» corresponde a la...", "o": ["3.ª persona del plural", "2.ª del singular", "1.ª del plural"], "a": 0, "e": ""}, {"q": "Un verbo en singular se refiere a...", "o": ["una sola persona o cosa", "varias personas", "una acción pasada"], "a": 0, "e": ""}, {"q": "La sinalefa une...", "o": ["la vocal final de una palabra con la inicial de la siguiente", "dos versos", "dos estrofas"], "a": 0, "e": ""}, {"q": "Un verso de arte menor tiene...", "o": ["hasta 8 sílabas", "más de 8 sílabas", "solo 2 sílabas"], "a": 0, "e": ""}, {"q": "El titular de una noticia es...", "o": ["su título", "su final", "una opinión"], "a": 0, "e": ""}, {"q": "La entradilla de una noticia responde a...", "o": ["qué, quién, cuándo y dónde", "tu opinión", "un chiste"], "a": 0, "e": ""}, {"q": "Una noticia debe contar...", "o": ["hechos reales", "historias inventadas", "solo opiniones"], "a": 0, "e": ""}]}]}]};
+
+const $=(s,e=document)=>e.querySelector(s);
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+const pick=(a,n)=>sh(a).slice(0,n);
+const shake=n=>{n.classList.remove('shake');void n.offsetWidth;n.classList.add('shake')};
+const msgEl=()=>{const m=el('p','msg');m.setAttribute('role','status');return m};
+const say=(m,t,ok)=>{m.textContent=t;m.className='msg'+(ok===true?' ok':ok===false?' no':'')};
+let total=0,doneN=0;
+function fin(b){
+  if(b.classList.contains('done'))return;
+  b.classList.add('done');doneN++;
+  $('#prog').textContent='⭐ '+doneN+' / '+total+(doneN===total?' 🏆':'');
+  const sec=b.closest('section');
+  if([...sec.querySelectorAll('.act')].every(x=>x.classList.contains('done')))$('#n-'+sec.id).classList.add('done');
+}
+const A={};
+A.sort=(c,b,fin)=>{
+  const pool=el('div','pool'),bk=el('div','buckets'),m=msgEl();let sel=null,left=c.items.length;
+  sh(c.items).forEach(([w,k])=>{const x=el('button','chip',w);x.type='button';x.dataset.k=k;
+    x.onclick=()=>{if(x.disabled)return;if(sel)sel.classList.remove('on');sel=x;x.classList.add('on');say(m,'Ahora toca la caja de «'+w+'».')};pool.append(x)});
+  c.buckets.forEach((n,k)=>{const bx=el('div','bucket'),h=el('button','bhead',n),l=el('div','bl');h.type='button';bx.append(h,l);
+    h.onclick=()=>{
+      if(!sel){say(m,'Primero toca un elemento.',false);return}
+      if(+sel.dataset.k===k){sel.classList.remove('on');sel.classList.add('done');sel.disabled=true;l.append(sel);sel=null;left--;
+        if(!left){say(m,'¡Todo en su sitio!',true);fin(b)}else say(m,'¡Correcto!',true)}
+      else{shake(bx);say(m,'«'+sel.textContent+'» no va en «'+n+'».',false)}};
+    bk.append(bx)});
+  b.append(pool,bk,m);
+};
+A.choice=(c,b,fin)=>{
+  const q=el('div','qa'),m=msgEl(),nx=el('button','go hide','Siguiente'),bar=el('div','bar'),fl=el('i');
+  nx.type='button';bar.append(fl);b.append(bar,q,m,nx);
+  let bst=0;if(c.key){try{bst=+localStorage.getItem(c.key)||0}catch(e){}}
+  let set,i,score;
+  function start(){set=pick(c.items,c.n||c.items.length);i=0;score=0;show()}
+  function show(){
+    nx.classList.add('hide');say(m,'');q.innerHTML='';fl.style.width=(i/set.length*100)+'%';
+    const it=set[i];q.append(el('p','qt',(i+1)+'/'+set.length+'  '+it.q));
+    const os=it.o.map((t,k)=>[t,k]),row=el('div','opts');
+    (c.fixed?os:sh(os)).forEach(([t,k])=>{const o=el('button','opt',t);o.type='button';
+      o.onclick=()=>{
+        row.querySelectorAll('button').forEach(x=>x.disabled=true);
+        if(k===it.a){score++;o.classList.add('good');say(m,'¡Correcto! '+(it.e||''),true)}
+        else{o.classList.add('bad');row.querySelectorAll('button').forEach(x=>{if(x.textContent===it.o[it.a])x.classList.add('good')});say(m,'Era «'+it.o[it.a]+'». '+(it.e||''),false)}
+        nx.textContent=i<set.length-1?'Siguiente':'Ver resultado';nx.classList.remove('hide')};
+      row.append(o)});
+    q.append(row);
+  }
+  nx.onclick=()=>{if(i<set.length-1){i++;show()}else end()};
+  function end(){
+    fl.style.width='100%';q.innerHTML='';nx.classList.add('hide');say(m,'');
+    const r=el('div','res'),p=score/set.length;
+    r.append(el('p','big',score+' / '+set.length));
+    r.append(el('p','',p===1?'¡Perfecto! Eres un crack.':p>=.7?'¡Muy bien! Casi lo tienes.':p>=.5?'Vas bien. Repasa la teoría y prueba otra vez.':'Repasa la teoría y vuelve a intentarlo, ¡puedes!'));
+    if(c.key){if(score>bst){bst=score;try{localStorage.setItem(c.key,String(bst))}catch(e){}}r.append(el('p','','Tu mejor puntuación: '+bst))}
+    const re=el('button','go','Probar con otras preguntas');re.type='button';re.onclick=start;r.append(re);q.append(r);fin(b);
+  }
+  start();
+};
+A.tf=(c,b,fin)=>A.choice({n:c.n,fixed:1,items:c.items.map(([q,v,e])=>({q,o:['Verdadero','Falso'],a:v?0:1,e}))},b,fin);
+A.match=(c,b,fin)=>{
+  const mp={};c.pairs.forEach(([l,r])=>mp[l]=r);
+  const g=el('div','mt'),L=el('div','col'),R=el('div','col'),m=msgEl();let sl=null,left=c.pairs.length;
+  sh(c.pairs).forEach(([l])=>{const x=el('button','chip',l);x.type='button';
+    x.onclick=()=>{if(x.disabled)return;if(sl)sl.classList.remove('on');sl=x;x.classList.add('on');say(m,'Ahora elige su pareja.')};L.append(x)});
+  sh(c.pairs).forEach(([,r])=>{const x=el('button','chip alt',r);x.type='button';
+    x.onclick=()=>{
+      if(x.disabled)return;if(!sl){say(m,'Primero toca un elemento de la izquierda.',false);return}
+      if(mp[sl.textContent]===r){sl.classList.remove('on');sl.classList.add('done');x.classList.add('done');sl.disabled=x.disabled=true;sl=null;left--;
+        if(!left){say(m,'¡Todas las parejas!',true);fin(b)}else say(m,'¡Correcto!',true)}
+      else{shake(x);say(m,'Esa no es la pareja. Prueba otra.',false)}};R.append(x)});
+  g.append(L,R);b.append(g,m);
+};
+A.order=(c,b,fin)=>{
+  const m=msgEl(),zone=el('div','zone'),pool=el('div','pool'),ck=el('button','go','Comprobar'),nx=el('button','go hide','Siguiente'),rs=el('button','chip','Borrar'),bt=el('div','pool');
+  ck.type=nx.type=rs.type='button';bt.append(ck,rs,nx);let i=0;
+  function show(){
+    const it=c.items[i];zone.innerHTML='';pool.innerHTML='';nx.classList.add('hide');ck.classList.remove('hide');rs.classList.remove('hide');
+    sh(it).forEach(w=>{const x=el('button','chip',w);x.type='button';x.onclick=()=>{(x.parentNode===pool?zone:pool).append(x)};pool.append(x)});
+    say(m,'Frase '+(i+1)+' de '+c.items.length+'. Toca las palabras en orden.');
+  }
+  ck.onclick=()=>{
+    const s=[...zone.children].map(x=>x.textContent).join(' ');
+    if(s===c.items[i].join(' ')){[...zone.children].forEach(x=>{x.disabled=true;x.classList.add('done')});say(m,'¡Bien ordenada!',true);ck.classList.add('hide');rs.classList.add('hide');
+      if(i<c.items.length-1)nx.classList.remove('hide');else fin(b)}
+    else{shake(zone);say(m,'Todavía no suena bien. Léela en voz alta y prueba otra vez.',false)}};
+  rs.onclick=()=>{[...zone.children].forEach(x=>pool.append(x))};
+  nx.onclick=()=>{i++;show()};
+  b.append(pool,zone,bt,m);show();
+};
+A.type=(c,b,fin)=>{
+  const m=msgEl(),q=el('p','qt'),inp=document.createElement('input'),ck=el('button','go','Comprobar'),nx=el('button','go hide','Siguiente'),row=el('div','opts');
+  inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.setAttribute('aria-label','Tu respuesta');
+  ck.type=nx.type='button';row.append(inp,ck,nx);b.append(q,row,m);
+  const it=pick(c.items,c.n||c.items.length);let i=0,tries=0,sc=0;
+  function show(){inp.value='';inp.disabled=false;tries=0;ck.classList.remove('hide');nx.classList.add('hide');q.textContent=(i+1)+'/'+it.length+'  '+it[i].q;say(m,'')}
+  function end1(g){if(g)sc++;inp.disabled=true;ck.classList.add('hide');nx.textContent=i<it.length-1?'Siguiente':'Terminar';nx.classList.remove('hide')}
+  function chk(){
+    const v=inp.value.trim().toLowerCase();if(!v)return;const t=it[i];
+    if(t.a.map(x=>x.toLowerCase()).includes(v)){say(m,'¡Correcto! '+(t.e||''),true);end1(tries===0)}
+    else if(++tries<2){shake(inp);say(m,'Todavía no. '+(t.h||'Revisa las letras y las tildes.'),false)}
+    else{say(m,'La respuesta era «'+t.a[0]+'». '+(t.e||''),false);end1(false)}
+  }
+  ck.onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
+  nx.onclick=()=>{if(i<it.length-1){i++;show()}else{q.textContent='Has acertado '+sc+' de '+it.length+' a la primera.';row.classList.add('hide');say(m,'');fin(b)}};
+  show();
+};
+A.mark=(c,b,fin)=>{
+  const m=msgEl(),box=el('div','txt'),ck=el('button','go','Comprobar'),ws=[];ck.type='button';
+  c.items.forEach(s=>{const p=el('p','sent');
+    s.split(' ').forEach(t=>{const x=el('button','w',t.replace(/\*/g,''));x.type='button';x._h=t.includes('*');
+      x.onclick=()=>{x.classList.remove('good','bad','miss');x.classList.toggle('on')};ws.push(x);p.append(x,document.createTextNode(' '))});
+    box.append(p)});
+  ck.onclick=()=>{
+    let ok=0,ms=0,bd=0;const tot=ws.filter(x=>x._h).length;
+    ws.forEach(x=>{x.classList.remove('good','bad','miss');const on=x.classList.contains('on');
+      if(x._h&&on){ok++;x.classList.add('good')}else if(x._h){ms++;x.classList.add('miss')}else if(on){bd++;x.classList.add('bad')}});
+    if(ok===tot&&!bd){say(m,'¡Perfecto! Las has encontrado todas ('+tot+').',true);fin(b)}
+    else say(m,'Encontradas: '+ok+' de '+tot+(bd?'. Sobran '+bd+' (en rojo)':'')+(ms?'. Faltan las de borde discontinuo':'')+'. Corrige y comprueba otra vez.',false)};
+  b.append(box,ck,m);
+};
+A.flip=(c,b,fin)=>{
+  let i=0,back=false;const seen=new Set(),n=c.cards.length;
+  const cd=el('button','card'),m=msgEl(),pv=el('button','chip','‹ Anterior'),nx=el('button','chip','Siguiente ›'),bt=el('div','pool');
+  cd.type=pv.type=nx.type='button';bt.append(pv,nx);
+  function show(){cd.textContent=back?c.cards[i][1]:c.cards[i][0];cd.classList.toggle('back',back);say(m,(i+1)+' / '+n+(back?'':'  ·  Toca la tarjeta para girarla'))}
+  cd.onclick=()=>{back=!back;if(back){seen.add(i);if(seen.size===n)fin(b)}show()};
+  pv.onclick=()=>{i=(i+n-1)%n;back=false;show()};
+  nx.onclick=()=>{i=(i+1)%n;back=false;show()};
+  b.append(cd,bt,m);show();
+};
+A.memo=(c,b,fin)=>{
+  const g=el('div','grid'),m=msgEl();let a=null,lock=false,left=c.pairs.length,mv=0;
+  const cells=[];c.pairs.forEach(([x,y],k)=>{cells.push([x,k],[y,k])});
+  sh(cells).forEach(([t,k])=>{const x=el('button','cell','?');x.type='button';
+    x.onclick=()=>{
+      if(lock||x.classList.contains('up')||x.classList.contains('done'))return;
+      x.textContent=t;x.classList.add('up');
+      if(!a){a=x;return}
+      mv++;
+      if(a._k===k){a.classList.replace('up','done');x.classList.replace('up','done');a=null;left--;
+        if(!left){say(m,'¡Completado en '+mv+' movimientos!',true);fin(b)}else say(m,'¡Pareja! Movimientos: '+mv,true)}
+      else{lock=true;say(m,'No coinciden. Movimientos: '+mv,false);const p=a;a=null;
+        setTimeout(()=>{p.textContent='?';x.textContent='?';p.classList.remove('up');x.classList.remove('up');lock=false},900)}};
+    x._k=k;g.append(x)});
+  b.append(g,m);
+};
+A.write=(c,b,fin)=>{
+  const ta=document.createElement('textarea'),wc=msgEl(),ul=el('div','checks');
+  ta.rows=6;ta.placeholder=c.ph||'Escribe aquí tu texto…';ta.setAttribute('aria-label','Tu texto');
+  const min=c.min||0;
+  function upd(){
+    const n=ta.value.trim().split(/\s+/).filter(Boolean).length,all=[...ul.querySelectorAll('input')].every(x=>x.checked),ok=all&&n>=min;
+    say(wc,n+' palabras'+(n<min?' · escribe al menos '+min:'')+(ok?' · ¡Listo!':''),ok?true:undefined);if(ok)fin(b)}
+  c.checks.forEach(t=>{const l=el('label','ck'),i=document.createElement('input');i.type='checkbox';i.onchange=upd;l.append(i,document.createTextNode(' '+t));ul.append(l)});
+  ta.oninput=upd;
+  b.append(ta,wc,el('p','intro','Cuando termines, revisa y marca cada punto:'),ul);
+  if(c.model){const d=el('details'),s=el('summary','Ver un ejemplo'),p=el('p','ex');p.textContent=c.model;d.append(s,p);b.append(d)}
+  upd();
+};
+const nav=$('nav'),main=$('main');
+function go(k){
+  const ss=main.querySelectorAll('section');
+  if(D.mode==='tabs'){ss.forEach((s,i)=>s.classList.toggle('cur',i===k));nav.querySelectorAll('.nb').forEach((n,i)=>n.classList.toggle('cur',i===k));window.scrollTo({top:0,behavior:'smooth'})}
+  else ss[k].scrollIntoView({behavior:'smooth'});
+}
+D.s.forEach((s,k)=>{
+  const sec=el('section'),w=el('div','wrap');sec.id=s.id;
+  w.append(el('h2','',s.t));
+  const th=el('div','theory');th.innerHTML=s.th;w.append(th);
+  s.acts.forEach(c=>{total++;const b=el('div','act');b.append(el('h3','',c.title));if(c.intro)b.append(el('p','intro',c.intro));A[c.type](c,b,fin);w.append(b)});
+  if(D.mode==='tabs'&&k<D.s.length-1){const nb=el('button','go','Siguiente: '+D.s[k+1].t);nb.type='button';nb.onclick=()=>go(k+1);w.append(nb)}
+  sec.append(w);main.append(sec);
+  const a=el('button','nb',s.t);a.type='button';a.id='n-'+s.id;a.onclick=()=>go(k);nav.append(a);
+});
+$('#prog').textContent='⭐ 0 / '+total;
+if(D.mode==='tabs')go(0);
+
+</script></body></html>

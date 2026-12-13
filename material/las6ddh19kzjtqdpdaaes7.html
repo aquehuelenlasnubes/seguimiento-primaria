@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refuerzo de Lengua (1.º–4.º Primaria)</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#23201b;--mu:#6b655a;--ac:#2f6fed;--acb:#e6eeff;--ok:#1f8a4c;--okb:#e0f5e9;--ko:#c0392b;--kob:#fde8e5;--bd:#e2ddd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181c;--card:#22242a;--tx:#ecebe6;--mu:#a29f95;--ac:#6b9bff;--acb:#26334f;--ok:#4cc380;--okb:#1d3a2b;--ko:#ff7b6b;--kob:#47231f;--bd:#34363e}}
+:root[data-theme="dark"]{--bg:#17181c;--card:#22242a;--tx:#ecebe6;--mu:#a29f95;--ac:#6b9bff;--acb:#26334f;--ok:#4cc380;--okb:#1d3a2b;--ko:#ff7b6b;--kob:#47231f;--bd:#34363e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:8px 0}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:17px;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-top:14px}
+button{font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;font-weight:600}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:4px 0;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.tp{background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:12px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.tp.d{border-color:var(--ok);background:var(--okb)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.ko{border-color:var(--ko);background:var(--kob)}
+.opt:disabled{cursor:default;opacity:1;color:var(--tx)}
+.tip{background:var(--acb);border-radius:12px;padding:12px 14px;font-size:16px;margin:10px 0}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-size:16px}
+.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.big{font-size:56px;text-align:center;margin:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const PB="Las abejas viven en colmenas. En cada colmena hay una reina, zánganos y miles de obreras. La reina pone los huevos; las obreras limpian la colmena, cuidan de las crías y buscan néctar para fabricar miel. Gracias a las abejas, muchas plantas producen frutos, porque llevan el polen de una flor a otra.";
+// Cada pregunta: [enunciado, respuesta correcta, ...incorrectas]
+const T=[
+{c:1,n:"r y rr",t:"Al principio de palabra suena fuerte con una sola r. Entre vocales, el sonido fuerte se escribe rr.",i:[["__atón","r","rr"],["ca__eta","rr","r"],["pe__o","rr","r"],["co__er","rr","r"]]},
+{c:1,n:"g y gu",t:"Con e, i se escribe gue, gui (la u no suena). Con a, o, u se escribe g sin u.",i:[["__itarra","gu","g"],["__ato","g","gu"],["__erra","gu","g"],["__sano","g","gu"]]},
+{c:1,n:"El plural",t:"Si acaba en vocal, añadimos -s. Si acaba en consonante, -es. Si acaba en z, la z cambia a c: lápiz → lápices.",i:[["Plural de «lápiz»","lápices","lápizes","lápiz"],["Plural de «flor»","flores","flors","flor"],["Plural de «pez»","peces","pezes","pezs"],["Plural de «canción»","canciones","cancions","canciónes"]]},
+{c:1,n:"Palabras contrarias",t:"Los antónimos son palabras con significados opuestos.",i:[["Contrario de «alto»","bajo","ancho","largo"],["Contrario de «frío»","caliente","helado","fresco"],["Contrario de «día»","noche","tarde","luna"],["Contrario de «abrir»","cerrar","romper","dejar"]]},
+{c:2,n:"m antes de p y b",t:"Antes de p y de b siempre se escribe m, nunca n.",i:[["ca__po","m","n"],["ca__bio","m","n"],["so__bra","m","n"],["tie__po","m","n"]]},
+{c:2,n:"c y z",t:"Za, zo, zu con z. Ce, ci con c. (Zapato, cielo.)",i:[["__apato","z","c"],["__ielo","c","z"],["a__ul","z","c"],["co__ina","c","z"]]},
+{c:2,n:"Nombres propios",t:"Los nombres propios nombran personas, lugares o animales concretos y se escriben con mayúscula.",i:[["¿Cuál es un nombre propio?","Lucía","mesa","perro"],["¿Cuál es un nombre propio?","Madrid","ciudad","calle"],["¿Cuál es un nombre propio?","Ebro","río","montaña"],["En «Pedro vive en Sevilla», los nombres propios son…","Pedro y Sevilla","Pedro y vive","vive y en"]]},
+{c:2,n:"Masculino y femenino",t:"Muchas palabras cambian la -o por -a. Otras tienen forma propia: actor → actriz, rey → reina.",i:[["Femenino de «profesor»","profesora","profesor","profesoro"],["Femenino de «gato»","gata","gato","gatas"],["Femenino de «actor»","actriz","actora","actrix"],["Femenino de «rey»","reina","reya","rea"]]},
+{c:2,n:"Orden alfabético",t:"Si la primera letra es igual, miramos la segunda, y así sucesivamente.",i:[["¿Cuál va primero?","manzana","pera","uva"],["¿Cuál va primero?","fresa","kiwi","limón"],["¿Cuál va primero?","abrigo","zapato","bufanda"],["¿Cuál va primero?","cama","casa","cosa"]]},
+{c:3,n:"b y v",t:"Los verbos terminados en -bir llevan b (escribir, subir), salvo hervir, servir y vivir.",i:[["escri__ir","b","v"],["__aca","v","b"],["ca__allo","b","v"],["no__iembre","v","b"]]},
+{c:3,n:"g y j",t:"Con ge, gi suena fuerte (gente, gigante). Con je, ji (viaje, jirafa). Con ja, jo, ju se escribe j.",i:[["via__e","j","g"],["__irafa","j","g"],["__eneral","g","j"],["__ente","g","j"]]},
+{c:3,n:"Las tildes",t:"Las palabras agudas llevan tilde si acaban en vocal, n o s. Las llanas, si NO acaban en vocal, n ni s.",i:[["Elige la bien escrita","camión","camion"],["Elige la bien escrita","árbol","arbol"],["Elige la bien escrita","rápido","rapido"],["Elige la bien escrita","café","cafe"]]},
+{c:3,n:"Verbos y adjetivos",t:"El verbo dice la acción (corre, canta). El adjetivo dice cómo es algo (grande, negro).",i:[["Verbo en «El niño corre rápido»","corre","niño","rápido"],["Adjetivo en «La casa es grande»","grande","casa","es"],["Verbo en «Mi hermana canta»","canta","hermana","mi"],["Adjetivo en «un perro negro»","negro","perro","un"]]},
+{c:3,n:"Sinónimos",t:"Los sinónimos son palabras con significado parecido.",i:[["Sinónimo de «contento»","alegre","triste","cansado"],["Sinónimo de «grande»","enorme","pequeño","corto"],["Sinónimo de «bonito»","hermoso","feo","raro"],["Sinónimo de «rápido»","veloz","lento","fuerte"]]},
+{c:4,n:"Agudas, llanas y esdrújulas",t:"Aguda: el golpe de voz en la última sílaba. Llana: en la penúltima. Esdrújula: en la antepenúltima (siempre con tilde).",i:[["«murciélago» es…","esdrújula","llana","aguda"],["«canción» es…","aguda","llana","esdrújula"],["«mesa» es…","llana","aguda","esdrújula"],["«teléfono» es…","esdrújula","aguda","llana"]]},
+{c:4,n:"Sujeto y predicado",t:"El sujeto es quien realiza la acción. El predicado dice lo que hace o lo que le pasa.",i:[["Sujeto de «Los niños pintan un mural»","Los niños","pintan un mural","un mural"],["Sujeto de «Mi madre cocina una tarta»","Mi madre","cocina una tarta","una tarta"],["Predicado de «El perro de Ana ladra»","ladra","El perro de Ana","Ana"],["Predicado de «Las abejas fabrican miel»","fabrican miel","Las abejas","miel"]]},
+{c:4,n:"Tiempos del verbo",t:"Pasado: ya ocurrió (comí). Presente: ocurre ahora (como). Futuro: ocurrirá (comeré).",i:[["Futuro de «yo leo»","leeré","leí","leía"],["Pasado de «yo como»","comí","comeré","comía ahora"],["Futuro de «yo juego»","jugaré","jugué","juego"],["Pasado de «yo canto»","canté","cantaré","cantando"]]},
+{c:4,n:"Significados y frases hechas",t:"Una palabra puede tener varios significados según la frase. Las frases hechas no se entienden al pie de la letra.",i:[["«Me senté en el banco del parque». Banco es…","un asiento","un lugar con dinero","un grupo de peces"],["«Tiene un corazón de oro» significa que es…","muy bueno","muy rico","muy fuerte"],["«Llueve a cántaros» significa que llueve…","muchísimo","poquito","con viento"],["«Estar en las nubes» significa estar…","distraído","volando","triste"]]},
+{c:4,n:"Comprensión lectora",p:PB,t:"Lee el texto con calma y busca la respuesta en él.",i:[["¿Quién pone los huevos?","La reina","Las obreras","Los zánganos"],["¿Qué hacen las obreras?","Limpian y cuidan las crías","Solo ponen huevos","Solo duermen"],["¿Por qué son importantes las abejas para las plantas?","Llevan el polen de una flor a otra","Se comen las plagas","Dan sombra"],["¿Cuál es la mejor idea principal?","Las abejas viven organizadas y ayudan a las plantas","Las abejas son amarillas","La miel es dulce"]]}
+];
+let done={};try{done=JSON.parse(localStorage.getItem("rf-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rf-done",JSON.stringify(done))}catch(e){}};
+const app=document.getElementById("app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st;
+function home(){
+ const n=Object.keys(done).length;
+ let h=`<h1>Refuerzo de Lengua</h1><p class="mu">Elige los temas donde hubo fallos en la prueba. Cada tema tiene 4 ejercicios; los que falles se repiten hasta acertarlos.</p><div class="bar"><i style="width:${n/T.length*100}%"></i></div><p class="mu">${n} de ${T.length} temas superados</p>`;
+ [1,2,3,4].forEach(c=>{h+=`<h3>${c}.º de Primaria</h3><div class="grid">`+T.map((t,k)=>t.c==c?`<button class="tp${done[k]?" d":""}" data-k="${k}"><span>${t.n}</span><span>${done[k]?"✓":""}</span></button>`:"").join("")+`</div>`});
+ h+=n?`<p><button class="link" id="rs">Borrar progreso</button></p>`:"";
+ app.innerHTML=h;
+ document.querySelectorAll(".tp").forEach(b=>b.onclick=()=>open(+b.dataset.k));
+ if(n)document.getElementById("rs").onclick=()=>{done={};save();home()};
+}
+function open(k){
+ st={k,q:T[k].i.map((_,n)=>n),e:0};
+ const t=T[k];
+ app.innerHTML=`<button class="link" id="bk">← Temas</button><h1>${t.n}</h1><p class="mu">${t.c}.º de Primaria</p>
+ <div class="tip"><b>Recuerda:</b> ${t.t}</div><p><button class="btn" id="go">Empezar</button></p>`;
+ document.getElementById("bk").onclick=home;
+ document.getElementById("go").onclick=ask;
+}
+function ask(){
+ const t=T[st.k],it=t.i[st.q[0]],total=t.i.length,left=st.q.length;
+ const ops=shuf(it.slice(1));
+ app.innerHTML=`<button class="link" id="bk">← Temas</button> <span class="mu">${t.n} · quedan ${left}</span>
+ <div class="bar"><i style="width:${(total-left)/total*100}%"></i></div>
+ <div class="card">${t.p?`<div class="tip">${t.p}</div>`:""}<h2>${it[0]}</h2>${ops.map(o=>`<button class="opt">${o}</button>`).join("")}<div id="fb"></div></div>`;
+ document.getElementById("bk").onclick=home;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const good=b.textContent===it[1];
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===it[1])x.classList.add("ok")});
+  if(!good)b.classList.add("ko");
+  let msg=good?`<div class="fb ok"><b>¡Correcto!</b></div>`:`<div class="fb ko"><b>Casi.</b> La respuesta correcta es «${it[1]}». Lo repetiremos al final.<br><span class="mu">${t.t}</span></div>`;
+  if(good)st.q.shift();else{st.e++;st.q.push(st.q.shift())}
+  document.getElementById("fb").innerHTML=msg+`<p style="text-align:right"><button class="btn" id="nx">${st.q.length?"Continuar":"Terminar"}</button></p>`;
+  document.getElementById("nx").onclick=()=>st.q.length?ask():end();
+ });
+}
+function end(){
+ const t=T[st.k];done[st.k]=1;save();
+ const next=T.findIndex((x,k)=>!done[k]);
+ app.innerHTML=`<p class="big">🎉</p><h1 style="text-align:center">¡Tema superado!</h1>
+ <div class="card"><p style="text-align:center">${t.n}: ${st.e?`terminado con ${st.e} ${st.e==1?"fallo":"fallos"} por el camino. ¡Eso es aprender!`:"¡todo bien a la primera!"}</p>
+ <p style="text-align:center"><button class="btn" id="hm">Volver a los temas</button></p></div>`;
+ document.getElementById("hm").onclick=home;
+}
+home();
+</script>
+</body>
+</html>

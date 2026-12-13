@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182447">
+  <title>TV Time! — Inglés interactivo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182447;
+      --muted: #64708b;
+      --paper: #fffdf8;
+      --line: #e4e8f1;
+      --purple: #7357d8;
+      --purple-light: #f0edff;
+      --teal: #087f8c;
+      --teal-light: #e7f7f7;
+      --orange: #c56a16;
+      --orange-light: #fff2df;
+      --pink: #ba477c;
+      --pink-light: #fff0f6;
+      --green: #16734a;
+      --green-light: #e7f7ed;
+      --red: #a83242;
+      --red-light: #fff0f0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 4%, #e8e3ff 0, transparent 25rem),
+        radial-gradient(circle at 95% 28%, #dff5f2 0, transparent 22rem),
+        #f5f6fb;
+    }
+
+    button, input, select { font: inherit; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid #f0a733;
+      outline-offset: 3px;
+    }
+
+    .page { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 30px 0 46px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      color: white;
+      border-radius: 28px;
+      background: linear-gradient(125deg, #182447, #403b83 65%, #7357d8);
+      box-shadow: 0 18px 45px #25265a26;
+    }
+
+    .hero:after {
+      content: "▶";
+      position: absolute;
+      right: 7%;
+      top: 8%;
+      color: #ffffff16;
+      font-size: clamp(100px, 19vw, 190px);
+      transform: rotate(-9deg);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 10px;
+      color: #d8d3ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.65rem);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 570px;
+      margin: 15px 0 0;
+      color: #eeedff;
+      font-size: clamp(.97rem, 2vw, 1.1rem);
+      line-height: 1.6;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin: 20px 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffffed;
+      box-shadow: 0 8px 24px #2932520a;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eceef5;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #47b9ad, #7357d8);
+      transition: width .35s ease;
+    }
+
+    .score-box {
+      min-width: 96px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      text-align: center;
+      background: var(--orange-light);
+    }
+
+    .score-box strong { display: block; color: #9d4f09; font-size: 1.35rem; }
+    .score-box span { color: #805b3c; font-size: .75rem; font-weight: 700; }
+
+    .stage {
+      --accent: var(--purple);
+      --tint: var(--purple-light);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: 0 14px 36px #2932520c;
+    }
+
+    .stage.vocab { --accent: var(--teal); --tint: var(--teal-light); }
+    .stage.grammar { --accent: var(--purple); --tint: var(--purple-light); }
+    .stage.questions { --accent: var(--pink); --tint: var(--pink-light); }
+    .stage.time { --accent: var(--orange); --tint: var(--orange-light); }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(100deg, var(--tint), #ffffff);
+    }
+
+    .stage-icon {
+      display: grid;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 14px;
+      background: white;
+      font-size: 1.45rem;
+      box-shadow: 0 4px 12px #25304b10;
+    }
+
+    .stage-label {
+      margin: 0 0 3px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .stage-title { margin: 0; font-size: 1.2rem; }
+
+    .card-body { padding: clamp(20px, 5vw, 34px); }
+
+    .activity-type {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--tint);
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    .prompt {
+      margin: 16px 0 8px;
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      line-height: 1.4;
+      letter-spacing: -.02em;
+    }
+
+    .instruction { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
+
+    .options { display: grid; gap: 10px; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--ink);
+      background: white;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+
+    .option:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .option input { accent-color: var(--accent); }
+    .option:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+
+    .answer-input {
+      width: 100%;
+      max-width: 450px;
+      padding: 13px 15px;
+      border: 1.5px solid #cbd1df;
+      border-radius: 12px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .answer-input::placeholder { color: #929bb0; }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .btn {
+      min-height: 45px;
+      padding: 11px 19px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s, filter .15s;
+    }
+
+    .btn:hover { filter: brightness(.97); transform: translateY(-1px); }
+    .btn-primary { color: white; background: var(--accent); }
+    .btn-secondary { color: var(--ink); background: #eef0f6; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      line-height: 1.55;
+    }
+
+    .feedback.correct { color: #125b39; border: 1px solid #bce4ca; background: var(--green-light); }
+    .feedback.incorrect { color: #812936; border: 1px solid #f0c4c7; background: var(--red-light); }
+    .feedback strong { display: block; margin-bottom: 3px; }
+
+    .tile-area { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0; }
+    .tile {
+      padding: 9px 13px;
+      border: 1px solid #d9ddeb;
+      border-radius: 10px;
+      color: var(--ink);
+      background: white;
+      font-weight: 700;
+      cursor: grab;
+      touch-action: manipulation;
+    }
+    .tile:hover { border-color: var(--accent); }
+    .tile:disabled { opacity: .4; cursor: default; }
+
+    .built-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 10px;
+      border: 2px dashed #c9cfdf;
+      border-radius: 13px;
+      background: #fafaff;
+    }
+
+    .built-line .tile { cursor: pointer; background: var(--tint); border-color: transparent; }
+    .drop-sentence { margin: 16px 0; font-size: 1.2rem; line-height: 2.2; }
+    .drop-slot {
+      display: inline-flex;
+      min-width: 100px;
+      min-height: 39px;
+      align-items: center;
+      justify-content: center;
+      margin: 0 4px;
+      padding: 4px 11px;
+      border: 2px dashed #b9c1d4;
+      border-radius: 10px;
+      color: var(--accent);
+      background: #fff;
+      vertical-align: middle;
+    }
+    .drop-slot.filled { border-style: solid; background: var(--tint); }
+
+    .match-grid { display: grid; gap: 12px; }
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.3fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .match-word { padding: 12px; border-radius: 10px; background: var(--tint); font-weight: 800; }
+    .match-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      border: 1px solid #cbd1df;
+      border-radius: 10px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .clock-face {
+      display: grid;
+      width: 106px;
+      height: 106px;
+      margin: 8px 0 17px;
+      place-items: center;
+      border: 6px solid #263252;
+      border-radius: 50%;
+      color: #263252;
+      background:
+        radial-gradient(circle at center, #263252 0 4px, transparent 5px),
+        conic-gradient(from 0deg, transparent 0deg 2deg, #dfe4f0 2deg 4deg, transparent 4deg 28deg, #dfe4f0 28deg 30deg, transparent 30deg 58deg, #dfe4f0 58deg 60deg, transparent 60deg 88deg, #dfe4f0 88deg 90deg, transparent 90deg 118deg, #dfe4f0 118deg 120deg, transparent 120deg 148deg, #dfe4f0 148deg 150deg, transparent 150deg 178deg, #dfe4f0 178deg 180deg, transparent 180deg 208deg, #dfe4f0 208deg 210deg, transparent 210deg 238deg, #dfe4f0 238deg 240deg, transparent 240deg 268deg, #dfe4f0 268deg 270deg, transparent 270deg 298deg, #dfe4f0 298deg 300deg, transparent 300deg 328deg, #dfe4f0 328deg 330deg, transparent 330deg);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .summary {
+      padding: clamp(24px, 5vw, 42px);
+      text-align: center;
+    }
+    .summary-icon { font-size: 3rem; }
+    .summary h2 { margin: 8px 0; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .summary p { color: var(--muted); line-height: 1.6; }
+    .summary-score { color: var(--purple); font-size: 2rem; font-weight: 900; }
+
+    .footer-note { margin: 17px 3px 0; color: var(--muted); font-size: .82rem; text-align: center; line-height: 1.5; }
+
+    @media (max-width: 580px) {
+      .page { width: min(100% - 18px, 920px); padding-top: 10px; }
+      .hero { border-radius: 21px; }
+      .dashboard { grid-template-columns: 1fr auto; gap: 12px; padding: 14px; }
+      .stage-head { padding: 17px 18px; }
+      .match-row { grid-template-columns: 1fr; gap: 6px; }
+      .score-box { min-width: 78px; padding: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Inglés · práctica interactiva</p>
+      <h1>TV Time!</h1>
+      <p class="hero-copy">Explora programas de televisión, practica <em>like</em> y <em>likes</em>, y aprende a decir la hora. ¡Cada visita trae una combinación nueva de ejercicios!</p>
+    </header>
+
+    <section class="dashboard" aria-label="Tu avance">
+      <div>
+        <div class="progress-top">
+          <span id="progress-label">Preparando actividades…</span>
+          <span id="progress-count">0 / 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso de las actividades" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="score-box" aria-live="polite">
+        <strong id="score">0</strong>
+        <span>PUNTOS</span>
+      </div>
+    </section>
+
+    <section id="activity" class="stage" aria-live="polite" aria-atomic="true"></section>
+    <p class="footer-note">Consejo: puedes responder con teclado y lector de pantalla. En las actividades de ordenar, selecciona las palabras para construir la oración.</p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const programmes = [
+        { en: "cartoon", es: "dibujos animados" },
+        { en: "cookery programme", es: "programa de cocina" },
+        { en: "music programme", es: "programa musical" },
+        { en: "quiz show", es: "concurso" },
+        { en: "documentary", es: "documental" },
+        { en: "film", es: "película" },
+        { en: "talent show", es: "programa de talentos" },
+        { en: "the news", es: "las noticias" }
+      ];
+
+      const sections = {
+        vocab: { title: "TV programmes · vocabulario", icon: "📺", name: "Vocabulario" },
+        grammar: { title: "Like / likes · afirmativa y negativa", icon: "🧩", name: "Gramática" },
+        questions: { title: "Preguntas y respuestas cortas", icon: "💬", name: "Preguntas" },
+        time: { title: "What time is it on? · la hora", icon: "⏰", name: "La hora" }
+      };
+
+      const shuffle = array => {
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const sample = (array, count) => shuffle(array).slice(0, count);
+      const normalize = value => String(value).trim().toLowerCase().replace(/[.!?]/g, "").replace(/\s+/g, " ");
+      const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      let tasks = [];
+      let index = 0;
+      let score = 0;
+      let answered = false;
+      let orderBuilt = [];
+      let dragChoice = "";
+      let dragTokens = [];
+
+      const activity = document.getElementById("activity");
+      const scoreNode = document.getElementById("score");
+      const progressLabel = document.getElementById("progress-label");
+      const progressCount = document.getElementById("progress-count");
+      const progressFill = document.getElementById("progress-fill");
+      const progressBar = document.getElementById("progress-bar");
+
+      function makeMC(section, prompt, answer, options, explanation, instruction = "Elige la respuesta correcta.") {
+        return { section, kind: "mc", prompt, answer, options: shuffle([...new Set([answer, ...options])]), explanation, instruction };
+      }
+
+      function makeTasks() {
+        const groups = { vocab: [], grammar: [], questions: [], time: [] };
+
+        // Vocabulario: traducciones y una actividad de emparejar.
+        sample(programmes, 4).forEach(item => {
+          const wrong = sample(programmes.filter(p => p.en !== item.en), 3).map(p => p.es);
+          groups.vocab.push(makeMC("vocab", `¿Qué significa “${item.en}”?`, item.es, wrong,
+            `“${item.en}” significa “${item.es}”.`));
+        });
+
+        const matchPairs = sample(programmes, 4);
+        groups.vocab.push({
+          section: "vocab", kind: "match", prompt: "Une cada programa con su significado.",
+          instruction: "Selecciona la traducción correspondiente en cada menú.", pairs: matchPairs,
+          explanation: "Repasa el vocabulario de programas de televisión."
+        });
+
+        // Afirmativa: tercera persona singular frente a los demás sujetos.
+        const positiveExamples = [
+          { subject: "I", programme: "documentaries", answer: "like", why: "Con I se usa like." },
+          { subject: "You", programme: "films", answer: "like", why: "Con you se usa like." },
+          { subject: "We", programme: "cartoons", answer: "like", why: "Con we se usa like." },
+          { subject: "They", programme: "quiz shows", answer: "like", why: "Con they se usa like." },
+          { subject: "She", programme: "the news", answer: "likes", why: "Con she se añade -s: likes." },
+          { subject: "He", programme: "cookery programmes", answer: "likes", why: "Con he se añade -s: likes." }
+        ];
+        sample(positiveExamples, 3).forEach(item => {
+          groups.grammar.push({
+            section: "grammar", kind: "fill", prompt: `${item.subject} ___ ${item.programme}.`,
+            answer: item.answer, instruction: "Completa con like o likes.",
+            explanation: item.why
+          });
+        });
+
+        const negativeExamples = [
+          { subject: "I", programme: "cookery programmes", answer: "don't", why: "Con I se forma la negativa con don't + verbo base." },
+          { subject: "You", programme: "quiz shows", answer: "don't", why: "Con you se forma la negativa con don't + verbo base." },
+          { subject: "We", programme: "the news", answer: "don't", why: "Con we se forma la negativa con don't + verbo base." },
+          { subject: "They", programme: "films", answer: "don't", why: "Con they se forma la negativa con don't + verbo base." },
+          { subject: "She", programme: "cartoons", answer: "doesn't", why: "Con she se usa doesn't; el verbo principal queda en forma base." },
+          { subject: "He", programme: "music programmes", answer: "doesn't", why: "Con he se usa doesn't; el verbo principal queda en forma base." }
+        ];
+        sample(negativeExamples, 2).forEach(item => {
+          groups.grammar.push(makeMC("grammar", `${item.subject} ___ like ${item.programme}.`, item.answer,
+            ["don't", "doesn't"], item.why, "Completa la oración negativa."));
+        });
+
+        const dragExample = sample(positiveExamples, 1)[0];
+        groups.grammar.push({
+          section: "grammar", kind: "drag", prompt: "Arrastra la forma correcta al espacio.",
+          instruction: "También puedes tocar una palabra para colocarla en el espacio.",
+          sentenceStart: `${dragExample.subject} `,
+          sentenceEnd: ` ${dragExample.programme}.`,
+          answer: dragExample.answer,
+          choices: shuffle(["like", "likes", "don't like", "doesn't like"]),
+          explanation: dragExample.why
+        });
+
+        // Preguntas de sí/no y respuestas cortas.
+        const yesNo = [
+          { q: "Do they like films?", answer: "Yes, they do.", options: ["Yes, they do.", "Yes, they does.", "No, they does."] },
+          { q: "Do you like documentaries?", answer: "No, I don't.", options: ["No, I don't.", "No, I doesn't.", "Yes, I does."] },
+          { q: "Does she like cartoons?", answer: "Yes, she does.", options: ["Yes, she does.", "Yes, she do.", "No, she don't."] },
+          { q: "Does he like the news?", answer: "No, he doesn't.", options: ["No, he doesn't.", "No, he don't.", "Yes, he do."] },
+          { q: "Do we like quiz shows?", answer: "Yes, we do.", options: ["Yes, we do.", "Yes, we does.", "No, we doesn't."] }
+        ];
+        sample(yesNo, 2).forEach(item => {
+          groups.questions.push(makeMC("questions", `${item.q} — elige una respuesta corta:`, item.answer,
+            item.options.filter(o => o !== item.answer), "Con do se responde do/don't; con does se responde does/doesn't."));
+        });
+
+        const orderItems = [
+          { words: ["I", "like", "documentaries", "about", "space."], answer: "I like documentaries about space.", why: "El orden básico es sujeto + like + complemento." },
+          { words: ["What", "time", "is", "the", "news", "on?"], answer: "What time is the news on?", why: "La pregunta se construye: What time + is + programa + on?" },
+          { words: ["She", "likes", "music", "programmes."], answer: "She likes music programmes.", why: "Con she, el verbo afirmativo es likes." },
+          { words: ["Do", "they", "like", "films?"], answer: "Do they like films?", why: "En la pregunta con do, el orden es Do + sujeto + like + complemento?" }
+        ];
+        sample(orderItems, 2).forEach(item => {
+          groups.questions.push({
+            section: "questions", kind: "order", prompt: "Ordena las palabras para formar una oración.",
+            instruction: "Selecciona las fichas en el orden correcto. Toca una ficha ya colocada para devolverla.",
+            tokens: shuffle(item.words), answer: item.answer, explanation: item.why
+          });
+        });
+
+        // La hora: horas en punto y expresiones con quarter / half.
+        const times = [
+          { clock: "2:00", phrase: "at two", alt: "two o'clock" },
+          { clock: "8:00", phrase: "at eight", alt: "eight o'clock" },
+          { clock: "8:15", phrase: "at a quarter past eight", alt: "a quarter past eight" },
+          { clock: "8:30", phrase: "at half past eight", alt: "half past eight" },
+          { clock: "8:45", phrase: "at a quarter to nine", alt: "a quarter to nine" },
+          { clock: "3:00", phrase: "at three", alt: "three o'clock" },
+          { clock: "4:15", phrase: "at a quarter past four", alt: "a quarter past four" },
+          { clock: "5:30", phrase: "at half past five", alt: "half past five" },
+          { clock: "6:45", phrase: "at a quarter to seven", alt: "a quarter to seven" }
+        ];
+
+        sample(times, 3).forEach(item => {
+          const alternatives = sample(times.filter(t => t.phrase !== item.phrase), 3).map(t => t.phrase);
+          groups.time.push({
+            ...makeMC("time", `The cartoon is on ___ .`, item.phrase, alternatives,
+              `“${item.clock}” se dice “${item.alt}”. La frase completa es: “The cartoon is on ${item.phrase}.”`,
+              "Elige la expresión que corresponde a la hora."),
+            clock: item.clock
+          });
+        });
+
+        const timeOrder = sample(times, 1)[0];
+        groups.time.push({
+          section: "time", kind: "fill", prompt: `The news is on ___ . ( ${timeOrder.clock} )`,
+          answer: timeOrder.phrase, instruction: "Escribe la expresión de la hora en inglés.",
+          explanation: `Para ${timeOrder.clock}, decimos “${timeOrder.alt}”; después de “is on” se usa “${timeOrder.phrase}”.`
+        });
+
+        // Un minijuego breve de memoria de vocabulario.
+        const gamePairs = sample(programmes, 3);
+        groups.vocab.push({
+          section: "vocab", kind: "game", prompt: "Minijuego: ¡conecta las parejas!",
+          instruction: "Elige la traducción correcta para cada tarjeta en inglés.",
+          pairs: gamePairs,
+          explanation: "¡Bien! Has conectado cada programa con su traducción."
+        });
+
+        return Object.keys(groups).flatMap(key => shuffle(groups[key]));
+      }
+
+      function currentTask() { return tasks[index]; }
+
+      function updateDashboard() {
+        const total = tasks.length;
+        const done = Math.min(index, total);
+        progressCount.textContent = `${done} / ${total}`;
+        progressLabel.textContent = done === total ? "¡Actividades completadas!" : `Actividad ${done + 1} de ${total}`;
+        const percentage = total ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = `${percentage}%`;
+        progressBar.setAttribute("aria-valuenow", String(percentage));
+        scoreNode.textContent = String(score);
+      }
+
+      function renderHeader(task) {
+        const section = sections[task.section];
+        const header = el("div", "stage-head");
+        header.append(el("div", "stage-icon", section.icon));
+        const titleWrap = el("div");
+        titleWrap.append(el("p", "stage-label", section.name));
+        titleWrap.append(el("h2", "stage-title", section.title));
+        header.append(titleWrap);
+        return header;
+      }
+
+      function renderTask() {
+        if (index >= tasks.length) {
+          renderSummary();
+          return;
+        }
+
+        answered = false;
+        orderBuilt = [];
+        dragChoice = "";
+        dragTokens = [];
+        updateDashboard();
+
+        const task = currentTask();
+        activity.className = `stage ${task.section}`;
+        activity.replaceChildren();
+        activity.append(renderHeader(task));
+
+        const body = el("div", "card-body");
+        const kindLabels = {
+          mc: "Opción múltiple",
+          fill: "Completa",
+          order: "Ordena palabras",
+          drag: "Arrastra y suelta",
+          match: "Empareja",
+          game: "Reto rápido"
+        };
+
+        body.append(el("span", "activity-type", kindLabels[task.kind]));
+        const prompt = el("h3", "prompt", task.prompt);
+        body.append(prompt);
+        if (task.clock) {
+          const clock = el("div", "clock-face", task.clock);
+          clock.setAttribute("aria-label", `Hora: ${task.clock}`);
+          body.append(clock);
+        }
+        if (task.instruction) body.append(el("p", "instruction", task.instruction));
+
+        if (task.kind === "mc") renderMC(task, body);
+        if (task.kind === "fill") renderFill(task, body);
+        if (task.kind === "order") renderOrder(task, body);
+        if (task.kind === "drag") renderDrag(task, body);
+        if (task.kind === "match") renderMatch(task, body, false);
+        if (task.kind === "game") renderMatch(task, body, true);
+
+        activity.append(body);
+        const focusTarget = body.querySelector("input, select, button");
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
+      }
+
+      function addSubmit(body, callback, label = "Comprobar") {
+        const row = el("div", "button-row");
+        const submit = el("button", "btn btn-primary", label);
+        submit.type = "button";
+        submit.addEventListener("click", callback);
+        row.append(submit);
+        body.append(row);
+        return submit;
+      }
+
+      function renderMC(task, body) {
+        const choices = el("div", "options");
+        task.options.forEach((option, i) => {
+          const label = el("label", "option");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "answer";
+          input.value = option;
+          input.id = `choice-${index}-${i}`;
+          label.append(input, el("span", "", option));
+          choices.append(label);
+        });
+        body.append(choices);
+        addSubmit(body, () => {
+          const selected = body.querySelector('input[name="answer"]:checked');
+          if (!selected) return showNotice(body, "Selecciona una opción antes de comprobar.");
+          finishAnswer(body, selected.value === task.answer, task.answer, task.explanation);
+        });
+      }
+
+      function renderFill(task, body) {
+        const input = el("input", "answer-input");
+        input.type = "text";
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.setAttribute("aria-label", "Escribe tu respuesta en inglés");
+        input.placeholder = "Escribe aquí tu respuesta…";
+        body.append(input);
+        addSubmit(body, () => {
+          if (!input.value.trim()) return showNotice(body, "Escribe una respuesta antes de comprobar.");
+          finishAnswer(body, normalize(input.value) === normalize(task.answer), task.answer, task.explanation);
+        });
+        input.addEventListener("keydown", event => {
+          if (event.key === "Enter") body.querySelector(".btn-primary").click();
+        });
+      }
+
+      function renderOrder(task, body) {
+        const built = el("div", "built-line");
+        built.setAttribute("aria-label", "Oración construida");
+        const bank = el("div", "tile-area");
+        const remaining = task.tokens.map((word, i) => ({ word, id: i }));
+        const update = () => {
+          built.replaceChildren();
+          orderBuilt.forEach((item, builtIndex) => {
+            const chip = el("button", "tile", item.word);
+            chip.type = "button";
+            chip.setAttribute("aria-label", `${item.word}; tocar para devolver a las fichas`);
+            chip.addEventListener("click", () => {
+              orderBuilt.splice(builtIndex, 1);
+              renderOrderTiles();
+            });
+            built.append(chip);
+          });
+          renderOrderTiles();
+        };
+        const renderOrderTiles = () => {
+          bank.replaceChildren();
+          remaining.forEach(item => {
+            if (orderBuilt.some(used => used.id === item.id)) return;
+            const chip = el("button", "tile", item.word);
+            chip.type = "button";
+            chip.addEventListener("click", () => {
+              orderBuilt.push(item);
+              update();
+            });
+            chip.addEventListener("dragstart", event => {
+              event.dataTransfer.setData("text/plain", String(item.id));
+            });
+            chip.draggable = true;
+            bank.append(chip);
+          });
+        };
+        built.addEventListener("dragover", event => event.preventDefault());
+        built.addEventListener("drop", event => {
+          event.preventDefault();
+          const id = Number(event.dataTransfer.getData("text/plain"));
+          const item = remaining.find(entry => entry.id === id);
+          if (item && !orderBuilt.some(used => used.id === id)) {
+            orderBuilt.push(item);
+            update();
+          }
+        });
+        body.append(built, bank);
+        update();
+        addSubmit(body, () => {
+          const response = orderBuilt.map(item => item.word).join(" ");
+          if (orderBuilt.length !== task.tokens.length) return showNotice(body, "Usa todas las palabras para completar la oración.");
+          finishAnswer(body, normalize(response) === normalize(task.answer), task.answer, task.explanation);
+        });
+      }
+
+      function renderDrag(task, body) {
+        const sentence = el("p", "drop-sentence");
+        sentence.append(document.createTextNode(task.sentenceStart));
+        const slot = el("span", "drop-slot", "suelta aquí");
+        slot.setAttribute("role", "button");
+        slot.setAttribute("tabindex", "0");
+        slot.setAttribute("aria-label", "Espacio para colocar la palabra");
+        sentence.append(slot, document.createTextNode(task.sentenceEnd));
+        const bank = el("div", "tile-area");
+        task.choices.forEach((choice, i) => {
+          const tile = el("button", "tile", choice);
+          tile.type = "button";
+          tile.draggable = true;
+          tile.addEventListener("click", () => choose(choice));
+          tile.addEventListener("dragstart", event => event.dataTransfer.setData("text/plain", choice));
+          bank.append(tile);
+        });
+        function choose(value) {
+          dragChoice = value;
+          slot.textContent = value;
+          slot.classList.add("filled");
+          slot.setAttribute("aria-label", `Respuesta seleccionada: ${value}`);
+        }
+        slot.addEventListener("dragover", event => event.preventDefault());
+        slot.addEventListener("drop", event => {
+          event.preventDefault();
+          choose(event.dataTransfer.getData("text/plain"));
+        });
+        slot.addEventListener("keydown", event => {
+          if ((event.key === "Enter" || event.key === " ") && dragChoice) {
+            event.preventDefault();
+            slot.textContent = "suelta aquí";
+            slot.classList.remove("filled");
+            dragChoice = "";
+          }
+        });
+        body.append(sentence, bank);
+        addSubmit(body, () => {
+          if (!dragChoice) return showNotice(body, "Arrastra o toca una palabra para colocarla en el espacio.");
+          finishAnswer(body, normalize(dragChoice) === normalize(task.answer), task.answer, task.explanation);
+        });
+      }
+
+      function renderMatch(task, body, isGame) {
+        const grid = el("div", "match-grid");
+        const translations = shuffle(task.pairs.map(pair => pair.es));
+        task.pairs.forEach((pair, i) => {
+          const row = el("div", "match-row");
+          row.append(el("div", "match-word", pair.en));
+          const select = document.createElement("select");
+          select.className = "match-select";
+          select.setAttribute("aria-label", `Traducción de ${pair.en}`);
+          const empty = document.createElement("option");
+          empty.value = "";
+          empty.textContent = "Elige la traducción…";
+          select.append(empty);
+          translations.forEach(translation => {
+            const option = document.createElement("option");
+            option.value = translation;
+            option.textContent = translation;
+            select.append(option);
+          });
+          row.append(select);
+          grid.append(row);
+        });
+        body.append(grid);
+        addSubmit(body, () => {
+          const selects = [...grid.querySelectorAll("select")];
+          if (selects.some(select => !select.value)) return showNotice(body, "Completa todas las parejas antes de comprobar.");
+          const correct = selects.every((select, i) => select.value === task.pairs[i].es);
+          const answer = task.pairs.map(pair => `${pair.en} = ${pair.es}`).join("; ");
+          finishAnswer(body, correct, answer, isGame ? task.explanation : "Cada programa tiene una traducción diferente; revisa las parejas mostradas.");
+        }, isGame ? "Comprobar parejas" : "Comprobar emparejamientos");
+      }
+
+      function showNotice(body, message) {
+        const previous = body.querySelector(".notice");
+        if (previous) previous.remove();
+        const notice = el("p", "instruction notice", message);
+        notice.setAttribute("role", "status");
+        body.append(notice);
+      }
+
+      function finishAnswer(body, correct, answer, explanation) {
+        if (answered) return;
+        answered = true;
+        if (correct) score += 1;
+        scoreNode.textContent = String(score);
+
+        const feedback = el("div", `feedback ${correct ? "correct" : "incorrect"}`);
+        feedback.setAttribute("role", "status");
+        feedback.setAttribute("aria-live", "assertive");
+        feedback.append(el("strong", "", correct ? "¡Correcto! +1 punto" : `No es correcto. La respuesta es: ${answer}`));
+        feedback.append(document.createTextNode(explanation));
+        body.append(feedback);
+
+        body.querySelectorAll("button, input, select").forEach(control => {
+          if (!control.classList.contains("btn-primary")) control.disabled = true;
+        });
+        const check = body.querySelector(".btn-primary");
+        if (check) check.remove();
+
+        const row = el("div", "button-row");
+        const next = el("button", "btn btn-primary", index === tasks.length - 1 ? "Ver resultado" : "Siguiente actividad");
+        next.type = "button";
+        next.addEventListener("click", () => {
+          index += 1;
+          renderTask();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        row.append(next);
+        body.append(row);
+        next.focus();
+      }
+
+      function renderSummary() {
+        updateDashboard();
+        activity.className = "stage";
+        activity.replaceChildren();
+        const summary = el("div", "summary");
+        summary.append(el("div", "summary-icon", score === tasks.length ? "🏆" : "✨"));
+        summary.append(el("h2", "", score === tasks.length ? "¡Excelente trabajo!" : "¡Has terminado!"));
+        summary.append(el("p", "", `Completaste ${tasks.length} actividades de vocabulario, gramática, preguntas y hora.`));
+        summary.append(el("div", "summary-score", `${score} / ${tasks.length} puntos`));
+        summary.append(el("p", "", score === tasks.length
+          ? "Dominas estas prácticas. ¡Sigue así!"
+          : "Reinicia para practicar de nuevo con preguntas y combinaciones distintas."));
+        const restart = el("button", "btn btn-primary", "Jugar otra vez");
+        restart.type = "button";
+        restart.addEventListener("click", start);
+        summary.append(restart);
+        activity.append(summary);
+        restart.focus();
+      }
+
+      function start() {
+        tasks = makeTasks();
+        index = 0;
+        score = 0;
+        answered = false;
+        updateDashboard();
+        renderTask();
+      }
+
+      start();
+    })();
+  </script>
+</body>
+</html>
+

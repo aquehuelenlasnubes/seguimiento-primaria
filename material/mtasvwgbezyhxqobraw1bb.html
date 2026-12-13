@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Sports · Capitán Guau y Pipo</title>
+<style>
+:root{--bg:#fff7d6;--card:#ffffff;--ink:#1d1d2b;--mut:#555;--pri:#e63946;--blu:#1d6fd8;--ok:#1f9d55;--bad:#d62828;--line:#1d1d2b;--y:#ffd23f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b2a;--card:#2a2a40;--ink:#f4f1e6;--mut:#c9c6d6;--line:#f4f1e6;--blu:#6aa8ff;--pri:#ff6b78}}
+:root[data-theme="dark"]{--bg:#1b1b2a;--card:#2a2a40;--ink:#f4f1e6;--mut:#c9c6d6;--line:#f4f1e6;--blu:#6aa8ff;--pri:#ff6b78}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Comic Sans MS","Chalkboard SE","Trebuchet MS",sans-serif;line-height:1.45}
+header{text-align:center;padding:18px 12px 6px}
+h1{margin:0;font-size:clamp(26px,6vw,44px);color:var(--pri);text-shadow:3px 3px 0 var(--y);letter-spacing:1px}
+header p{margin:4px 0 0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+nav button,.btn{font:inherit;font-weight:bold;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+nav button.on,.btn{background:var(--y);color:#1d1d2b}
+nav button:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+main{max-width:860px;margin:0 auto;padding:6px 12px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:5px 5px 0 var(--line)}
+h2{margin:0 0 8px;color:var(--blu)}h3{margin:10px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.v{border:3px solid var(--line);border-radius:12px;padding:8px;text-align:center;cursor:pointer;background:var(--bg);font:inherit;color:var(--ink)}
+.v b{display:block;font-size:34px}.v span{font-weight:bold}.v small{display:block;color:var(--mut)}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:bold;color:#fff}
+.play{background:#e63946}.go{background:#1d6fd8}.do{background:#1f9d55}
+table{border-collapse:collapse;width:100%}td,th{border:2px solid var(--line);padding:6px;text-align:center}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:var(--bad);color:#fff}
+.fb{min-height:1.4em;font-weight:bold}
+.bar{height:14px;border:2px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.comic{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:#1d1d2b;padding:8px;border-radius:12px}
+.pn{background:#fff3b0;color:#1d1d2b;border:3px solid #1d1d2b;border-radius:6px;min-height:190px;padding:8px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.pn:nth-child(2){background:#bde0fe}.pn:nth-child(3){background:#caffbf}.pn:nth-child(4){background:#ffc8dd}
+.pn .cap{font-size:12px;font-weight:bold;background:#ffd23f;border:2px solid #1d1d2b;padding:1px 6px;align-self:flex-start}
+.pn .sc{font-size:44px;text-align:center}
+.bb{background:#fff;border:2px solid #1d1d2b;border-radius:14px;padding:4px 9px;font-size:14px;font-weight:bold;margin:3px 0;max-width:90%}
+.bb.r{align-self:flex-end}
+@media(max-width:520px){.comic{grid-template-columns:1fr}}
+.dl{cursor:pointer;border-bottom:2px dotted var(--blu)}
+</style></head><body>
+<header><h1>💥 SUPER SPORTS! 💥</h1><p>Unit 1 · Capitán Guau 🐶 y Pipo 🐱 te enseñan inglés</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="t">
+<div class="card"><h2>1. Do you…? (preguntas)</h2>
+<p>Usamos <b>Do you</b> + verbo + deporte. Respuestas cortas: <b>Yes, I do.</b> / <b>No, I don’t.</b></p>
+<p>🏀 Do you <b>play</b> basketball? → Yes, I do.<br>🏃 Do you <b>go</b> running? → No, I don’t.<br>🤸 Do you <b>do</b> gymnastics? → Yes, I do.</p></div>
+<div class="card"><h2>2. ¿Play, go o do?</h2>
+<table><tr><th><span class="tag play">play</span></th><th><span class="tag go">go</span></th><th><span class="tag do">do</span></th></tr>
+<tr><td>+ deportes de pelota<br>basketball, football, table tennis</td><td>+ deportes en <b>-ing</b><br>running, swimming, skateboarding</td><td>+ otros deportes<br>gymnastics, yoga, karate</td></tr></table></div>
+<div class="card"><h2>3. Good at / bad at</h2>
+<table><tr><td>I’m</td><td rowspan="3">good at<br>bad at<br>not good at</td><td rowspan="3">skateboarding.<br>music.<br>singing.</td></tr><tr><td>He’s</td></tr><tr><td>She’s</td></tr></table>
+<p>👍 Guau is <b>good at</b> football. 👎 Pipo is <b>bad at</b> football. ⭐ Guau is good at everything!</p></div>
+<div class="card"><h2>4. Mayúsculas (Capital letters)</h2>
+<p>✅ Nombres, países y ciudades: <b>Pipo, Spain, Madrid</b><br>✅ Inicio de frase: <b>B</b>asketball’s my favourite sport.<br>✅ La palabra <b>I</b><br>✅ Días y meses: <b>T</b>uesday, <b>J</b>une<br>✅ Idiomas y nacionalidades: <b>E</b>nglish, <b>F</b>rench</p></div>
+<div class="card"><h2>5. Be a good sport 🤝</h2>
+<p>Be a good sport. · It’s just a game. · Shake hands! · Well done!<br>Cuando ganas o pierdes, ¡respeta a los demás!</p></div>
+</section>
+
+<section id="v"><div class="card"><h2>Vocabulario · toca para escuchar 🔊</h2><div class="grid" id="vg"></div></div>
+<div class="card"><h2>Días de la semana</h2><p>Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · Sunday</p></div></section>
+
+<section id="p"><div class="card"><h2>Prácticas</h2>
+<p>Elige una práctica. ¡Puedes repetirla las veces que quieras!</p>
+<div id="pnav" style="display:flex;gap:8px;flex-wrap:wrap"></div></div><div id="pbox"></div></section>
+
+<section id="c"><div class="card"><h2>📖 Cómic: ¡Pipo sí puede!</h2><div class="comic">
+<div class="pn"><span class="cap">1 · At the park</span><div class="sc">🐱⚽</div><div class="bb">Come and play, Pipo!</div><div class="bb r">Oh no! I’m bad at football.</div></div>
+<div class="pn"><span class="cap">2 · Oops!</span><div class="sc">⚽💥🪟</div><div class="bb r">Oops! Sorry!</div><div class="bb">Be careful, Pipo!</div></div>
+<div class="pn"><span class="cap">3 · The pool</span><div class="sc">🐶🏊‍♂️🆘</div><div class="bb r">Help! I can’t swim!</div><div class="bb">Pipo is good at swimming!</div></div>
+<div class="pn"><span class="cap">4 · Hot chocolate</span><div class="sc">🐱🐶☕</div><div class="bb">Well done, Pipo! You’re amazing!</div><div class="bb r">Everyone’s good at something!</div></div>
+</div><p>Lee el cómic en voz alta con un compañero. ¿En qué eres bueno tú? <b>I’m good at…</b></p></div></section>
+
+<section id="q"><div class="card"><h2>🏆 Cuestionario final</h2><div class="bar"><i id="qb"></i></div><div id="qbox"></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const tabs=[["t","📘 Teoría"],["v","🔤 Vocabulario"],["p","✏️ Prácticas"],["c","💬 Cómic"],["q","🏆 Examen"]];
+$("#nav").innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==id));scrollTo(0,0)}
+$("#nav").onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+const V=[["🏀","basketball"],["⚽","football"],["🤸","gymnastics"],["🏃","running"],["🛹","skateboarding"],["🏊","swimming"],["🏓","table tennis"],["🧘","yoga"],["🧗","climbing"],["🏂","snowboarding"],["⚾","baseball"],["🏐","volleyball"]];
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+$("#vg").innerHTML=V.map(v=>`<button class="v" data-s="${v[1]}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join("");
+$("#vg").onclick=e=>{const b=e.target.closest(".v");if(b)say(b.dataset.s)};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mc(box,pool,title,n,done){const el=$(box);let its,i,sc;
+function start(){its=sh(pool).slice(0,n).map(x=>{const o=sh(x.o.map((t,k)=>[t,k==x.a]));return{q:x.q,o:o.map(z=>z[0]),a:o.findIndex(z=>z[1])}});i=0;sc=0;r()}
+function r(){if(i>=its.length){const m=sc>=its.length*.8?"🌟 Super! Great job!":sc>=its.length*.5?"👍 Good! Practise a bit more.":"💪 Keep trying, you can do it!";el.innerHTML=`<div class="card"><h2>${title}</h2><p style="font-size:24px">${sc} / ${its.length}</p><p>${m}</p><button class="btn" id="rt">Nuevo intento (preguntas distintas)</button></div>`;el.querySelector("#rt").onclick=start;if(done)done(1);return}
+const it=its[i];el.innerHTML=`<div class="card"><h2>${title} <small>(${i+1}/${its.length})</small></h2><p style="font-size:19px"><b>${it.q}</b></p>${it.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}<p class="fb"></p></div>`;
+if(done)done(0,i,its.length);
+const fb=el.querySelector(".fb"),bs=el.querySelectorAll(".opt");
+bs.forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=+b.dataset.k;bs.forEach(x=>x.disabled=true);bs[it.a].classList.add("ok");
+if(k==it.a){sc++;fb.textContent="✅ ¡Correcto!"}else{b.classList.add("no");fb.textContent="❌ Casi. Mira la respuesta verde."}
+const nx=document.createElement("button");nx.className="btn";nx.textContent=i+1<its.length?"Siguiente ➜":"Ver resultado";nx.onclick=()=>{i++;r()};fb.after(nx)})}start()}
+const PLG=["play","go","do"];
+const SP=[["basketball",0],["football",0],["baseball",0],["volleyball",0],["table tennis",0],["tennis",0],["badminton",0],["running",1],["swimming",1],["skateboarding",1],["climbing",1],["snowboarding",1],["cycling",1],["skating",1],["gymnastics",2],["yoga",2],["karate",2],["judo",2],["ballet",2],["athletics",2]];
+const GB=[["Guau scores lots of goals. He’s ___ football. 👍",0],["Pipo breaks a window with the ball. He’s ___ football. 👎",1],["Pipo wins every swimming race. He’s ___ swimming. 👍",0],["Guau can’t swim and shouts “Help!”. He’s ___ swimming. 👎",1],["Pipo draws a beautiful boat. He’s ___ drawing. 👍",0],["Guau only draws a line. He’s ___ drawing. 👎",1],["Pipo sings very well. He’s ___ singing. 👍",0],["Guau falls on the track every time. He’s ___ running. 👎",1],["Guau runs very fast. He’s ___ running. 👍",0],["Pipo can’t catch the ball. He’s ___ basketball. 👎",1],["Guau plays the trumpet beautifully. He’s ___ music. 👍",0],["Pipo always falls off his skateboard. He’s ___ skateboarding. 👎",1],["Pipo does a perfect handstand. He’s ___ gymnastics. 👍",0],["Guau can’t balance in yoga. He’s ___ yoga. 👎",1],["Guau can do it all! He’s ___ everything. ⭐",0],["Pipo hits the ball very well. He’s ___ table tennis. 👍",0]];
+const CP=[["My name’s Pipo.","my name’s Pipo.","my name’s pipo."],["I speak English and Spanish.","I speak english and spanish.","i speak English and Spanish."],["My birthday’s in March.","My birthday’s in march.","my birthday’s in March."],["I’m from Spain.","I’m from spain.","i’m from Spain."],["On Monday, I’ve got PE.","On monday, I’ve got PE.","On Monday, i’ve got PE."],["We go to Madrid in June.","We go to madrid in june.","We go to Madrid in june."],["Guau lives in London.","Guau lives in london.","guau lives in London."],["Pipo speaks French.","Pipo speaks french.","pipo speaks French."],["We play football on Friday.","We play football on friday.","we play football on Friday."],["Basketball’s my favourite sport.","basketball’s my favourite sport.","Basketball’s my Favourite sport."],["In September, I go swimming.","In september, I go swimming.","in September, I go swimming."],["Pipo is from Italy.","Pipo is from italy.","pipo is from Italy."]];
+const YES=["Yes, I do.","Yes, I don’t.","No, I do."],NO=["No, I don’t.","No, I do.","Yes, I don’t."];
+const DY=[["Do you play football? (✅ Sí)",YES],["Do you go swimming? (✅ Sí)",YES],["Do you do yoga? (✅ Sí)",YES],["Do you play table tennis? (✅ Sí)",YES],["Do you go running? (❌ No)",NO],["Do you do gymnastics? (❌ No)",NO],["Do you play basketball? (❌ No)",NO],["Do you go skateboarding? (❌ No)",NO]].map(x=>({q:x[0],o:x[1],a:0}))
+.concat([["___ you do gymnastics?",["Do","Does","Are"]],["___ you play football?",["Do","Does","Are"]],["___ you go running?",["Do","Does","Is"]],["Which is correct?",["Do you go swimming?","Do you play swimming?","Do you do swimming?"]],["Which is correct?",["Do you play basketball?","Do you go basketball?","Do you do basketball?"]],["Which is correct?",["Do you do yoga?","Do you play yoga?","Do you go yoga?"]],["Which is correct?",["Do you go running?","Do you play running?","Do you do running?"]],["Which is correct?",["Do you do karate?","Do you go karate?","Do you play karate?"]]].map(x=>({q:x[0],o:x[1],a:0})));
+const GS=[["Pipo loses at draughts and is upset. Guau says…",["It’s just a game.","You’re bad!","I win!"]],["You win. Pipo is sad. You say…",["Well played, Pipo!","Ha ha, I’m the best!","Go away!"]],["After the game, you…",["shake hands","run away","break the window"]],["“Well done!” means…",["¡Bien hecho!","¡Qué mal!","¡Cuidado!"]],["“Shake hands!” means…",["¡Dad la mano!","¡Corred!","¡Cuidado!"]],["“It’s just a game” means…",["Es solo un juego","Es mi juego favorito","Es un juego difícil"]],["A good sport is…",["kind when he loses","angry when he loses","never at the park"]],["Pipo is upset. Guau says…",["Don’t worry, it’s just a game.","You’re terrible!","I don’t care."]],["You lose. You say to the winner…",["Well done!","You cheat!","I hate you!"]],["“Be a good sport” means…",["Sé buen deportista","Practica deporte","Gana siempre"]]].map(x=>({q:x[0],o:x[1],a:0}));
+const PR={"1. Play, go o do":SP.map(s=>({q:"___ "+s[0],o:PLG,a:s[1]})),"2. Good at / bad at":GB.map(g=>({q:g[0],o:["good at","bad at"],a:g[1]})),"3. Mayúsculas":CP.map(c=>({q:"Which is correct?",o:c,a:0})),"4. Do you…?":DY,"5. Be a good sport":GS};
+const pn=Object.keys(PR);
+$("#pnav").innerHTML=pn.map((n,k)=>`<button class="btn" data-k="${k}">${n}</button>`).join("");
+function pr(k){mc("#pbox",PR[pn[k]],pn[k],8)}
+$("#pnav").onclick=e=>{if(e.target.dataset.k!=null)pr(+e.target.dataset.k)};pr(0);
+const QQ=[["Do you ___ basketball?",PLG,0],["Do you ___ swimming?",PLG,1],["Do you ___ yoga?",PLG,2],["Do you ___ karate?",PLG,2],["Do you ___ table tennis?",PLG,0],["Do you ___ skateboarding?",PLG,1]].map(x=>({q:x[0],o:x[1],a:x[2]})).concat([
+{q:"Do you play football? (No)",o:["No, I don’t.","No, I do.","Yes, I don’t."],a:0},
+{q:"Do you do yoga? (Yes)",o:["Yes, I do.","Yes, I don’t.","No, I do."],a:0},
+{q:"Guau scores ten goals. He’s ___ football.",o:["good at","bad at"],a:0},
+{q:"Pipo breaks the window. He’s ___ football.",o:["good at","bad at"],a:1},
+{q:"Pipo sings terribly. He’s ___ singing.",o:["good at","bad at"],a:1},
+{q:"Which sentence is correct?",o:["I speak English.","I speak english.","i speak English."],a:0},
+{q:"Which sentence is correct?",o:["We play on Tuesday.","We play on tuesday.","we play on Tuesday."],a:0},
+{q:"Which sentence is correct?",o:["My name’s Pipo.","my name’s Pipo.","My name’s pipo."],a:0},
+{q:"Days and months start with…",o:["a capital letter","a small letter","a number"],a:0},
+{q:"Guau loses a game. He says…",o:["It’s just a game.","I’m the best!","I hate it!"],a:0},
+{q:"After the game, we…",o:["shake hands","run away","shout"],a:0},
+{q:"Everyone’s ___ at something.",o:["good","goods","well"],a:0},
+{q:"Which is correct?",o:["Do you go running?","Do you play running?","Do you do running?"],a:0},
+{q:"Which is correct?",o:["Do you do gymnastics?","Do you play gymnastics?","Do you go gymnastics?"],a:0}]);
+mc("#qbox",QQ,"Final quiz",10,(d,i,n)=>{$("#qb").style.width=(d?100:(i/n*100))+"%"});
+show("t");
+</script></body></html>

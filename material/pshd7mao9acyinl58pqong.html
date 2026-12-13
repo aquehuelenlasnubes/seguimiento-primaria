@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monográfico · Números romanos</title>
+<style>
+:root{--bg:#fff8ec;--fg:#2a2540;--card:#fff;--ac:#6c4cf1;--ac2:#ff8a3d;--ok:#1f9d55;--ko:#d93b3b;--bd:#e6dcc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1830;--fg:#f1ecff;--card:#27234a;--ac:#9c86ff;--ac2:#ffa764;--ok:#4cd488;--ko:#ff7676;--bd:#3d386b}}
+:root[data-theme="dark"]{--bg:#1b1830;--fg:#f1ecff;--card:#27234a;--ac:#9c86ff;--ac2:#ffa764;--ok:#4cd488;--ko:#ff7676;--bd:#3d386b}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{text-align:center;padding:20px 12px 4px}h1{margin:0;font-size:1.7rem}h1 span{color:var(--ac)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;justify-content:center;flex-wrap:wrap}
+nav a,.btn{border:2px solid var(--ac);color:var(--fg);text-decoration:none;border-radius:12px;padding:4px 11px;font:inherit;font-size:.9rem;font-weight:bold;background:var(--card);cursor:pointer;white-space:nowrap}
+.btn{background:var(--ac);color:#fff;font-size:1rem}.btn.on{background:var(--ac2);border-color:var(--ac2)}
+main{max-width:860px;margin:auto;padding:0 12px 40px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px 18px;margin:16px 0}
+.card.big{border-color:var(--ac2);border-width:3px}
+h2{margin:0 0 6px;color:var(--ac)}.big h2{color:var(--ac2)}p{margin:7px 0}
+.vz{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:8px 0}
+.t{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;padding:0 9px 2px;border-radius:12px;background:hsl(var(--h) 85% 86%);color:#222;border:3px solid hsl(var(--h) 60% 50%);line-height:1.15}
+.t.s{border-color:#d93b3b;border-style:dashed}.t small{font-size:.8rem;height:1em;color:#b32}.t b{font-size:1.6rem}.t em{font-style:normal;font-size:.8rem}
+.eq{font-weight:bold;font-size:1.3rem;align-self:center;margin-left:6px}
+.g{display:inline-flex;flex-direction:column;align-items:center;min-width:70px;padding:3px 10px;border-radius:14px;background:hsl(var(--h) 85% 86%);color:#222;border:3px solid hsl(var(--h) 60% 50%)}.g b{font-size:1.5rem}.g em{font-style:normal;font-size:.85rem}
+table{border-collapse:collapse;margin:8px 0;max-width:100%}td,th{border:2px solid var(--bd);padding:4px 10px;text-align:center}th{background:var(--ac);color:#fff}
+.sc{overflow-x:auto}.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.ex>div{border:2px solid var(--bd);border-radius:12px;padding:6px 10px}
+.no{color:var(--ko);font-weight:bold;text-decoration:line-through}.si{color:var(--ok);font-weight:bold}
+input{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:8px;padding:5px 9px;width:170px}
+.box{background:var(--bg);border-radius:12px;padding:6px 12px;margin-top:8px;min-height:30px}
+.tip{background:var(--bg);border-left:6px solid var(--ac2);padding:6px 12px;border-radius:8px;margin:10px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<header><h1>🏛️ Números <span>romanos</span></h1><div>Monográfico: de las 7 letras a los números grandes</div></header>
+<nav><a href="#s1">1 Las letras</a><a href="#s2">2 Sumar</a><a href="#s3">3 Restar</a><a href="#s4">4 Números grandes</a><a href="#s5">5 Taller</a><a href="#s6">6 Errores</a><a href="#s7">7 Entrena</a><a href="#s8">8 Años</a></nav>
+<main>
+<section class="card" id="s1"><h2>1. Las 7 letras</h2>
+<p>Los romanos no usaban cifras ni el cero: escribían los números <b>combinando 7 letras mayúsculas</b>. Cada letra vale siempre lo mismo.</p>
+<div class="vz" id="l7"></div>
+<div class="tip">💡 <b>Truco:</b> la <b>V</b> parece una mano abierta (5 dedos) y la <b>X</b> son dos V juntas (una boca abajo): 10. Las letras de 1, 10, 100 y 1.000 (<b>I, X, C, M</b>) se pueden repetir; las de 5, 50 y 500 (<b>V, L, D</b>) <b>nunca</b>.</div></section>
+
+<section class="card" id="s2"><h2>2. Regla de la suma (y la repetición)</h2>
+<p>Una letra a la derecha de otra <b>igual o mayor</b>, <b>suma</b>. Se lee de izquierda a derecha.</p>
+<div id="v2"></div>
+<p>Puedes repetir I, X, C y M <b>hasta 3 veces seguidas</b> (XXX = 30, MMM = 3.000).</p>
+<p><span class="no">IIII</span> → <span class="si">IV</span> · <span class="no">XXXX</span> → <span class="si">XL</span> · <span class="no">VV</span> → <span class="si">X</span> · <span class="no">LL</span> → <span class="si">C</span></p></section>
+
+<section class="card" id="s3"><h2>3. Regla de la resta</h2>
+<p>Una letra <b>menor a la izquierda</b> de otra mayor le <b>resta</b> su valor. Solo restan <b>I, X y C</b>, y solo delante de las dos letras mayores siguientes:</p>
+<div class="ex"><div><b>I</b> delante de V o X<div id="r1"></div></div><div><b>X</b> delante de L o C<div id="r2"></div></div><div><b>C</b> delante de D o M<div id="r3"></div></div></div>
+<p>Las fichas con borde <b style="color:var(--ko)">rojo discontinuo</b> son las que restan.</p>
+<div class="tip">⚠️ V, L y D <b>nunca restan</b>, y solo se resta <b>una</b> letra: <span class="no">IIX</span> → <span class="si">VIII</span>.</div></section>
+
+<section class="card big" id="s4"><h2>4. Números grandes: el método por órdenes</h2>
+<p>Para escribir cualquier número hasta 3.999, <b>trabaja orden por orden</b>: millares, centenas, decenas y unidades. Cada orden tiene sus propias letras:</p>
+<div class="sc"><table id="tb"></table></div>
+<p><b>Método en 3 pasos:</b> ① Descompón el número (1.994 = 1.000 + 900 + 90 + 4). ② Busca cada parte en la tabla. ③ Une las letras de izquierda a derecha.</p>
+<div id="v4"></div>
+<p><b>Para leerlo al revés:</b> busca las parejas de resta (CM, XC, IV…), sepáralas y suma el resto.</p>
+<div class="tip">🔎 El mayor número con este sistema es <b>MMMCMXCIX = 3.999</b>. Una raya encima de una letra multiplica su valor por 1.000 (V̄ = 5.000), pero eso es para saber más.</div></section>
+
+<section class="card" id="s5"><h2>5. Taller: convierte y mira cómo se forma</h2>
+<p><b>De número a romano</b> (1 a 3.999):</p>
+<div class="row"><input id="n" inputmode="numeric" maxlength="6" value="1994" placeholder="Ej.: 2749"></div><div class="box" id="on"></div>
+<p style="margin-top:16px"><b>De romano a número:</b></p>
+<div class="row"><input id="r" maxlength="14" value="MMDCCXLIX" placeholder="Ej.: MCMXCIV"></div><div class="box" id="or"></div></section>
+
+<section class="card" id="s6"><h2>6. Errores típicos con números grandes</h2>
+<div class="ex" id="er"></div></section>
+
+<section class="card" id="s7"><h2>7. Entrena</h2>
+<div class="row"><button class="btn" data-l="1">Fácil (1–39)</button><button class="btn" data-l="2">Medio (40–399)</button><button class="btn on" data-l="3">Grande (400–3.999)</button></div>
+<p id="qq" style="font-size:1.2rem;margin-top:12px"></p>
+<div class="row"><input id="qa" autocomplete="off"> <button class="btn" id="qb">Comprobar</button> <button class="btn" id="qn">Siguiente ➜</button></div>
+<div class="box" id="qf"></div><p>✅ Aciertos: <b id="ok">0</b> · 🔥 Racha: <b id="rc">0</b></p></section>
+
+<section class="card" id="s8"><h2>8. Años y siglos famosos</h2><div id="ys"></div>
+<p>Los siglos también se escriben en romanos: el <b>siglo XXI</b> va del año 2001 al 2100.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const val={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},hue={I:200,V:150,X:100,L:45,C:20,D:290,M:330};
+const T=[['','I','II','III','IV','V','VI','VII','VIII','IX'],['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'],['','C','CC','CCC','CD','D','DC','DCC','DCCC','CM'],['','M','MM','MMM']];
+const ev=s=>[...s].reduce((t,c,i)=>t+(val[s[i+1]]>val[c]?-val[c]:val[c]),0);
+function viz(s){let h='<div class="vz">';[...s].forEach((c,i)=>{const sub=val[s[i+1]]>val[c];h+='<div class="t'+(sub?' s':'')+'" style="--h:'+hue[c]+'"><small>'+(sub?'−':i?'+':'')+'</small><b>'+c+'</b><em>'+val[c]+'</em></div>'});return h+'<div class="eq">= '+fmt(ev(s))+'</div></div>'}
+const toR=n=>String(n).padStart(4,'0').split('').map((x,i)=>({r:T[3-i][+x],v:x*10**(3-i),k:3-i})).filter(p=>p.r);
+const gs=p=>p.map(x=>'<div class="g" style="--h:'+[200,100,20,330][x.k]+'"><b>'+x.r+'</b><em>'+fmt(x.v)+'</em></div>').join(' + ');
+const sp=a=>a.map(viz).join('');
+$('#l7').innerHTML=Object.keys(val).map(c=>'<div class="t" style="--h:'+hue[c]+'"><small></small><b>'+c+'</b><em>'+fmt(val[c])+'</em></div>').join('');
+$('#v2').innerHTML=sp(['VI','XVIII','LXI','CCXX','MMXX']);
+$('#r1').innerHTML=sp(['IV','IX']);$('#r2').innerHTML=sp(['XL','XC']);$('#r3').innerHTML=sp(['CD','CM']);
+$('#tb').innerHTML='<tr><th>Cifra</th><th>Millares</th><th>Centenas</th><th>Decenas</th><th>Unidades</th></tr>'+[1,2,3,4,5,6,7,8,9].map(d=>'<tr><td><b>'+d+'</b></td>'+[3,2,1,0].map(k=>'<td style="background:hsl('+[330,20,100,200][3-k]+' 80% 88%);color:#222">'+(T[k][d]||'—')+'</td>').join('')+'</tr>').join('');
+$('#v4').innerHTML=[1994,2749,3888].map(n=>'<p><b>'+fmt(n)+'</b> = '+gs(toR(n))+' → <b style="font-size:1.3rem">'+toR(n).map(p=>p.r).join('')+'</b></p>').join('')+sp(['MCMXCIV']);
+function on(){const n=+$('#n').value.replace(/\D/g,'');if(!n||n>3999){$('#on').textContent='Escribe un número entre 1 y 3.999.';return}const p=toR(n),s=p.map(x=>x.r).join('');$('#on').innerHTML=fmt(n)+' = '+gs(p)+'<br>Resultado: <b style="font-size:1.5rem">'+s+'</b>'+viz(s)}
+const RE=/^(M{0,3})(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+function orr(){const s=$('#r').value.toUpperCase().trim(),m=s.match(RE);if(!s){$('#or').textContent='Escribe un número romano.';return}
+if(!m)return $('#or').innerHTML='❌ No está bien escrito. Revisa: máximo 3 letras iguales seguidas, V, L y D no se repiten y solo restan I, X y C (delante de las dos letras mayores).';
+const p=m.slice(1).map((g,i)=>({r:g,v:ev(g),k:3-i})).filter(x=>x.r);$('#or').innerHTML='✅ '+gs(p)+'<br>Valor: <b style="font-size:1.5rem">'+fmt(ev(s))+'</b>'+viz(s)}
+$('#n').oninput=on;$('#r').oninput=orr;on();orr();
+$('#er').innerHTML=[['IC','XCIX','99 = 90 + 9: no se resta I delante de C'],['VX','V','5 no se resta de 10: 5 = V'],['XM','CMXC','990 = 900 + 90'],['ID','CDXCIX','499 = 400 + 90 + 9'],['IL','XLIX','49 = 40 + 9'],['MMMM','4.000 no cabe','el máximo es MMMCMXCIX'],['VL','XLV','45 = 40 + 5']].map(e=>'<div><span class="no">'+e[0]+'</span> → <span class="si">'+e[1]+'</span><br><small>'+e[2]+'</small></div>').join('');
+// Entrena
+let lvl=3,cur,ok=0,rc=0,done=0;const R=[[1,39],[40,399],[400,3999]];
+function nq(){const[a,b]=R[lvl-1],n=a+Math.floor(Math.random()*(b-a+1)),d=Math.random()<.5,s=toR(n).map(p=>p.r).join('');cur={n,s,d};done=0;$('#qq').innerHTML=d?'Escribe en romanos: <b>'+fmt(n)+'</b>':'¿Qué número es <b>'+s+'</b>?';$('#qa').value='';$('#qf').innerHTML='';$('#qa').focus()}
+function ck(){if(done)return;const v=$('#qa').value.toUpperCase().replace(/[.\s]/g,'');if(!v)return;done=1;const g=cur.d?v==cur.s:v==String(cur.n);if(g){ok++;rc++}else rc=0;$('#ok').textContent=ok;$('#rc').textContent=rc;$('#qf').innerHTML=(g?'✅ ¡Correcto!':'❌ Era <b>'+(cur.d?cur.s:fmt(cur.n))+'</b>')+'<div>'+gs(toR(cur.n))+'</div>'+viz(cur.s)}
+$('#qb').onclick=ck;$('#qn').onclick=nq;$('#qa').onkeydown=e=>{if(e.key=='Enter')done?nq():ck()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x==b));nq()});nq();
+$('#ys').innerHTML=[[1492,'Llegada de Colón a América'],[1781,'Descubrimiento del planeta Urano'],[1978,'Aprobación de la Constitución española'],[1993,'Creación de la Unión Europea'],[2000,'Cambio de milenio'],[2026,'Este año']].map(y=>'<div><b>'+y[0]+'</b> · '+y[1]+viz(toR(y[0]).map(p=>p.r).join(''))+'</div>').join('');
+</script></body></html>

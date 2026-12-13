@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprendo Lengua · Primaria</title>
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--tx:#2b2a33;--mu:#6b6878;--bd:#eadfc8;--a:#ff7a45;--b:#2f9e8f;--c:#6c5ce7;--ok:#2e9e5b;--ko:#d6455d;--okbg:#e3f6ea;--kobg:#fde6ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1d26;--card:#2a2935;--tx:#f2f0f7;--mu:#a9a6b8;--bd:#3d3b4c;--okbg:#1f3d2c;--kobg:#47242d}}
+:root[data-theme="dark"]{--bg:#1e1d26;--card:#2a2935;--tx:#f2f0f7;--mu:#a9a6b8;--bd:#3d3b4c;--okbg:#1f3d2c;--kobg:#47242d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;margin:8px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--mu);margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.tab{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-selected="true"]{color:#fff;border-color:transparent;background:var(--col)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:1.2rem;color:var(--col)}
+.tip{background:var(--bg);border-left:5px solid var(--col);padding:8px 12px;border-radius:8px;margin:8px 0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+th{background:var(--bg)}
+.bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:var(--col);transition:width .3s}
+.q{font-size:1.25rem;font-weight:700;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opt{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:12px;font:inherit;font-size:1.05rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--col)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.fb{min-height:1.5em;margin:12px 0 0;font-weight:700}
+.next{margin-top:10px;border:0;background:var(--col);color:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.end{text-align:center}
+.end .big{font-size:2.4rem}
+u{text-decoration-color:var(--col);text-decoration-thickness:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>📚 Aprendo Lengua</h1>
+<p class="sub">Practica, acierta y consigue estrellas ⭐</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="content"></div>
+</main>
+<script>
+var S={
+campo:{name:"🧩 Campo léxico y semántico",col:"#ff7a45",
+info:'<div class="card"><h2>¿Qué es un campo léxico?</h2><p>Es un grupo de palabras que se relacionan por su <b>significado</b> porque hablan del mismo tema.</p><div class="tip"><b>Ejemplo:</b> <i>cuaderno, lápiz, goma, mochila</i> → campo léxico de la <b>escuela</b>.</div><div class="tip"><b>Ojo:</b> no tienen que ser del mismo tipo de palabra. En el campo del <i>mar</i> hay <i>pez</i> (nombre), <i>nadar</i> (verbo) y <i>salado</i> (adjetivo).</div></div><div class="card"><h2>Diferencia con el campo semántico</h2><div class="wrap"><table><tr><th></th><th>Campo léxico</th><th>Campo semántico</th></tr><tr><th>¿Qué reúne?</th><td>Palabras del mismo <b>tema</b></td><td>Palabras con un <b>significado parecido</b></td></tr><tr><th>Tipo de palabra</th><td><b>Mezcla</b>: nombres, verbos, adjetivos…</td><td>Todas son del <b>mismo tipo</b></td></tr><tr><th>Ejemplo</th><td>El mar: <i>ola, nadar, salado, barco</i></td><td>Verbos de movimiento: <i>correr, saltar, caminar, trepar</i></td></tr></table></div><div class="tip"><b>Truco:</b> si todas las palabras son nombres, o todas verbos, o todas adjetivos y comparten significado → <b>campo semántico</b>. Si hablan del mismo tema pero son de clases distintas → <b>campo léxico</b>.</div></div>',
+qs:[
+["¿Qué palabra NO pertenece al campo léxico de la escuela?",["cuaderno","lápiz","goma","pelota"],3,"«Pelota» es del campo de los juegos y deportes."],
+["¿Qué palabra NO pertenece al campo léxico de las frutas?",["manzana","pera","silla","naranja"],2,"«Silla» es un mueble; las demás son frutas."],
+["¿Qué palabra NO pertenece al campo léxico de los animales?",["perro","zapato","gato","caballo"],1,"«Zapato» es una prenda de vestir."],
+["¿Qué palabra NO pertenece al campo léxico de los colores?",["rojo","azul","correr","verde"],2,"«Correr» es un verbo de movimiento, no un color."],
+["¿Qué palabra NO pertenece al campo léxico del tiempo atmosférico?",["lluvia","viento","tenedor","nieve"],2,"«Tenedor» es un cubierto de cocina."],
+["¿Qué palabra NO pertenece al campo léxico de la salud?",["médico","enfermera","playa","hospital"],2,"«Playa» pertenece al campo del verano y el mar."],
+["¿A qué campo léxico pertenecen: cuchara, plato, vaso, cuchillo?",["La mesa","El mar","El deporte","La ropa"],0,"Son objetos que usamos para comer: campo léxico de la mesa."],
+["¿A qué campo léxico pertenecen: ola, arena, barco, pez?",["La ciudad","El mar","La escuela","El invierno"],1,"Todas las palabras se relacionan con el mar."],
+["Saltar, correr, trepar y caminar son verbos que expresan movimiento. ¿Qué forman?",["Un campo semántico","Un campo léxico","Ninguno de los dos"],0,"Son todas verbos con un significado parecido: campo semántico."],
+["Ola, nadar, salado y barco: un nombre, un verbo y un adjetivo del tema del mar. ¿Qué forman?",["Un campo semántico","Un campo léxico","Ninguno de los dos"],1,"Hablan del mismo tema pero son de clases distintas: campo léxico."],
+["Alegre, contento, feliz y animado son adjetivos de significado parecido. ¿Qué forman?",["Un campo semántico","Un campo léxico","Ninguno de los dos"],0,"Todas son adjetivos y significan algo parecido: campo semántico."],
+["¿Cuál es la diferencia correcta?",["El semántico reúne palabras del mismo tipo; el léxico mezcla tipos de palabra del mismo tema","El léxico reúne solo verbos; el semántico solo nombres","No hay ninguna diferencia"],0,"Semántico: mismo tipo de palabra y significado parecido. Léxico: mismo tema, tipos mezclados."]]},
+agudas:{name:"✏️ Palabras agudas",col:"#2f9e8f",
+info:'<div class="card"><h2>Palabras agudas</h2><p>Son las que tienen la fuerza de voz (<b>sílaba tónica</b>) en la <b>última sílaba</b>.</p><div class="tip">can-<b>ción</b> · pa-<b>pel</b> · so-<b>fá</b> · ja-<b>más</b></div><div class="tip"><b>Regla de oro:</b> las agudas llevan tilde cuando acaban en <b>n</b>, en <b>s</b> o en <b>vocal</b> (a, e, i, o, u).<br>Si acaban en otra letra (l, r, d, z, j…) <b>no</b> llevan tilde.</div></div>',
+qs:[
+["canción: aguda terminada en… ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],0,"can-CIÓN termina en n → lleva tilde: canción."],
+["reloj: ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],1,"re-LOJ termina en j → sin tilde."],
+["sofa (so-FA): ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],0,"Termina en vocal → sofá."],
+["papel: ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],1,"pa-PEL termina en l → sin tilde."],
+["jamas (ja-MAS): ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],0,"Termina en s → jamás."],
+["corazon (co-ra-ZON): ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],0,"Termina en n → corazón."],
+["ciudad: ¿lleva tilde?",["Sí, lleva tilde","No lleva tilde"],1,"ciu-DAD termina en d → sin tilde."],
+["¿Cuál de estas palabras está bien escrita?",["camion","camión","cámion","camíon"],1,"ca-MIÓN es aguda y acaba en n → camión."],
+["¿Cuál de estas palabras es aguda?",["árbol","mesa","balcón","lápiz"],2,"bal-CÓN tiene la fuerza en la última sílaba."],
+["¿Cuál está bien escrita?",["feliz","féliz","felíz","fèliz"],0,"fe-LIZ es aguda y acaba en z → sin tilde."]]},
+pron:{name:"🙋 Pronombres personales",col:"#6c5ce7",
+info:'<div class="card"><h2>Pronombres personales</h2><p>Sustituyen a los nombres de personas, animales o cosas para no repetirlos.</p><div class="wrap"><table><tr><th></th><th>Singular</th><th>Plural</th></tr><tr><th>1.ª persona (habla)</th><td>yo</td><td>nosotros, nosotras</td></tr><tr><th>2.ª persona (escucha)</th><td>tú</td><td>vosotros, vosotras</td></tr><tr><th>3.ª persona (de quien se habla)</th><td>él, ella</td><td>ellos, ellas</td></tr></table></div><div class="tip"><b>Ejemplo:</b> <u>Lucía</u> come una manzana → <b>Ella</b> come una manzana.</div></div>',
+qs:[
+["Lucía come una manzana. ¿Qué pronombre sustituye a «Lucía»?",["yo","tú","ella","nosotras"],2,"Una sola chica de la que hablamos: ella."],
+["Pablo y yo vamos al parque. ¿Qué pronombre sustituye a «Pablo y yo»?",["nosotros","ellos","vosotros","yo"],0,"Entre los que van estoy yo: nosotros."],
+["Ana y Eva cantan. ¿Qué pronombre sustituye a «Ana y Eva»?",["ella","ellas","nosotras","vosotras"],1,"Dos chicas de las que hablamos: ellas."],
+["El perro ladra. ¿Qué pronombre sustituye a «El perro»?",["él","ella","ellos","tú"],0,"Un solo animal macho: él."],
+["Tú y Marta jugáis. ¿Qué pronombre sustituye a «Tú y Marta»?",["ellas","nosotras","vosotras","tú"],2,"Hablamos a dos chicas: vosotras."],
+["Dices: «Leo un cuento». ¿Qué pronombre puedes añadir?",["Yo","Tú","Ella","Vosotros"],0,"Quien habla de sí mismo usa «yo»: Yo leo un cuento."],
+["Juan y Pedro estudian. ¿Qué pronombre sustituye a «Juan y Pedro»?",["ellas","nosotros","vosotros","ellos"],3,"Dos chicos de los que hablamos: ellos."],
+["Hablas con tu amigo: «___ eres muy simpático». ¿Qué pronombre falta?",["Yo","Tú","Él","Ellos"],1,"Hablas con él directamente: tú."]]}
+};
+var cur="campo",i=0,score=0,done=false;
+var PR=[['hospital, médico, inyección, enfermo',0,'Hablan del mismo tema (la salud) pero mezclan nombres y un adjetivo: campo léxico.'],['grande, enorme, gigante, inmenso',1,'Todos son adjetivos y significan algo parecido: campo semántico.'],['escuela, aprender, pizarra, atento',0,'Mismo tema (la escuela) con nombres, un verbo y un adjetivo: campo léxico.'],['comer, devorar, tragar, masticar',1,'Todos son verbos relacionados con comer: campo semántico.'],['playa, sol, bañarse, caluroso',0,'Mismo tema (el verano) con clases de palabras distintas: campo léxico.'],['perro, gato, caballo, vaca',1,'Todos son nombres de animales: campo semántico.'],['lluvia, llover, mojado, paraguas',0,'Mismo tema (la lluvia) con nombre, verbo y adjetivo: campo léxico.'],['hablar, decir, contar, susurrar',1,'Todos son verbos de comunicación: campo semántico.']],PA=[];
+function practice(){var p=document.getElementById('prac');if(!p)return;p.style.setProperty('--col',S[cur].col);
+var h='<h2>Práctica: ¿léxico o semántico?</h2><p>Lee cada grupo y elige qué forma. Pista: ¿son todas del mismo tipo de palabra?</p>',ok=0,dn=0;
+PR.forEach(function(r,k){var a=PA[k],d=a!==undefined;if(d){dn++;if(a===r[1])ok++}
+h+='<div style="border-top:1px solid var(--bd);padding:10px 0"><div class="q" style="font-size:1.1rem">'+r[0]+'</div><div class="opts">';
+['Campo léxico','Campo semántico'].forEach(function(t,j){var c='opt';if(d){if(j===r[1])c+=' ok';else if(j===a)c+=' ko'}
+h+='<button class="'+c+'" data-k="'+k+'" data-j="'+j+'"'+(d?' disabled':'')+'>'+t+'</button>'});
+h+='</div>'+(d?'<p class="fb" style="color:'+(a===r[1]?'var(--ok)':'var(--ko)')+'">'+(a===r[1]?'¡Muy bien! 🎉 ':'Casi… 💪 ')+r[2]+'</p>':'')+'</div>'});
+h+='<p class="fb">Aciertos: '+ok+' de '+PR.length+(dn===PR.length?' ⭐':'')+'</p><button class="next" id="pre">Empezar de nuevo</button>';
+p.innerHTML=h;
+p.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){PA[+b.dataset.k]=+b.dataset.j;practice()}});
+document.getElementById('pre').onclick=function(){PA=[];practice()}}
+var tabs=document.getElementById("tabs"),box=document.getElementById("content");
+function esc(s){return s}
+function drawTabs(){tabs.innerHTML="";Object.keys(S).forEach(function(k){var b=document.createElement("button");b.className="tab";b.textContent=S[k].name;b.setAttribute("role","tab");b.setAttribute("aria-selected",k===cur);b.style.setProperty("--col",S[k].col);b.onclick=function(){cur=k;i=0;score=0;draw()};tabs.appendChild(b)})}
+function draw(){drawTabs();var s=S[cur],n=s.qs.length;box.style.setProperty("--col",s.col);
+box.innerHTML=s.info+'<div class="card" style="--col:'+s.col+'" id="quiz"></div>'+(cur==="campo"?'<div class="card" id="prac"></div>':'');
+var q=document.getElementById("quiz");q.style.setProperty("--col",s.col);
+box.querySelectorAll(".card").forEach(function(c){c.style.setProperty("--col",s.col)});
+practice();if(i>=n){var st=score>=n*0.9?3:score>=n*0.6?2:1;
+q.innerHTML='<div class="end"><div class="big">'+"⭐".repeat(st)+'</div><h2>¡Terminado!</h2><p>Has acertado <b>'+score+' de '+n+'</b>.</p><button class="next" id="re">Volver a jugar</button></div>';
+document.getElementById("re").onclick=function(){i=0;score=0;draw()};return}
+var d=s.qs[i];
+q.innerHTML='<h2>Ejercicio '+(i+1)+' de '+n+'</h2><div class="bar"><i style="width:'+(i/n*100)+'%"></i></div><div class="q"></div><div class="opts"></div><p class="fb" role="status"></p><div id="nx"></div>';
+q.querySelector(".q").textContent=d[0];
+var o=q.querySelector(".opts"),fb=q.querySelector(".fb");
+d[1].forEach(function(t,k){var b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=function(){var all=o.querySelectorAll(".opt");all.forEach(function(x){x.disabled=true});
+var good=k===d[2];if(good)score++;b.classList.add(good?"ok":"ko");all[d[2]].classList.add("ok");
+fb.style.color=good?"var(--ok)":"var(--ko)";fb.textContent=(good?"¡Muy bien! 🎉 ":"Casi… 💪 ")+d[3];
+var nb=document.createElement("button");nb.className="next";nb.textContent=i+1<n?"Siguiente →":"Ver resultado";
+nb.onclick=function(){i++;draw();window.scrollTo({top:document.getElementById("quiz").offsetTop-10,behavior:"smooth"})};
+document.getElementById("nx").appendChild(nb);nb.focus()};
+o.appendChild(b)})}
+draw();
+</script>
+</body>
+</html>

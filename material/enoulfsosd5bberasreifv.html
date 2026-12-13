@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mates 4.º · Tema 1 · Números de hasta cinco cifras</title>
+<style>
+:root{--bg:#fff8ec;--fg:#2a2540;--card:#fff;--ac:#6c4cf1;--ac2:#ff8a3d;--ok:#1f9d55;--ko:#d93b3b;--bd:#e6dcc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1830;--fg:#f1ecff;--card:#27234a;--ac:#9c86ff;--ac2:#ffa764;--ok:#4cd488;--ko:#ff7676;--bd:#3d386b}}
+:root[data-theme="dark"]{--bg:#1b1830;--fg:#f1ecff;--card:#27234a;--ac:#9c86ff;--ac2:#ffa764;--ok:#4cd488;--ko:#ff7676;--bd:#3d386b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+header{text-align:center;padding:18px 12px 6px}
+h1{margin:0;font-size:1.6rem}h1 span{color:var(--ac)}
+.sc{display:inline-block;background:var(--ac2);color:#fff;border-radius:20px;padding:2px 14px;font-weight:bold;margin-top:6px}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button,.btn{border:2px solid var(--ac);background:var(--card);color:var(--fg);border-radius:12px;padding:7px 14px;font:inherit;font-weight:bold;cursor:pointer}
+nav button.on,.btn{background:var(--ac);color:#fff}
+main{max-width:820px;margin:auto;padding:0 12px 40px}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px 16px;margin:12px 0}
+h3{margin:0 0 4px;color:var(--ac)}p{margin:6px 0}
+.sc2{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0}td,th{border:2px solid var(--bd);padding:4px 9px;text-align:center}th{background:var(--ac);color:#fff;font-size:.8rem}
+.q{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed var(--bd)}
+.q span:first-child{flex:1 1 230px}
+input{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:8px;padding:4px 8px;width:150px}
+.o{border:2px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:1.2rem;width:44px;border-radius:8px;cursor:pointer}.o.on{background:var(--ac2);color:#fff}
+.res{margin-left:10px;font-weight:bold}
+#cw{border-collapse:collapse}#cw td{border:0;padding:0;width:38px;height:38px;position:relative}
+#cw input{width:36px;height:36px;padding:0;text-align:center;text-transform:uppercase;font-weight:bold;font-size:1.1rem}
+#cw i{position:absolute;top:0;left:3px;font-size:.65rem;font-style:normal;color:var(--ac);z-index:1}
+input.g{background:#bff0d0;color:#111}input.b{background:#ffc9c9;color:#111}
+#mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.m{height:68px;font:bold 1.3rem inherit;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:transparent;cursor:pointer;font-family:inherit}
+.m.up{background:var(--card);color:var(--fg)}.m.ok{background:#bff0d0;color:#111;border-color:var(--ok)}
+.big{font-size:1.4rem;font-weight:bold;letter-spacing:1px}
+</style></head><body>
+<header><h1>🔢 Mates 4.º · <span>Tema 1</span></h1><div>Números de hasta cinco cifras</div><div class="sc">⭐ <span id="tot">0</span> aciertos</div></header>
+<nav id="nav"><button data-t="a" class="on">📘 Aprende</button><button data-t="p">✏️ Practica</button><button data-t="j">🎮 Juegos</button></nav>
+<main>
+<section class="tab on" id="a">
+<div class="card"><h3>🧪 Laboratorio de números</h3><p>Escribe un número (hasta 5 cifras) y mira cómo se descompone:</p>
+<input id="n" inputmode="numeric" maxlength="6" value="36821" style="width:170px"> 
+<div class="sc2"><table id="lt"></table></div><p id="ld"></p><p id="la"></p></div>
+<div class="card"><h3>Las cifras y su valor</h3><p>1 UM = <b>1.000</b> U. 1 DM = <b>10.000</b> U (10 UM = 1 DM).</p>
+<p>36.821 = 3 DM + 6 UM + 8 C + 2 D + 1 U<br>= 30.000 + 6.000 + 800 + 20 + 1</p>
+<p>Se lee: <i>treinta y seis mil ochocientos veintiuno</i>.</p></div>
+<div class="card"><h3>Aproximaciones</h3><p>1.º Busca entre qué decenas, centenas o millares está. 2.º Mira la cifra del orden de la derecha y compárala con 5: <b>si es 5 o más, sube; si es menos de 5, baja.</b></p>
+<p>56 → 60 · 429 → 400 · 1.537 → 2.000</p></div>
+<div class="card"><h3>Números ordinales</h3><p>Indican el orden o la posición: 9.º noveno · 10.º décimo · 11.º undécimo · 12.º duodécimo · 13.º decimotercero · 18.º decimoctavo · 20.º vigésimo · 21.º vigésimo primero · 30.º trigésimo · 40.º cuadragésimo.</p></div>
+<div class="card"><h3>Números romanos</h3>
+<table><tr><th>I</th><th>V</th><th>X</th><th>L</th><th>C</th><th>D</th><th>M</th></tr><tr><td>1</td><td>5</td><td>10</td><td>50</td><td>100</td><td>500</td><td>1.000</td></tr></table>
+<p><b>Suma:</b> una letra a la derecha de otra igual o mayor suma (VI = 6, LXI = 61).<br><b>Repetición:</b> I, X, C y M se repiten 2 o 3 veces (XXX = 30).<br><b>Resta:</b> I, X o C a la izquierda de una de las dos letras mayores siguientes restan (IV = 4, XC = 90, CD = 400).</p>
+<p>DCXLII = 500 + 100 + 40 + 1 + 1 = 642</p></div>
+</section>
+<section class="tab" id="p"><p>Escribe la respuesta y pulsa <b>Comprobar</b>. Puedes escribir los números con o sin puntos.</p><div id="qs"></div></section>
+<section class="tab" id="j">
+<div class="card"><h3>🧩 Crucigrama de los números</h3><div class="sc2"><table id="cw"></table></div><div id="cl"></div><p><button class="btn" id="cc">Comprobar</button> <button class="btn" id="cr">Ver solución</button></p></div>
+<div class="card"><h3>🏛️ Memory romano</h3><p>Encuentra cada número romano con su pareja. Movimientos: <b id="mv">0</b> <span id="mm"></span></p><div id="mem"></div><p><button class="btn" id="mr">Empezar de nuevo</button></p></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,#nav button').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.t).classList.add('on')});
+// Laboratorio
+function lab(){const v=+($('#n').value.replace(/\D/g,'').slice(0,5)||0),d=String(v).padStart(5,'0').split(''),N=['DM','UM','C','D','U'];
+$('#lt').innerHTML='<tr>'+N.map(x=>'<th>'+x+'</th>').join('')+'</tr><tr>'+d.map(x=>'<td class="big">'+x+'</td>').join('')+'</tr>';
+const p=d.map((x,i)=>x*10**(4-i)).filter(x=>x);$('#ld').innerHTML='<b>'+fmt(v)+'</b> = '+(p.map(fmt).join(' + ')||'0');
+const r=k=>fmt(Math.round(v/k)*k);$('#la').innerHTML='Aproximado: decenas <b>'+r(10)+'</b> · centenas <b>'+r(100)+'</b> · millares <b>'+r(1000)+'</b>'}
+$('#n').oninput=lab;lab();
+// Ejercicios
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f.\s]/g,'').replace(/^(\d+)o$/,'$1');
+const S=[
+['1. Valor de las cifras','¿A cuántas unidades equivale?',[['1 UM = … U','1000'],['1 DM = … U','10000'],['3 DM = … U','30000'],['2 DM + 3 UM = … U','23000'],['4 DM + 6 UM = … U','46000'],['Valor en unidades de la cifra 8 de 3.876','800'],['Valor en unidades de la cifra 8 de 8.340','8000'],['Valor en unidades de la cifra 8 de 80.509','80000']]],
+['2. Escribe con cifras','Escribe el número con cifras.',[['Treinta y siete mil novecientos cuarenta y nueve','37949'],['Treinta y seis mil ochocientos veintiuno','36821'],['Tres mil ochocientos setenta y seis','3876'],['Cuarenta y cuatro mil doscientos siete','44207'],['Ochenta mil quinientos nueve','80509']]],
+['3. Descomposición','Completa con el número que falta.',[['3.876 = 3.000 + 800 + 70 + …','6'],['25.805 = 20.000 + 5.000 + 800 + …','5'],['36.821 = 30.000 + 6.000 + 800 + 20 + …','1'],['44.207 = 40.000 + 4.000 + 200 + …','7']]],
+['4. Compara','Elige el signo: menor que (&lt;) o mayor que (&gt;).',[['3.190 … 3.910','<',['<','>']],['30.919 … 31.909','<',['<','>']],['39.010 … 31.990','>',['<','>']],['46.325 … 46.532','<',['<','>']]]],
+['5. Anterior y posterior','Escribe el número indicado.',[['Anterior a 10.000','9999'],['Posterior a 29.999','30000'],['Anterior a 20.000','19999'],['Posterior a 59.999','60000']]],
+['6. Aproximaciones','Aproxima cada número al orden que se indica.',[['46 a las decenas','50'],['74 a las decenas','70'],['85 a las decenas','90'],['429 a las centenas','400'],['856 a las centenas','900'],['672 a las decenas','670'],['3.678 a las centenas','3700'],['3.521 a los millares','4000'],['7.802 a los millares','8000'],['5.647 a los millares','6000']]],
+['7. Números ordinales','Escribe con cifras o con letras (sin tilde si quieres).',[['Vigésimo segundo (con cifras)','22'],['Decimoctavo (con cifras)','18'],['Trigésimo quinto (con cifras)','35'],['Cuadragésimo sexto (con cifras)','46'],['12.º (con letras)','duodécimo'],['30.º (con letras)','trigésimo'],['21.º (con letras)','vigésimo primero'],['Vas 3 puestos por detrás del decimonoveno: ¿en qué lugar vas?','22'],['Vas 5 puestos después del vigésimo tercero: ¿en qué lugar vas?','28'],['Vas 2 puestos antes del trigésimo primero: ¿en qué lugar vas?','29']]],
+['8. Números romanos','Escribe el valor (cifras) o el número romano (letras).',[['VII','7'],['XVIII','18'],['IV','4'],['XL','40'],['XIV','14'],['CMXV','915'],['MMCXL','2140'],['Constitución, año MCMLXXVIII','1978'],['Descubrimiento de Urano, año MDCCLXXXI','1781'],['Unión Europea, año MCMXCIII','1993'],['95 en romanos','XCV'],['460 en romanos','CDLX'],['1.650 en romanos','MDCL'],['2.090 en romanos','MMXC']]],
+['9. Problemas','Lee y resuelve.',[['Luis tiene un trozo de cuerda de 4 m y 8 cm y otro de 3 m y 59 cm. ¿Cuántos centímetros tiene en total?','767'],['Sara compró 3 kg y 250 g de fresas, 2.170 g de peras y 1 kg de plátanos. ¿Cuántos gramos pesa la compra?','6420'],['A una función de magia asistieron 1.592 niños (entrada 7 €) y 678 adultos (entrada 9 €). ¿Cuántos euros se recaudaron?','17246'],['Un museo recibió 872 personas por la mañana y 768 por la tarde, en grupos de 8. ¿Cuántos grupos se hicieron?','205'],['María tiene 4.326 € y Luis tiene 2.000 € más que ella. ¿Cuánto dinero tiene Luis?','6326'],['De los 450 cuadros de una exposición se vendieron 300. ¿Cuántos no se vendieron?','150'],['La grada 1 de un estadio tiene 19.356 butacas ocupadas y 320 libres. ¿Cuántas butacas tiene en total?','19676'],['Maratón: Luisa está a 2.725 m. ¿Qué marca la señal de cada 100 m más cercana?','2700']]],
+['10. Reto de pensamiento','Números de cinco cifras.',[['El número menor','10000'],['El número mayor','99999'],['El mayor número par','99998'],['El menor número capicúa','10001']]]];
+let sco=S.map(()=>0);
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+s[0]+'</h3><p>'+s[1]+'</p>';
+const R=s[2].map(q=>{const r=document.createElement('div');r.className='q';r.innerHTML='<span>'+q[0]+'</span>';let get;
+if(q[2]){const b=document.createElement('span');q[2].forEach(o=>{const x=document.createElement('button');x.className='o';x.textContent=o;x.onclick=()=>{b.dataset.v=o;[...b.children].forEach(c=>c.classList.toggle('on',c==x))};b.append(x)});r.append(b);get=()=>b.dataset.v||''}
+else{const n=document.createElement('input');n.autocomplete='off';r.append(n);get=()=>n.value}
+const m=document.createElement('b');r.append(m);d.append(r);return{q,get,m}});
+const bt=document.createElement('button');bt.className='btn';bt.textContent='Comprobar';const rs=document.createElement('span');rs.className='res';
+bt.onclick=()=>{let n=0;R.forEach(o=>{const ok=norm(o.get())==norm(o.q[1]);o.m.textContent=ok?'✅':'❌';n+=ok});sco[i]=n;rs.textContent=n+'/'+R.length+(n==R.length?' 🎉 ¡Perfecto!':'');$('#tot').textContent=sco.reduce((a,b)=>a+b,0)};
+const f=document.createElement('p');f.append(bt,rs);d.append(f);$('#qs').append(d)});
+// Crucigrama
+const W=[['ORDEN',1,5,'d','Los ordinales indican el … o la posición'],['DECENA',3,0,'d','10 unidades = 1 …'],['UNIDAD',4,2,'d','La cifra de más a la derecha de un número'],['CENTENA',5,0,'a','10 decenas = 1 …'],['DOS',9,2,'a','1 + 1 = …']];
+const G={};W.forEach(w=>[...w[0]].forEach((ch,k)=>{const r=w[1]+(w[3]=='d'?k:0),c=w[2]+(w[3]=='a'?k:0);G[r+','+c]=ch}));
+const st=[...W].sort((a,b)=>a[1]-b[1]||a[2]-b[2]),num=(r,c)=>{const i=st.findIndex(w=>w[1]==r&&w[2]==c);return i<0?'':i+1};
+let h='';for(let r=0;r<10;r++){h+='<tr>';for(let c=0;c<7;c++){const k=r+','+c;h+=G[k]?'<td><i>'+num(r,c)+'</i><input maxlength="1" data-k="'+k+'"></td>':'<td></td>'}h+='</tr>'}
+$('#cw').innerHTML=h;$('#cl').innerHTML=st.map((w,i)=>'<p><b>'+(i+1)+(w[3]=='d'?' ↓':' →')+'</b> '+w[4]+'</p>').join('');
+const ci=()=>document.querySelectorAll('#cw input');
+$('#cc').onclick=()=>ci().forEach(e=>{const v=norm(e.value);e.className=!v?'':v==G[e.dataset.k].toLowerCase()?'g':'b'});
+$('#cr').onclick=()=>ci().forEach(e=>{e.value=G[e.dataset.k];e.className='g'});
+// Memory
+const P=[['XV','15'],['XL','40'],['XC','90'],['CD','400'],['MCM','1.900'],['IX','9']];let f1,lk,mv,fd;
+function mem(){mv=fd=0;f1=null;lk=0;$('#mv').textContent=0;$('#mm').textContent='';const g=$('#mem');g.innerHTML='';
+P.flatMap((p,i)=>[[p[0],i],[p[1],i]]).sort(()=>Math.random()-.5).forEach(([t,i])=>{const b=document.createElement('button');b.className='m';b.textContent=t;b.dataset.i=i;
+b.onclick=()=>{if(lk||b.classList.contains('up'))return;b.classList.add('up');if(!f1){f1=b;return}
+mv++;$('#mv').textContent=mv;if(f1.dataset.i==b.dataset.i){f1.classList.add('ok');b.classList.add('ok');f1=null;if(++fd==P.length)$('#mm').textContent='🎉 ¡Lo conseguiste!'}
+else{lk=1;const a=f1;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');f1=null;lk=0},800)}};g.append(b)})}
+$('#mr').onclick=mem;mem();
+</script></body></html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>English Check · Primaria</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f3ff;--card:#ffffff;--ink:#1b2a4a;--soft:#5b6b8c;--line:#c9d9ee;--blue:#3a86ff;--sun:#ffc83d;--green:#1f9d68;--coral:#e8503f;--onblue:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a30;--card:#1c2a4b;--ink:#f1f5ff;--soft:#a5b4d4;--line:#33466f;--blue:#6aa3ff;--sun:#ffd25e;--green:#43c58f;--coral:#ff7d6d;--onblue:#0e1730}}
+:root[data-theme="dark"]{--bg:#111a30;--card:#1c2a4b;--ink:#f1f5ff;--soft:#a5b4d4;--line:#33466f;--blue:#6aa3ff;--sun:#ffd25e;--green:#43c58f;--coral:#ff7d6d;--onblue:#0e1730}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 "Nunito","Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,.head{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,9vw,52px)}
+h2{font-size:28px}
+[hidden]{display:none!important}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.btn{font:700 20px "Baloo 2","Trebuchet MS",sans-serif;background:var(--blue);color:var(--onblue);border:0;border-radius:16px;padding:12px 26px;cursor:pointer;min-height:52px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+input{font:700 20px "Nunito",sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:10px 0 18px}
+.hero{display:flex;gap:10px;font-size:46px;margin-bottom:8px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px;padding:0;list-style:none}
+.facts li{background:var(--bg);border-radius:12px;padding:6px 12px;font-weight:700;font-size:16px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .3s}
+.timer{font:800 22px "Baloo 2",sans-serif;background:var(--sun);color:#1b2a4a;border-radius:14px;padding:2px 14px;min-width:84px;text-align:center}
+.timer.low{background:var(--coral);color:#fff}
+.count{font-size:15px;color:var(--soft);margin:0 0 6px}
+.passage{background:var(--bg);border-left:6px solid var(--sun);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:17px}
+#big{font-size:64px;line-height:1.1;text-align:center;margin:4px 0 10px;min-height:0}
+#big:empty{display:none}
+#prompt{font:800 26px/1.25 "Baloo 2",sans-serif;text-align:center;margin:0 0 18px}
+.say{display:block;margin:0 auto 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font:700 21px "Nunito",sans-serif;background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:14px 8px;cursor:pointer;min-height:64px}
+.opt.big{font-size:44px;padding:8px}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:var(--onblue)}
+.foot{display:flex;justify-content:flex-end;margin-top:20px}
+.lvl{font-size:30px;margin:6px 0 4px}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.row b{width:92px;font-size:16px}
+.row .bar{height:18px}
+.row span{width:52px;text-align:right;font-weight:700}
+.note{color:var(--soft);font-size:15px}
+.err{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.err em{color:var(--green);font-style:normal;font-weight:700}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:420px){.opts{gap:8px}.opt{font-size:19px}#prompt{font-size:23px}}
+@media print{.acts,.top{display:none}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+  <div class="hero" aria-hidden="true">🐶 🍎 🌈</div>
+  <h1>English Check</h1>
+  <p>Prueba de nivel de inglés para Primaria (hasta 3º). Pensada para que el alumno la haga solo, con un adulto cerca.</p>
+  <ul class="facts"><li>20 preguntas</li><li>10 minutos</li><li>1 audio</li></ul>
+  <div class="card">
+    <label for="nm" class="head" style="font-size:22px">Nombre del alumno</label>
+    <input id="nm" type="text" maxlength="40" autocomplete="off" placeholder="Escribe tu nombre">
+    <button class="btn" id="go">Empezar</button>
+  </div>
+  <p class="note">Elige una respuesta en cada pregunta y pulsa “Siguiente”. Si se acaba el tiempo, la prueba termina sola.</p>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top">
+    <div class="bar" role="progressbar" aria-label="Progreso"><i id="pg"></i></div>
+    <div class="timer" id="tm" aria-live="off">10:00</div>
+  </div>
+  <div class="card">
+    <p class="count" id="cnt"></p>
+    <div class="passage" id="pas" hidden></div>
+    <div id="big" aria-hidden="true"></div>
+    <p id="prompt"></p>
+    <button class="btn alt say" id="say" hidden>🔊 Escuchar otra vez</button>
+    <p class="note" id="snd" hidden></p>
+    <div class="opts" id="opts" role="group" aria-label="Respuestas"></div>
+    <div class="foot"><button class="btn" id="nx" disabled>Siguiente</button></div>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div class="card">
+    <p class="count" id="who"></p>
+    <h2>Resultado</h2>
+    <p class="head lvl" id="lv"></p>
+    <p id="ds"></p>
+    <div id="bars"></div>
+    <p class="note">Resultado orientativo: sirve para ubicar al alumno, no sustituye una evaluación oficial. 1º ≈ Pre-A1, 3º ≈ A1 (MCER).</p>
+    <h2 style="font-size:22px;margin-top:20px">Para repasar</h2>
+    <div id="errs"></div>
+    <div class="acts">
+      <button class="btn" onclick="window.print()">Imprimir resultado</button>
+      <button class="btn alt" onclick="location.reload()">Repetir</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+var P="Mia is 8. She likes pizza and swimming. She has a brown dog called Max. Every Saturday, they play in the park.";
+var Q=[
+{l:1,big:"🐶",q:"What is it?",o:["dog","cat","fish","bird"]},
+{l:1,big:"🔴",q:"What color is this?",o:["red","blue","green","yellow"]},
+{l:1,big:"🍎🍎🍎",q:"How many apples?",o:["three","two","four","five"]},
+{l:1,q:"Hello! What’s your name? — “___ name is Sam.”",o:["My","Me","I","Is"]},
+{l:1,q:"Listen and choose.",say:"rabbit",o:["🐰","🐶","🐭","🐱"],em:1},
+{l:1,q:"Which one is a fruit?",o:["apple","bread","milk","cheese"]},
+{l:2,big:"👧",q:"I ___ a girl.",o:["am","is","are","do"]},
+{l:2,big:"👀",q:"I have two ___.",o:["eyes","eye","nose","head"]},
+{l:2,q:"What day comes after Monday?",o:["Tuesday","Sunday","Friday","Wednesday"]},
+{l:2,big:"👵",q:"My mother’s mother is my ___.",o:["grandmother","sister","aunt","uncle"]},
+{l:2,big:"🐱📦",q:"The cat is inside the box. The cat is ___ the box.",o:["in","on","under","next"]},
+{l:2,big:"🐟",q:"Can a fish fly?",o:["No, it can’t.","Yes, it can.","Yes, it is.","No, it isn’t."]},
+{l:2,big:"🐘 🐭",q:"Big is the opposite of ___.",o:["small","tall","long","old"]},
+{l:2,big:"⏰",q:"It’s 7 o’clock. I ___ breakfast.",o:["have","am","is","goes"]},
+{l:3,big:"📚",q:"There ___ three books on the table.",o:["are","is","am","be"]},
+{l:3,q:"She ___ to school every day.",o:["goes","go","going","is go"]},
+{l:3,q:"Yesterday I ___ to the park.",o:["went","go","goes","going"]},
+{l:3,q:"My brother is ___ than me.",o:["taller","tall","tallest","more tall"]},
+{l:3,p:P,q:"What does Mia do on Saturdays?",o:["She plays in the park with Max.","She swims at school.","She eats pizza at home.","She sleeps all day."]},
+{l:3,p:P,q:"What color is Max?",o:["brown","black","white","yellow"]}
+];
+var $=function(s){return document.querySelector(s)};
+var i=0,ans=[],left=600,iv=null,name="";
+function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function show(id){["intro","quiz","end"].forEach(function(s){$("#"+s).hidden=(s!==id)});window.scrollTo(0,0)}
+function speak(w){if(!w)return;var n=$("#snd");n.hidden=true;n.textContent="¿No se oye? Sube el volumen, quita el modo silencio (iPhone) o prueba con Chrome o Safari. Si sigue sin sonar, que un adulto lea en voz alta: “"+w+"”.";if(!window.speechSynthesis){n.hidden=false;return}try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.8;u.volume=1;var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u);setTimeout(function(){if(!speechSynthesis.speaking&&!speechSynthesis.pending)n.hidden=false},1500)}catch(e){n.hidden=false}}
+function clock(){var m=Math.floor(left/60),s=left%60;var t=$("#tm");t.textContent=m+":"+(s<10?"0":"")+s;t.className="timer"+(left<=60?" low":"")}
+function render(){
+  var q=Q[i];
+  $("#cnt").textContent="Pregunta "+(i+1)+" de "+Q.length;
+  $("#pg").style.width=(i/Q.length*100)+"%";
+  var pas=$("#pas");pas.hidden=!q.p;pas.textContent=q.p||"";
+  $("#big").textContent=q.big||"";
+  $("#prompt").textContent=q.q;
+  $("#say").hidden=!q.say;$("#snd").hidden=true;
+  var box=$("#opts");box.innerHTML="";
+  q.ord.forEach(function(idx){
+    var b=document.createElement("button");
+    b.className="opt"+(q.em?" big":"");b.textContent=q.o[idx];b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      ans[i]=idx;
+      box.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");$("#nx").disabled=false;
+    };
+    box.appendChild(b);
+  });
+  $("#nx").disabled=true;
+  $("#nx").textContent=(i===Q.length-1)?"Terminar":"Siguiente";
+  if(q.say)setTimeout(function(){speak(q.say)},300);
+}
+function finish(){
+  clearInterval(iv);try{speechSynthesis.cancel()}catch(e){}
+  var tot={1:0,2:0,3:0},ok={1:0,2:0,3:0},errs="";
+  Q.forEach(function(q,n){
+    tot[q.l]++;
+    if(ans[n]===0)ok[q.l]++;
+    else errs+='<div class="err">'+(q.big?q.big+" ":"")+q.q+'<br>Correcta: <em>'+q.o[0]+'</em>'+(ans[n]===undefined?" (sin responder)":"")+'</div>';
+  });
+  var pc=function(l){return Math.round(ok[l]/tot[l]*100)};
+  var lv,ds;
+  if(pc(1)<60){lv="Nivel inicial";ds="Conviene reforzar vocabulario básico: animales, colores, números y saludos."}
+  else if(pc(2)<60){lv="Nivel de 1º de primaria";ds="Domina el vocabulario básico. Siguiente paso: verbos sencillos (am/is/are), familia, días y preposiciones."}
+  else if(pc(3)<60){lv="Nivel de 2º de primaria";ds="Buen manejo de frases cortas. Siguiente paso: there is/are, presente simple, pasado y lectura breve."}
+  else{lv="Nivel de 3º de primaria";ds="Responde bien a gramática y comprensión lectora propias de 3º. ¡Puede probar contenidos más avanzados!"}
+  $("#who").textContent=name?("Alumno: "+name):"";
+  $("#lv").textContent=lv;$("#ds").textContent=ds+" Aciertos: "+(ok[1]+ok[2]+ok[3])+" de "+Q.length+".";
+  var names={1:"Básico",2:"Intermedio",3:"Avanzado"};
+  $("#bars").innerHTML=[1,2,3].map(function(l){return '<div class="row"><b>'+names[l]+'</b><div class="bar"><i style="width:'+pc(l)+'%"></i></div><span>'+ok[l]+'/'+tot[l]+'</span></div>'}).join("");
+  $("#errs").innerHTML=errs||'<p>¡Todo correcto! 🎉</p>';
+  show("end");
+}
+$("#go").onclick=function(){
+  name=$("#nm").value.trim();
+  Q.forEach(function(q){q.ord=shuf([0,1,2,3])});
+  show("quiz");render();clock();
+  iv=setInterval(function(){left--;clock();if(left<=0)finish()},1000);
+};
+$("#nx").onclick=function(){if(i<Q.length-1){i++;render()}else finish()};
+$("#say").onclick=function(){speak(Q[i].say)};
+$("#nm").addEventListener("keydown",function(e){if(e.key==="Enter")$("#go").click()});
+</script>
+</body>
+</html>
