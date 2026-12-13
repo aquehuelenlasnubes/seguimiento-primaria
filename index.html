@@ -65,12 +65,12 @@ var norm=function(s){return String(s).toLowerCase().normalize("NFKD").replace(/[
 /* ---------- ASIGNATURAS ---------- */
 var PN=["Contenidos de estudio (en gallego)","Pruebas por tema"];
 var S=[
-{id:"mat",n:"Matemáticas",e:"🔢",p:["Temas 2 en adelante (falta el índice del libro)"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"]]},
-{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Check · Primaria","9yDX7svon1p1QVjGdBtTTY"],["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"]]},
+{id:"mat",n:"Matemáticas",e:"🔢",p:["Temas 2 en adelante (falta el índice del libro)"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Matemáticas · Tema 2","mat_t2_sumas"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Web mates básica","mat_basica_problemas"]]},
+{id:"ing",n:"Inglés",e:"🇬🇧",p:["Integración de contenidos básicos"],l:[["English Check · Primaria","9yDX7svon1p1QVjGdBtTTY"],["Web inglés · Aprender la hora","ing_basica_hora"],["Web inglés · Números del 1 al 100","ing_basica_numeros"],["Web inglés · Pronombres","ing_basica_pronombres"],["Web inglés · Tema 2","ing_tema2"],["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"]]},
 {id:"len",n:"Lengua castellana",e:"📖",p:["Web del Tema 2 · ¡Te lo regalo! (aún sin enlazar)","Cuestionario con nota del Tema 1 y del Tema 2 (el Tema 1 solo tiene juegos)"],l:[["Lengua Castellana · Tema 1","8VLf3jqeU7V3m6Eymm2wq5"],["Aprendo Lengua · Primaria","6j7zCp4FGvCVukLc1pBoqE"],["Refuerzo de Lengua","LAs6Ddh19kzjTqdpDAaeS7"]]},
 {id:"gal",n:"Lingua galega",e:"🌿",p:["Temas seguintes (falta o índice do libro)"],l:[["Lingua galega · Temas 1 e 2","BBS46ZcgfbFF3i5r9LXmSF"]]},
-{id:"nat",n:"Naturais (en galego)",e:"🔬",p:PN,l:[]},
-{id:"soc",n:"Sociais (en galego)",e:"🗺️",p:PN,l:[]}];
+{id:"nat",n:"Naturais (en galego)",e:"🔬",p:PN,l:[["Naturais · Unidade 1","naturais_t1_persoas"]]},
+{id:"soc",n:"Sociais (en galego)",e:"🗺️",p:PN,l:[["Sociais · Tema 1","sociais_t1_terra"],["Sociais · Tema 2","sociais_t2_clima"]]}];
 
 /* ---------- TEMARIO ---------- */
 var Tm=function(t,c,l,k,r){return {t:t,c:c,l:l||[],k:k,r:r}};
