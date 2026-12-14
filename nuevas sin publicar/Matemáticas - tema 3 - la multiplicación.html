@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>La multiplicación · Matemáticas 4.º</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20243a;
+      --muted: #596174;
+      --paper: #ffffff;
+      --bg: #f6f7fb;
+      --line: #e4e7ef;
+      --one: #4263eb;
+      --two: #7b4ce2;
+      --est: #d47716;
+      --prop: #16876d;
+      --comb: #d04f76;
+      --good: #147a48;
+      --bad: #aa3547;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--bg); line-height: 1.55; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #101828; outline-offset: 3px; }
+    .hero {
+      padding: 2.3rem max(1rem, calc((100% - 1120px) / 2));
+      color: white;
+      background: linear-gradient(120deg, #273b80, #4263eb 55%, #7851d5);
+    }
+    .hero h1 { margin: 0 0 .45rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+    .hero p { max-width: 700px; margin: .4rem 0 1.15rem; color: #f1f3ff; }
+    .hero .tag { display: inline-block; padding: .25rem .7rem; border: 1px solid #ffffff77; border-radius: 99px; font-size: .9rem; }
+    .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 1.3rem; max-width: 1160px; margin: 1.3rem auto; padding: 0 1rem; align-items: start; }
+    nav, main { min-width: 0; }
+    .navbox, .scorebox, .card, .theory, .activity, .gamebox {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 5px 18px #1725540a;
+    }
+    .navbox { position: sticky; top: 1rem; padding: 1rem; }
+    .navbox h2 { margin: 0 0 .7rem; font-size: 1.05rem; }
+    .navbox ul { list-style: none; margin: 0; padding: 0; }
+    .navbox li + li { margin-top: .3rem; }
+    .navbox a { display: block; padding: .55rem .65rem; text-decoration: none; border-radius: 10px; }
+    .navbox a:hover, .navbox a:focus-visible { background: #f0f2fa; }
+    .scorebox { padding: 1rem; margin-top: .85rem; }
+    .scorebox strong { font-size: 1.35rem; }
+    .progress-track { height: 10px; overflow: hidden; margin: .5rem 0; border-radius: 99px; background: #e8eaf1; }
+    .progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, #4263eb, #20a77c); transition: width .25s; }
+    .reset-all, .action {
+      border: 0; border-radius: 10px; padding: .65rem .9rem; color: white;
+      background: #29365c; font-weight: 700;
+    }
+    .reset-all { width: 100%; margin-top: .65rem; }
+    .reset-all:hover, .action:hover { filter: brightness(1.12); }
+    .section { scroll-margin-top: 1rem; margin-bottom: 1.25rem; }
+    .section-head { padding: 1.15rem 1.3rem; border-radius: 18px 18px 0 0; color: white; }
+    .section-head h2 { margin: 0; font-size: 1.55rem; }
+    .section-head p { margin: .25rem 0 0; }
+    .s-one .section-head { background: var(--one); }
+    .s-two .section-head { background: var(--two); }
+    .s-est .section-head { background: var(--est); }
+    .s-prop .section-head { background: var(--prop); }
+    .s-comb .section-head { background: var(--comb); }
+    .section-body { padding: 1rem; background: #fff; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px; }
+    .theory { margin-bottom: .9rem; padding: 1rem 1.1rem; box-shadow: none; }
+    .theory h3, .activity h3 { margin: 0 0 .55rem; }
+    .theory p:last-child { margin-bottom: 0; }
+    .theory ol, .theory ul { padding-left: 1.35rem; }
+    .example { display: inline-block; padding: .12rem .45rem; border-radius: 6px; background: #f1f3fa; font-weight: 750; }
+    .activity { padding: 1.1rem; border-top: 5px solid #8992a8; }
+    .s-one .activity { border-top-color: var(--one); }
+    .s-two .activity { border-top-color: var(--two); }
+    .s-est .activity { border-top-color: var(--est); }
+    .s-prop .activity { border-top-color: var(--prop); }
+    .s-comb .activity { border-top-color: var(--comb); }
+    .question { margin: .6rem 0 1rem; font-size: 1.18rem; font-weight: 750; }
+    .answer-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+    .answer-row input[type="text"], .answer-row input[type="number"] {
+      width: min(100%, 230px); min-height: 45px; padding: .55rem .7rem;
+      border: 2px solid #cbd1df; border-radius: 9px; background: white; color: var(--ink);
+    }
+    .answer-row select { min-height: 43px; padding: .45rem .6rem; border: 2px solid #cbd1df; border-radius: 9px; background: white; }
+    .choice-list { display: grid; gap: .5rem; margin: .6rem 0 1rem; }
+    .choice {
+      width: 100%; text-align: left; padding: .72rem .85rem; border: 2px solid var(--line);
+      border-radius: 10px; background: white; color: var(--ink);
+    }
+    .choice:hover { border-color: #8491b4; background: #f8f9fd; }
+    .choice.selected { border-color: #354c9b; background: #eef1ff; }
+    .sequence { display: grid; gap: .5rem; margin: .7rem 0 1rem; padding: 0; list-style: none; }
+    .sequence li {
+      display: flex; gap: .6rem; align-items: center; padding: .55rem;
+      border: 2px solid var(--line); border-radius: 10px; background: #fff;
+    }
+    .sequence li.dragging { opacity: .45; }
+    .sequence .grip { color: #596174; font-size: 1.2rem; cursor: grab; }
+    .move-buttons { margin-left: auto; display: flex; gap: .25rem; }
+    .move-buttons button {
+      border: 1px solid var(--line); border-radius: 6px; background: #f7f8fc; padding: .2rem .45rem;
+    }
+    .feedback { margin-top: .85rem; padding: .85rem 1rem; border-radius: 11px; }
+    .feedback.good { color: #0b5933; background: #e7f7ed; border: 1px solid #a9dfbc; }
+    .feedback.bad { color: #7e2431; background: #fff0f1; border: 1px solid #f0b9c0; }
+    .feedback p { margin: .25rem 0 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
+    .action.secondary { color: var(--ink); background: #eef0f6; }
+    .small { color: var(--muted); font-size: .92rem; }
+    .gamebox { padding: 1.1rem; margin: 1rem 0; }
+    .gamebox h2 { margin-top: 0; }
+    .game-line { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .timer { min-width: 6rem; padding: .4rem .7rem; border-radius: 9px; background: #fff3d6; font-weight: 800; }
+    footer { max-width: 1120px; margin: 0 auto 2rem; padding: 0 1rem; color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .layout { display: block; margin-top: .8rem; }
+      .navbox { position: static; margin-bottom: 1rem; }
+      .navbox ul { display: flex; flex-wrap: wrap; gap: .25rem; }
+      .navbox li + li { margin-top: 0; }
+      .navbox a { padding: .4rem .55rem; font-size: .92rem; }
+      .hero { padding: 1.6rem 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="tag">Matemáticas · 4.º de Primaria</span>
+    <h1>La multiplicación</h1>
+    <p>Repasa los pasos, practica con ejercicios que cambian al reiniciar y comprueba tus respuestas. Cada actividad muestra la solución y una explicación.</p>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Navegación de la unidad">
+      <div class="navbox">
+        <h2>Contenidos</h2>
+        <ul>
+          <li><a href="#una-cifra">Por 1 cifra</a></li>
+          <li><a href="#dos-cifras">Por 2 cifras</a></li>
+          <li><a href="#estimacion">Estimación</a></li>
+          <li><a href="#propiedades">Propiedades</a></li>
+          <li><a href="#combinadas">Operaciones combinadas</a></li>
+          <li><a href="#juego">Reto mixto</a></li>
+        </ul>
+      </div>
+      <div class="scorebox" aria-live="polite">
+        <div>Aciertos: <strong id="score">0</strong> / <span id="attempts">0</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso de aciertos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="small" id="percent">Aún no has respondido.</div>
+        <button class="reset-all" id="resetAll" type="button">Reiniciar toda la práctica</button>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section s-one" id="una-cifra" aria-labelledby="h-one">
+        <div class="section-head"><h2 id="h-one">Multiplicación por números de 1 cifra</h2><p>Multiplica de derecha a izquierda y no olvides las que te llevas.</p></div>
+        <div class="section-body">
+          <div class="theory">
+            <h3>Cómo se hace</h3>
+            <p>Para multiplicar un número de varias cifras por otro de una cifra, empieza por las unidades; sigue con las decenas, las centenas y las demás posiciones. Suma a cada producto las unidades o decenas que llevabas.</p>
+            <p>Ejemplo: <span class="example">437 × 4 = 1.748</span>. Primero: 4 × 7 = 28; se escriben 8 unidades y se llevan 2 decenas. Después: 4 × 3 = 12, más 2 = 14 decenas; se llevan 1 centena. Por último: 4 × 4 = 16, más 1 = 17 centenas.</p>
+            <p>Los números que se multiplican son los <strong>factores</strong> y el resultado es el <strong>producto</strong>.</p>
+          </div>
+          <div class="activity" id="activity-one" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section s-two" id="dos-cifras" aria-labelledby="h-two">
+        <div class="section-head"><h2 id="h-two">Multiplicación por números de 2 cifras</h2><p>Calcula los productos parciales y después súmalos.</p></div>
+        <div class="section-body">
+          <div class="theory">
+            <h3>Productos parciales</h3>
+            <p>Multiplica el primer factor por las unidades, las decenas, las centenas y las demás cifras del segundo factor. Al multiplicar por las decenas, deja un hueco a la derecha; con cada posición de orden superior, deja otro hueco. Al final, suma los productos obtenidos y recuerda las que te llevas.</p>
+            <p>Ejemplo: para 384 × 56, calcula 384 × 6 y 384 × 5 decenas (colocando un hueco a la derecha); la suma de los productos parciales es 21.504.</p>
+          </div>
+          <div class="activity" id="activity-two" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section s-est" id="estimacion" aria-labelledby="h-est">
+        <div class="section-head"><h2 id="h-est">Estimación de productos</h2><p>Una aproximación ayuda a anticipar el tamaño de un producto.</p></div>
+        <div class="section-body">
+          <div class="theory">
+            <h3>Cómo estimar</h3>
+            <p>Aproxima el factor de más de una cifra y multiplica esa aproximación por el otro factor. En el ejemplo 2.841 × 3, se aproxima 2.841 a los millares: 3.000 × 3 = 9.000.</p>
+            <p>La estimación permite valorar si un resultado es razonable. El cálculo exacto da el producto preciso; la aproximación puede ser más rápida, pero no sustituye al resultado exacto cuando hace falta conocerlo.</p>
+          </div>
+          <div class="activity" id="activity-est" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section s-prop" id="propiedades" aria-labelledby="h-prop">
+        <div class="section-head"><h2 id="h-prop">Propiedades de la multiplicación</h2><p>Reconoce cómo se pueden cambiar el orden, la agrupación o la forma de calcular.</p></div>
+        <div class="section-body">
+          <div class="theory">
+            <h3>Tres propiedades</h3>
+            <ul>
+              <li><strong>Conmutativa:</strong> al cambiar el orden de dos factores, el producto no varía. Por ejemplo, 5 × 4 = 4 × 5 = 20.</li>
+              <li><strong>Asociativa:</strong> al cambiar la forma de agrupar los factores, el producto no varía. Por ejemplo, 2 × (3 × 6) = (2 × 3) × 6 = 36.</li>
+              <li><strong>Distributiva:</strong> multiplicar un número por una suma o una resta equivale a multiplicarlo por cada término y sumar o restar esos productos. Por ejemplo, 8 × (5 + 2) = 8 × 5 + 8 × 2.</li>
+            </ul>
+            <p>También se puede usar la distributiva con una resta: 8 × (5 − 2) = 8 × 5 − 8 × 2.</p>
+          </div>
+          <div class="activity" id="activity-prop" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section s-comb" id="combinadas" aria-labelledby="h-comb">
+        <div class="section-head"><h2 id="h-comb">Operaciones combinadas</h2><p>Sigue el orden de las operaciones para obtener el resultado.</p></div>
+        <div class="section-body">
+          <div class="theory">
+            <h3>Orden de resolución</h3>
+            <ol>
+              <li>Resuelve las operaciones que están dentro de los paréntesis.</li>
+              <li>Calcula las multiplicaciones de izquierda a derecha.</li>
+              <li>Calcula las sumas y las restas de izquierda a derecha.</li>
+            </ol>
+            <p>Ejemplo: 3 × 2 + (8 − 4) − 1 = 3 × 2 + 4 − 1 = 6 + 4 − 1 = 9.</p>
+          </div>
+          <div class="activity" id="activity-comb" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="gamebox" id="juego" aria-labelledby="game-title">
+        <h2 id="game-title">Reto mixto: ¡a por la racha!</h2>
+        <p>Responde tantos retos aleatorios como puedas antes de que termine el tiempo. El reto mezcla cálculo de productos, estimaciones, propiedades y operaciones combinadas.</p>
+        <div class="game-line">
+          <button class="action" id="startGame" type="button">Empezar reto de 60 segundos</button>
+          <span class="timer" id="timer" aria-live="polite">60 s</span>
+          <strong>Racha: <span id="streak">0</span></strong>
+        </div>
+        <div class="activity" id="activity-game" aria-live="polite" style="margin-top:1rem">
+          <p class="small">Pulsa «Empezar» para iniciar. Cada respuesta correcta suma un punto a la racha.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer><p>Práctica autónoma de los contenidos de la unidad. El progreso se reinicia al volver a cargar o pulsar el botón de reinicio.</p></footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      let attempts = 0;
+      let correct = 0;
+      const states = {};
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = items => items[rand(0, items.length - 1)];
+      const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      const esc = value => String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+      const shuffled = items => {
+        const result = [...items];
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = rand(0, i);
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      };
+
+      function updateScore() {
+        $("#score").textContent = correct;
+        $("#attempts").textContent = attempts;
+        const ratio = attempts ? Math.round(correct / attempts * 100) : 0;
+        $("#progress").style.width = ratio + "%";
+        $(".progress-track").setAttribute("aria-valuenow", ratio);
+        $("#percent").textContent = attempts ? ratio + "% de aciertos" : "Aún no has respondido.";
+      }
+
+      function randomNumber(digits) {
+        const low = Math.pow(10, digits - 1);
+        return rand(low, low * 10 - 1);
+      }
+
+      function oneDigitQuestion() {
+        const n = randomNumber(rand(3, 5));
+        const m = rand(2, 9);
+        const answer = n * m;
+        const kind = pick(["calc", "choice", "order"]);
+        if (kind === "order") {
+          const steps = [
+            "Multiplica la cifra de las unidades por el multiplicador.",
+            "Suma las que llevas al producto de la cifra siguiente.",
+            "Continúa con las demás cifras, de derecha a izquierda."
+          ];
+          return { title: "Ordena los pasos", prompt: "Ordena los pasos para calcular " + fmt(n) + " × " + m + ".", kind, answer: steps, items: shuffled(steps), explanation: "Se empieza por las unidades, se suman las que se llevan y se continúa por las cifras de orden superior." };
+        }
+        if (kind === "choice") {
+          const options = new Set([answer, answer + rand(1, 9), Math.max(0, answer - rand(1, 9)), answer + m * 10]);
+          while (options.size < 4) options.add(answer + rand(-20, 20));
+          return { title: "Elige el producto", prompt: fmt(n) + " × " + m + " = ?", kind, answer, options: shuffled([...options]), explanation: "Multiplica de derecha a izquierda y suma las que llevas. El producto es " + fmt(answer) + "." };
+        }
+        return { title: "Calcula", prompt: fmt(n) + " × " + m + " = ?", kind: "calc", answer, explanation: "Multiplica cada cifra por " + m + ", empezando por las unidades y sumando las que llevas. El producto es " + fmt(answer) + "." };
+      }
+
+      function twoDigitQuestion() {
+        const n = rand(120, 984);
+        const m = rand(12, 89);
+        const answer = n * m;
+        const kind = pick(["calc", "choice", "order"]);
+        if (kind === "order") {
+          const steps = [
+            "Multiplica el primer factor por las unidades del segundo.",
+            "Multiplica por las decenas y deja un hueco a la derecha.",
+            "Suma los productos parciales."
+          ];
+          return { title: "Ordena los pasos", prompt: "Ordena el procedimiento para calcular " + n + " × " + m + ".", kind, answer: steps, items: shuffled(steps), explanation: "Calcula primero el producto por las unidades, después por las decenas desplazando una posición y, al final, suma los productos parciales." };
+        }
+        if (kind === "choice") {
+          const options = new Set([answer, answer + rand(10, 99), answer - rand(10, 99), n * (m + 1)]);
+          while (options.size < 4) options.add(answer + rand(-200, 200));
+          return { title: "Elige el producto", prompt: n + " × " + m + " = ?", kind, answer, options: shuffled([...options]), explanation: "Calcula un producto parcial por las unidades y otro por las decenas; suma ambos. El producto es " + fmt(answer) + "." };
+        }
+        return { title: "Calcula", prompt: n + " × " + m + " = ?", kind: "calc", answer, explanation: "Multiplica por cada cifra del segundo factor, desplazando el producto de las decenas un lugar a la izquierda. La suma es " + fmt(answer) + "." };
+      }
+
+      function estimateQuestion() {
+        const digits = rand(3, 4);
+        const n = randomNumber(digits);
+        const m = rand(2, 9);
+        const place = Math.pow(10, digits - 1);
+        const rounded = Math.round(n / place) * place;
+        const answer = rounded * m;
+        const kind = pick(["calc", "choice"]);
+        const expression = "Aproxima " + fmt(n) + " a los " + (digits === 3 ? "centenares" : "millares") + " y estima " + fmt(n) + " × " + m + ".";
+        const explanation = fmt(n) + " se aproxima a " + fmt(rounded) + "; entonces " + fmt(rounded) + " × " + m + " = " + fmt(answer) + ".";
+        if (kind === "choice") {
+          const options = new Set([answer, answer + place * m, Math.max(0, answer - place * m), rounded * (m + 1)]);
+          while (options.size < 4) options.add(answer + rand(1, 8) * place);
+          return { title: "Elige la estimación", prompt: expression, kind, answer, options: shuffled([...options]), explanation };
+        }
+        return { title: "Estima el producto", prompt: expression, kind: "calc", answer, explanation, placeholder: "Escribe el producto estimado" };
+      }
+
+      const properties = ["Conmutativa", "Asociativa", "Distributiva"];
+      function propertyQuestion() {
+        const kind = pick(["choice", "match"]);
+        const samples = [
+          { text: "7 × 4 = 4 × 7", answer: "Conmutativa", why: "Se ha cambiado el orden de los factores." },
+          { text: "3 × (2 × 5) = (3 × 2) × 5", answer: "Asociativa", why: "Se ha cambiado la agrupación de los factores." },
+          { text: "6 × (4 + 3) = 6 × 4 + 6 × 3", answer: "Distributiva", why: "Se multiplica por cada término de la suma." },
+          { text: "9 × (8 − 2) = 9 × 8 − 9 × 2", answer: "Distributiva", why: "Se multiplica por cada término de la resta." },
+          { text: "5 × 12 = 12 × 5", answer: "Conmutativa", why: "Se ha cambiado el orden de los factores." },
+          { text: "(4 × 3) × 2 = 4 × (3 × 2)", answer: "Asociativa", why: "Se ha cambiado la agrupación de los factores." }
+        ];
+        const sample = pick(samples);
+        const options = shuffled(properties);
+        return {
+          title: kind === "match" ? "Relaciona la igualdad con su propiedad" : "Elige la propiedad",
+          prompt: sample.text,
+          kind,
+          answer: sample.answer,
+          options,
+          explanation: sample.why + " La propiedad es " + sample.answer + "."
+        };
+      }
+
+      function combinedQuestion() {
+        const kind = pick(["calc", "choice", "order"]);
+        let expression, answer, explanation, steps;
+        const template = rand(0, 3);
+        if (template === 0) {
+          const a = rand(2, 9), b = rand(2, 7), c = rand(2, 8), d = rand(2, 6);
+          expression = a + " × " + b + " + " + c + " × " + d;
+          answer = a * b + c * d;
+          explanation = "Primero las multiplicaciones: " + a * b + " + " + c * d + "; después la suma: " + answer + ".";
+          steps = ["Calcula las multiplicaciones de izquierda a derecha.", "Calcula las sumas y restas de izquierda a derecha."];
+        } else if (template === 1) {
+          const a = rand(2, 8), b = rand(2, 8), c = rand(2, 8), d = rand(1, 6);
+          expression = a + " × " + b + " + (" + c + " − " + d + ")";
+          answer = a * b + c - d;
+          explanation = "Primero el paréntesis: " + (c - d) + "; luego la multiplicación y, al final, la suma. Resultado: " + answer + ".";
+          steps = ["Resuelve primero la operación dentro del paréntesis.", "Calcula la multiplicación.", "Calcula la suma o la resta de izquierda a derecha."];
+        } else if (template === 2) {
+          const a = rand(10, 25), b = rand(2, 6), c = rand(2, 9);
+          expression = a + " − " + b + " × " + c;
+          answer = a - b * c;
+          explanation = "Primero la multiplicación: " + b * c + "; después la resta: " + a + " − " + b * c + " = " + answer + ".";
+          steps = ["Calcula la multiplicación.", "Calcula la resta."];
+        } else {
+          const a = rand(2, 8), b = rand(2, 8), c = rand(2, 6), d = rand(1, 5);
+          expression = "(" + a + " + " + b + ") × " + c + " − " + d;
+          answer = (a + b) * c - d;
+          explanation = "Primero el paréntesis: " + (a + b) + "; después la multiplicación y, al final, la resta. Resultado: " + answer + ".";
+          steps = ["Resuelve primero la operación dentro del paréntesis.", "Calcula la multiplicación.", "Calcula la suma o la resta de izquierda a derecha."];
+        }
+        if (kind === "order") {
+          return { title: "Ordena los pasos", prompt: "¿En qué orden resolverías " + expression + "?", kind, answer: steps, items: shuffled(steps), explanation };
+        }
+        if (kind === "choice") {
+          const options = new Set([answer, answer + rand(2, 8), answer - rand(2, 8), answer + rand(10, 20)]);
+          while (options.size < 4) options.add(answer + rand(-15, 15));
+          return { title: "Elige el resultado", prompt: expression + " = ?", kind, answer, options: shuffled([...options]), explanation };
+        }
+        return { title: "Calcula respetando el orden", prompt: expression + " = ?", kind: "calc", answer, explanation };
+      }
+
+      const generators = {
+        one: oneDigitQuestion,
+        two: twoDigitQuestion,
+        est: estimateQuestion,
+        prop: propertyQuestion,
+        comb: combinedQuestion
+      };
+      const containers = {
+        one: $("#activity-one"),
+        two: $("#activity-two"),
+        est: $("#activity-est"),
+        prop: $("#activity-prop"),
+        comb: $("#activity-comb"),
+        game: $("#activity-game")
+      };
+
+      function renderQuestion(id, q) {
+        const container = containers[id];
+        states[id] = { q, selected: null };
+        let answerArea = "";
+        if (q.kind === "calc") {
+          answerArea = '<form class="answer-row" data-form="calc">' +
+            '<label class="sr-only" for="input-' + id + '">Escribe tu respuesta</label>' +
+            '<input id="input-' + id + '" type="text" inputmode="numeric" autocomplete="off" aria-label="Escribe tu respuesta" placeholder="' + esc(q.placeholder || "Escribe el resultado") + '">' +
+            '<button class="action" type="submit">Comprobar</button></form>';
+        } else if (q.kind === "choice" || q.kind === "match") {
+          answerArea = '<div class="choice-list" role="group" aria-label="Opciones de respuesta">' +
+            q.options.map((option, i) => '<button type="button" class="choice" data-choice="' + esc(option) + '">' +
+              (q.kind === "match" ? esc(option) : fmt(option)) + '</button>').join("") +
+            '</div><button type="button" class="action" data-check-choice>Comprobar elección</button>';
+        } else if (q.kind === "order") {
+          answerArea = '<ol class="sequence" aria-label="Pasos ordenables">' +
+            q.items.map((item, i) => '<li draggable="true" data-item="' + i + '"><span class="grip" aria-hidden="true">⠿</span><span class="step-text">' + esc(item) + '</span>' +
+              '<span class="move-buttons"><button type="button" data-move="-1" aria-label="Mover paso arriba">↑</button><button type="button" data-move="1" aria-label="Mover paso abajo">↓</button></span></li>').join("") +
+            '</ol><button type="button" class="action" data-check-order>Comprobar orden</button>' +
+            '<p class="small">Arrastra los pasos para ordenarlos. También puedes usar las flechas.</p>';
+        }
+        container.innerHTML =
+          '<h3>' + esc(q.title) + '</h3>' +
+          '<p class="question">' + esc(q.prompt) + '</p>' + answerArea +
+          '<div class="feedback-slot" aria-live="polite"></div>' +
+          '<div class="controls"><button class="action secondary" type="button" data-new>Nueva pregunta</button></div>';
+        attachEvents(id);
+      }
+
+      function normalizeNumber(value) {
+        return String(value).replace(/[.\\s,]/g, "").trim();
+      }
+
+      function showFeedback(id, isCorrect, q) {
+        const container = containers[id];
+        const answerText = Array.isArray(q.answer) ? q.answer.join(" → ") : (typeof q.answer === "number" ? fmt(q.answer) : q.answer);
+        const message = isCorrect
+          ? "¡Correcto! " + q.explanation
+          : "No es correcto. La solución es: " + answerText + ". " + q.explanation;
+        $(".feedback-slot", container).innerHTML =
+          '<div class="feedback ' + (isCorrect ? "good" : "bad") + '" role="status"><strong>' +
+          (isCorrect ? "¡Muy bien!" : "Repasa el procedimiento.") + '</strong><p>' + esc(message) + '</p></div>';
+      }
+
+      function submitAnswer(id, response) {
+        const state = states[id];
+        if (!state) return false;
+        const q = state.q;
+        let isCorrect;
+        if (Array.isArray(q.answer)) {
+          isCorrect = JSON.stringify(response) === JSON.stringify(q.answer);
+        } else if (typeof q.answer === "number") {
+          isCorrect = normalizeNumber(response) === String(q.answer);
+        } else {
+          isCorrect = String(response) === String(q.answer);
+        }
+        attempts++;
+        if (isCorrect) correct++;
+        updateScore();
+        showFeedback(id, isCorrect, q);
+        return isCorrect;
+      }
+
+      function attachEvents(id) {
+        const container = containers[id];
+        const form = $('form[data-form="calc"]', container);
+        if (form) {
+          form.addEventListener("submit", event => {
+            event.preventDefault();
+            const input = $("input", form);
+            if (!input.value.trim()) { input.focus(); return; }
+            submitAnswer(id, normalizeNumber(input.value));
+          });
+        }
+        container.querySelectorAll("[data-choice]").forEach(button => {
+          button.addEventListener("click", () => {
+            container.querySelectorAll("[data-choice]").forEach(item => item.classList.remove("selected"));
+            button.classList.add("selected");
+            states[id].selected = button.dataset.choice;
+          });
+        });
+        const checkChoice = $("[data-check-choice]", container);
+        if (checkChoice) checkChoice.addEventListener("click", () => {
+          if (states[id].selected === null) {
+            $(".feedback-slot", container).innerHTML = '<div class="feedback bad" role="status">Elige una opción antes de comprobar.</div>';
+            return;
+          }
+          submitAnswer(id, states[id].selected);
+        });
+        const checkOrder = $("[data-check-order]", container);
+        if (checkOrder) checkOrder.addEventListener("click", () => {
+          const response = [...container.querySelectorAll(".sequence .step-text")].map(span => span.textContent);
+          submitAnswer(id, response);
+        });
+        const list = $(".sequence", container);
+        if (list) {
+          let dragged = null;
+          list.querySelectorAll("li").forEach(item => {
+            item.addEventListener("dragstart", () => { dragged = item; item.classList.add("dragging"); });
+            item.addEventListener("dragend", () => { item.classList.remove("dragging"); dragged = null; });
+            item.addEventListener("dragover", event => event.preventDefault());
+            item.addEventListener("drop", event => {
+              event.preventDefault();
+              if (dragged && dragged !== item) {
+                const rect = item.getBoundingClientRect();
+                list.insertBefore(dragged, event.clientY < rect.top + rect.height / 2 ? item : item.nextSibling);
+              }
+            });
+            item.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", () => {
+              const direction = Number(button.dataset.move);
+              if (direction < 0 && item.previousElementSibling) list.insertBefore(item, item.previousElementSibling);
+              if (direction > 0 && item.nextElementSibling) list.insertBefore(item.nextElementSibling, item);
+            }));
+          });
+        }
+        const newButton = $("[data-new]", container);
+        if (newButton) newButton.addEventListener("click", () => renderQuestion(id, generators[id]()));
+      }
+
+      Object.keys(generators).forEach(id => renderQuestion(id, generators[id]()));
+
+      $("#resetAll").addEventListener("click", () => {
+        attempts = 0;
+        correct = 0;
+        updateScore();
+        Object.keys(generators).forEach(id => renderQuestion(id, generators[id]()));
+        stopGame();
+      });
+
+      let gameTimer = null;
+      let gameTime = 60;
+      let streak = 0;
+      let gameActive = false;
+
+      function gameQuestion() {
+        const q = pick([oneDigitQuestion(), twoDigitQuestion(), estimateQuestion(), propertyQuestion(), combinedQuestion()]);
+        const container = containers.game;
+        states.game = { q, selected: null };
+        let area = "";
+        if (q.kind === "calc") {
+          area = '<form class="answer-row" data-form="calc"><label class="sr-only" for="input-game">Escribe tu respuesta</label>' +
+            '<input id="input-game" type="text" inputmode="numeric" autocomplete="off" aria-label="Escribe tu respuesta" placeholder="Tu respuesta">' +
+            '<button class="action" type="submit">Responder</button></form>';
+        } else if (q.kind === "choice" || q.kind === "match") {
+          area = '<div class="choice-list" role="group" aria-label="Opciones del reto">' +
+            q.options.map(option => '<button type="button" class="choice" data-choice="' + esc(option) + '">' +
+              (q.kind === "match" ? esc(option) : fmt(option)) + '</button>').join("") +
+            '</div><button type="button" class="action" data-check-choice>Responder</button>';
+        } else {
+          area = '<ol class="sequence">' + q.items.map((item, i) => '<li draggable="true" data-item="' + i + '"><span class="grip" aria-hidden="true">⠿</span><span class="step-text">' + esc(item) + '</span>' +
+            '<span class="move-buttons"><button type="button" data-move="-1" aria-label="Mover paso arriba">↑</button><button type="button" data-move="1" aria-label="Mover paso abajo">↓</button></span></li>').join("") +
+            '</ol><button type="button" class="action" data-check-order>Comprobar orden</button>';
+        }
+        container.innerHTML = '<h3>' + esc(q.title) + '</h3><p class="question">' + esc(q.prompt) + '</p>' + area +
+          '<div class="feedback-slot" aria-live="polite"></div>';
+        attachEvents("game");
+      }
+
+      function stopGame() {
+        gameActive = false;
+        if (gameTimer) clearInterval(gameTimer);
+        gameTimer = null;
+        gameTime = 60;
+        streak = 0;
+        $("#timer").textContent = "60 s";
+        $("#streak").textContent = "0";
+        containers.game.innerHTML = '<p class="small">Pulsa «Empezar» para iniciar. Cada respuesta correcta suma un punto a la racha.</p>';
+      }
+
+      $("#startGame").addEventListener("click", () => {
+        if (gameTimer) clearInterval(gameTimer);
+        gameTime = 60;
+        streak = 0;
+        gameActive = true;
+        $("#timer").textContent = gameTime + " s";
+        $("#streak").textContent = "0";
+        gameQuestion();
+        const tick = () => {
+          gameTime--;
+          $("#timer").textContent = gameTime + " s";
+          if (gameTime <= 0) {
+            clearInterval(gameTimer);
+            gameTimer = null;
+            gameActive = false;
+            $(".feedback-slot", containers.game).innerHTML =
+              '<div class="feedback good" role="status"><strong>¡Tiempo!</strong><p>Tu racha final fue de ' + streak + ' acierto' + (streak === 1 ? "" : "s") + '. Pulsa el botón para jugar de nuevo.</p></div>';
+          }
+        };
+        gameTimer = setInterval(tick, 1000);
+      });
+
+      containers.game.addEventListener("click", event => {
+        if (!gameActive) return;
+        const answerButton = event.target.closest("[data-check-choice], [data-check-order]");
+        const form = event.target.closest('form[data-form="calc"]');
+        if (answerButton || form) {
+          setTimeout(() => {
+            const feedback = $(".feedback-slot .feedback", containers.game);
+            if (feedback) {
+              if (feedback.classList.contains("good")) streak++;
+              else streak = 0;
+              $("#streak").textContent = streak;
+              if (gameTime > 0) setTimeout(gameQuestion, 950);
+            }
+          }, 0);
+        }
+      });
+
+      containers.game.addEventListener("submit", event => {
+        if (!gameActive) return;
+        setTimeout(() => {
+          const feedback = $(".feedback-slot .feedback", containers.game);
+          if (feedback) {
+            if (feedback.classList.contains("good")) streak++;
+            else streak = 0;
+            $("#streak").textContent = streak;
+            if (gameTime > 0) setTimeout(gameQuestion, 950);
+          }
+        }, 0);
+      });
+
+      updateScore();
+    })();
+  </script>
+</body>
+</html>
+

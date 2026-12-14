@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometría y medida: aprende jugando</title>
+  <style>
+    :root{--ink:#18324b;--muted:#536b80;--paper:#f4f8fb;--card:#fff;--blue:#176b87;--blue2:#dff3f8;--gold:#f3b544;--green:#18794e;--red:#a73232;--line:#d7e2eb}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:linear-gradient(120deg,#124c68,#23869b);color:white;padding:1.4rem max(1rem,calc((100% - 1120px)/2))}
+    header h1{margin:.1rem 0;font-size:clamp(1.6rem,4vw,2.5rem)}
+    header p{margin:.4rem 0 0;color:#e8f7fa}
+    .shell{max-width:1120px;margin:auto;padding:1rem}
+    .topline{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .progressbox{min-width:220px;flex:1;max-width:380px}
+    progress{width:100%;height:14px;accent-color:var(--gold)}
+    nav{display:flex;gap:.5rem;overflow-x:auto;padding:.8rem 0}
+    nav button,.button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:.55rem .85rem;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
+    nav button[aria-current="page"],.button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+    button:hover{filter:brightness(.96)}
+    button:focus-visible,[tabindex="0"]:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    main{padding-bottom:3rem}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(1rem,3vw,2rem);box-shadow:0 6px 20px #14334d0c}
+    h2{margin-top:0;color:#145c76}
+    h3{margin-bottom:.35rem}
+    .intro{color:var(--muted);margin-top:-.3rem}
+    details{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;background:#fbfdff}
+    summary{cursor:pointer;font-weight:750;color:#145c76}
+    .theory ul{padding-left:1.3rem}
+    .tip{background:var(--blue2);border-left:4px solid var(--blue);padding:.75rem 1rem;border-radius:7px}
+    .quiz{display:grid;gap:.9rem;margin-top:1rem}
+    .question{padding:1rem;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .question p{margin:.15rem 0 .7rem;font-weight:700}
+    .options{display:flex;flex-wrap:wrap;gap:.5rem}
+    .options button{border:1px solid #b9cbd8;border-radius:10px;background:#f8fbfd;padding:.55rem .8rem;font:inherit;cursor:pointer}
+    .options button:disabled{cursor:default;opacity:.85}
+    input.answer{padding:.65rem;border:1px solid #aabdc9;border-radius:9px;font:inherit;max-width:180px}
+    .feedback{min-height:1.5rem;margin:.65rem 0 0;font-weight:650}
+    .good{color:var(--green)}.bad{color:var(--red)}
+    .dragarea{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin-top:1rem}
+    .dragcard,.dropzone{border:2px dashed #9bb4c3;border-radius:12px;padding:.8rem;background:#f7fbfd;min-height:55px}
+    .dragcard{border-style:solid;background:#fff;cursor:grab;font-weight:700}
+    .dropzone{display:flex;flex-direction:column;gap:.35rem}
+    .dropzone strong{color:#145c76}
+    .dropzone.over{background:#e1f4f7;border-color:var(--blue)}
+    .dragbuttons{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+    .dragbuttons button{font:inherit}
+    .game{margin-top:1.3rem;padding:1rem;border-radius:14px;background:#fff8e9;border:1px solid #f0dcae}
+    .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    .status{min-height:1.5rem;font-weight:700}
+    footer{color:var(--muted);text-align:center;padding:1rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:600px){.topline{align-items:flex-start}.panel{padding:1rem}nav button{padding:.5rem .7rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="topline">
+        <div><h1>Geometría y medida</h1><p>Explora, practica y comprueba lo que sabes.</p></div>
+        <div class="progressbox"><label for="progress">Progreso de esta sesión</label><br><progress id="progress" max="8" value="0"></progress><span id="progressText">0 de 8 secciones completadas</span></div>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <nav id="nav" aria-label="Secciones de aprendizaje"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <footer>Web educativa independiente: funciona sin conexión y no carga recursos externos.</footer>
+
+  <script>
+  (function(){
+    "use strict";
+    var sections=[
+      {id:"angulos",name:"Ángulos",theory:'<p>Un ángulo está formado por un <strong>vértice</strong> y dos <strong>lados</strong>. Su medida se expresa en grados. La longitud de los lados no cambia la medida del ángulo.</p><ul><li>Agudo: mide menos de 90°.</li><li>Recto: mide 90°.</li><li>Obtuso: mide más de 90° y menos de 180°.</li><li>Llano: mide 180°.</li></ul><p>Para trazarlo con transportador: dibuja un lado y el vértice; coloca el centro del transportador en el vértice y el lado sobre 0°; marca la medida y une la marca con el vértice.</p>',drag:[["Agudo","Menos de 90°"],["Recto","90°"],["Llano","180°"]]},
+      {id:"poligonos",name:"Polígonos",theory:'<p>Un polígono es una figura plana y cerrada, limitada por segmentos. Sus elementos son lados, vértices, ángulos y diagonales. Una diagonal une dos vértices no consecutivos.</p><ul><li>3 lados: triángulo; 4: cuadrilátero; 5: pentágono; 6: hexágono.</li><li>7 lados: heptágono; 8: octógono; 9: eneágono; 10: decágono.</li><li>Es regular si todos sus lados y todos sus ángulos son iguales.</li></ul><p>Al imaginar polígonos regulares con cada vez más lados, su forma se parece cada vez más a un círculo.</p>',drag:[["Pentágono","5 lados"],["Octógono","8 lados"],["Decágono","10 lados"]]},
+      {id:"diagonales",name:"Diagonales",theory:'<p>Una diagonal une dos vértices no consecutivos de un polígono. Para contarlas, identifica las parejas distintas de vértices que no son vecinos; cada segmento se cuenta una sola vez.</p><p>Un triángulo no tiene diagonales, porque cada pareja de vértices está unida por un lado. Un hexágono tiene 9 diagonales distintas.</p>',drag:[["Triángulo","0 diagonales"],["Hexágono","9 diagonales"]]},
+      {id:"perimetro",name:"Perímetro",theory:'<p>El perímetro de un polígono es la suma de las longitudes de todos sus lados. Se puede calcular sumando lado por lado; figuras distintas pueden tener el mismo perímetro.</p><p>Ejemplo: un rectángulo de 400 m de largo y 250 m de ancho tiene perímetro 400 + 250 + 400 + 250 = 1.300 m. Para caminar al menos 5.000 m, hacen falta 4 vueltas completas.</p>',drag:[["Perímetro","Suma de las longitudes de los lados"],["Unidad de medida","La misma unidad que los lados"]]},
+      {id:"area",name:"Área",theory:'<p>El área es el número de cuadrados unidad que cubren una figura. Cuenta los cuadrados completos y convierte los medios cuadrados en unidades completas: por ejemplo, 4 medios cuadrados equivalen a 2 cuadrados unidad. Si hay 12 cuadrados completos, el área total del ejemplo es 14 cuadrados unidad.</p><p>Dos figuras pueden tener la misma área y distinto perímetro, o el mismo perímetro y distinta área.</p>',drag:[["4 medios cuadrados","2 cuadrados unidad"],["Área","Cantidad de cuadrados unidad"]]},
+      {id:"triangulos",name:"Triángulos",theory:'<p>Según sus lados: <strong>equilátero</strong> (3 lados iguales), <strong>isósceles</strong> (2 lados iguales) y <strong>escaleno</strong> (ningún lado igual).</p><p>Según sus ángulos: <strong>rectángulo</strong> (1 ángulo recto), <strong>acutángulo</strong> (3 ángulos agudos) y <strong>obtusángulo</strong> (1 ángulo obtuso). Se puede describir un triángulo con ambos criterios.</p>',drag:[["Equilátero","3 lados iguales"],["Escaleno","Ningún lado igual"],["Rectángulo","1 ángulo recto"]]},
+      {id:"cuadrilateros",name:"Cuadriláteros",theory:'<p>Los cuadriláteros se clasifican según cuántos lados paralelos tienen:</p><ul><li>Trapezoide: no tiene lados paralelos.</li><li>Trapecio: tiene solo dos lados paralelos (una pareja).</li><li>Paralelogramo: tiene los lados paralelos dos a dos.</li></ul>',drag:[["Trapezoide","Sin lados paralelos"],["Trapecio","Una pareja de lados paralelos"],["Paralelogramo","Lados paralelos dos a dos"]]},
+      {id:"paralelogramos",name:"Paralelogramos",theory:'<p>Se clasifican atendiendo a sus lados y ángulos:</p><ul><li>Cuadrado: 4 lados iguales y 4 ángulos rectos.</li><li>Rectángulo: lados iguales dos a dos y 4 ángulos rectos.</li><li>Rombo: 4 lados iguales y ángulos iguales dos a dos.</li><li>Romboide: lados y ángulos iguales dos a dos.</li></ul><p>Con estas propiedades, un cuadrado también cumple las propiedades de un rectángulo y un rombo. En la clasificación de figuras, el romboide se distingue del rombo.</p>',drag:[["Cuadrado","4 lados iguales y 4 ángulos rectos"],["Rectángulo","4 ángulos rectos"],["Rombo","4 lados iguales"]]},
+      {id:"calculo",name:"Cálculo mental",theory:'<p>Practica sumas y restas de 21, 31, 41, 51, 61, 71, 81 o 91. Para sumar 21, suma 20 y después 1; para restar 21, resta 20 y después 1. Puedes descomponer el cálculo en pasos sencillos.</p>',drag:[["Sumar 21","Sumar 20 y luego 1"],["Restar 31","Restar 30 y luego 1"]]}
+    ];
+    var current=0, completed={}, nav=document.getElementById("nav"), main=document.getElementById("main");
+    function rand(n){return Math.floor(Math.random()*n)}
+    function pick(a){return a[rand(a.length)]}
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rand(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+    function esc(s){return String(s).replace(/[<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+    function categoryAngle(n){return n===90?"recto":n===180?"llano":n<90?"agudo":"obtuso"}
+    function questions(id){
+      var q=[], a,b,c,correct,opts;
+      function mc(text,options,answer,why){q.push({type:"mc",text:text,options:options,answer:answer,why:why})}
+      function fill(text,answer,why){q.push({type:"fill",text:text,answer:String(answer),why:why})}
+      if(id==="angulos"){
+        a=pick([35,48,65,90,112,135,160,180]);correct=categoryAngle(a);
+        mc("Un ángulo de "+a+"° es…",shuffle(["agudo","recto","obtuso","llano"]),correct,""+a+"° "+(a===90?"mide exactamente 90°, así que es recto.":a===180?"mide 180°, así que es llano.":a<90?"es menor que 90°, así que es agudo.":"es mayor que 90° y menor que 180°, así que es obtuso."));
+        mc("¿Qué se hace primero para trazar un ángulo con transportador?",shuffle(["Dibujar un lado y el vértice, y colocar el centro del transportador en el vértice","Sumar la longitud de los lados","Dibujar una diagonal"]), "Dibujar un lado y el vértice, y colocar el centro del transportador en el vértice","Primero se dibuja un lado y el vértice; el centro del transportador coincide con el vértice y el lado pasa por 0°.");
+        fill("¿Cambia la medida de un ángulo si se alargan sus lados? Escribe sí o no.","no","No. La medida depende de la abertura entre los lados, no de su longitud.");
+      }else if(id==="poligonos"){
+        var sides=pick([3,4,5,6,7,8,9,10]),names={3:"triángulo",4:"cuadrilátero",5:"pentágono",6:"hexágono",7:"heptágono",8:"octógono",9:"eneágono",10:"decágono"};
+        fill("¿Cómo se llama un polígono de "+sides+" lados?",names[sides],"Un polígono de "+sides+" lados se llama "+names[sides]+".");
+        mc("¿Cuándo es regular un polígono?",shuffle(["Cuando todos sus lados y todos sus ángulos son iguales","Cuando tiene exactamente 4 lados","Cuando todos sus lados son distintos"]),"Cuando todos sus lados y todos sus ángulos son iguales","Un polígono regular tiene todos sus lados iguales y todos sus ángulos iguales.");
+        mc("¿Qué es una diagonal?",shuffle(["Un segmento que une dos vértices no consecutivos","Un lado curvo","Una línea que siempre pasa por el centro"]),"Un segmento que une dos vértices no consecutivos","La diagonal une dos vértices no consecutivos.");
+      }else if(id==="diagonales"){
+        var shape=pick(["triángulo","hexágono"]);
+        fill("¿Cuántas diagonales distintas tiene un "+shape+"?",shape==="triángulo"?0:9,shape==="triángulo"?"Tiene 0: todas las parejas de vértices forman lados.":"Tiene 9 diagonales distintas; se cuentan una sola vez las parejas de vértices no consecutivos.");
+        mc("¿Qué segmentos se consideran diagonales?",shuffle(["Los que unen vértices no consecutivos","Los lados que unen vértices vecinos","Cualquier línea curva dentro de la figura"]),"Los que unen vértices no consecutivos","Una diagonal conecta vértices no consecutivos.");
+        mc("¿Cuántas diagonales tiene un triángulo?",shuffle(["0","3","6"]),"0","Un triángulo tiene 0 diagonales: no tiene parejas de vértices no consecutivos.");
+      }else if(id==="perimetro"){
+        a=pick([4,6,8,10]);b=pick([3,5,7,9]);correct=2*(a+b);
+        fill("Un rectángulo mide "+a+" unidades por "+b+" unidades. ¿Cuál es su perímetro?",correct,"Se suman sus cuatro lados: "+a+" + "+b+" + "+a+" + "+b+" = "+correct+".");
+        var w=pick([100,150,200]),l=400,per=2*(l+w),laps=Math.ceil(5000/per);
+        fill("Un parque rectangular mide 400 m de largo y "+w+" m de ancho. Para caminar al menos 5.000 m, ¿cuántas vueltas completas hacen falta como mínimo?",laps,"El perímetro es 2 × (400 + "+w+") = "+per+" m. "+(laps-1)+" vueltas no alcanzan 5.000 m; "+laps+" sí.");
+        mc("¿Cómo se calcula el perímetro de un polígono?",shuffle(["Sumando las longitudes de todos sus lados","Contando solo sus vértices","Contando los cuadrados interiores"]),"Sumando las longitudes de todos sus lados","El perímetro es la suma de las longitudes de los lados.");
+      }else if(id==="area"){
+        a=pick([8,10,12,14]);b=pick([2,3,4]);fill("Una figura tiene "+a+" cuadrados unidad completos y "+(2*b)+" medios cuadrados. ¿Cuál es su área en cuadrados unidad?",a+b,""+(2*b)+" medios cuadrados equivalen a "+b+" cuadrados unidad; "+a+" + "+b+" = "+(a+b)+".");
+        mc("¿Qué representa el área en una cuadrícula de cuadrados unidad?",shuffle(["El número de cuadrados unidad que cubren la figura","La suma de las longitudes de los lados","El número de vértices"]),"El número de cuadrados unidad que cubren la figura","El área se expresa contando los cuadrados unidad que forman o cubren la figura.");
+        mc("¿A cuántos cuadrados unidad equivalen 4 medios cuadrados?",shuffle(["2","4","8"]),"2","Dos medios cuadrados forman un cuadrado unidad; por eso 4 medios equivalen a 2.");
+      }else if(id==="triangulos"){
+        var t=pick([{n:"equilátero",d:"3 lados iguales"},{n:"isósceles",d:"2 lados iguales"},{n:"escaleno",d:"ningún lado igual"}]);
+        mc("¿Qué triángulo tiene "+t.d+"?",shuffle(["equilátero","isósceles","escaleno"]),t.n,""+t.n.charAt(0).toUpperCase()+t.n.slice(1)+" significa que tiene "+t.d+".");
+        var ang=pick([{n:"rectángulo",d:"1 ángulo recto"},{n:"acutángulo",d:"3 ángulos agudos"},{n:"obtusángulo",d:"1 ángulo obtuso"}]);
+        mc("¿Qué tipo de triángulo tiene "+ang.d+"?",shuffle(["rectángulo","acutángulo","obtusángulo"]),ang.n,"Un triángulo "+ang.n+" tiene "+ang.d+".");
+        mc("¿Qué dos criterios permiten clasificar triángulos?",shuffle(["Por sus lados y por sus ángulos","Por su área y su perímetro","Por su color y su tamaño"]),"Por sus lados y por sus ángulos","Los triángulos se clasifican según sus lados y también según sus ángulos.");
+      }else if(id==="cuadrilateros"){
+        var kind=pick([{n:"trapezoide",d:"no tiene lados paralelos"},{n:"trapecio",d:"tiene solo una pareja de lados paralelos"},{n:"paralelogramo",d:"tiene los lados paralelos dos a dos"}]);
+        mc("¿Qué cuadrilátero "+kind.d+"?",shuffle(["trapezoide","trapecio","paralelogramo"]),kind.n,""+kind.n.charAt(0).toUpperCase()+kind.n.slice(1)+": "+kind.d+".");
+        mc("Un cuadrilátero con lados paralelos dos a dos es un…",shuffle(["paralelogramo","trapecio","trapezoide"]),"paralelogramo","Los paralelogramos tienen sus lados paralelos dos a dos.");
+        fill("¿Cuántos lados tiene un cuadrilátero?",4,"El prefijo de cuadrilátero corresponde a una figura de 4 lados.");
+      }else if(id==="paralelogramos"){
+        var p=pick([{n:"cuadrado",d:"4 lados iguales y 4 ángulos rectos"},{n:"rectángulo",d:"4 ángulos rectos"},{n:"rombo",d:"4 lados iguales"},{n:"romboide",d:"lados y ángulos iguales dos a dos"}]);
+        mc("¿Qué paralelogramo tiene "+p.d+"?",shuffle(["cuadrado","rectángulo","rombo","romboide"]),p.n,"Un "+p.n+" se caracteriza por "+p.d+".");
+        mc("¿Qué figura tiene 4 ángulos rectos y lados iguales dos a dos?",shuffle(["rectángulo","rombo","romboide"]),"rectángulo","El rectángulo tiene lados iguales dos a dos y 4 ángulos rectos.");
+        mc("¿Qué propiedades reúne un cuadrado?",shuffle(["4 lados iguales y 4 ángulos rectos","4 lados distintos y un ángulo obtuso","Solo una pareja de lados paralelos"]),"4 lados iguales y 4 ángulos rectos","El cuadrado tiene 4 lados iguales y 4 ángulos rectos.");
+      }else{
+        var n=pick([45,56,76,89,137,254,428,735]),k=pick([21,31,41,51,61,71,81,91]),op=pick(["+","-"]);correct=op==="+"?n+k:n-k;
+        fill("Calcula mentalmente: "+n+" "+op+" "+k+".",correct,""+n+" "+op+" "+k+" = "+correct+". Puedes descomponer "+k+" en decenas y unidades; por ejemplo, 21 es 20 + 1.");
+        var m=pick([45,67,98,176,394,486,799]),r=pick([21,31,41,51,61,71,81]);correct=m-r;
+        fill("Calcula mentalmente: "+m+" − "+r+".",correct,""+m+" − "+r+" = "+correct+". Resta primero las decenas y después las unidades.");
+        mc("Para sumar 21 mentalmente, una estrategia es…",shuffle(["sumar 20 y después 1","restar 20 y después 1","sumar 2 y después 10"]),"sumar 20 y después 1","21 se descompone en 20 + 1: suma 20 y luego 1.");
+      }
+      return shuffle(q);
+    }
+    function drawNav(){
+      nav.innerHTML="";
+      sections.forEach(function(s,i){var b=document.createElement("button");b.textContent=(i+1)+". "+s.name;b.setAttribute("aria-current",i===current?"page":"false");b.onclick=function(){current=i;render()};nav.appendChild(b)});
+    }
+    function render(){
+      drawNav();var s=sections[current],qs=questions(s.id);
+      main.innerHTML='<section class="panel" aria-labelledby="sectionTitle"><h2 id="sectionTitle">'+s.name+'</h2><p class="intro">Lee la idea clave y prueba los retos. Los datos cambian al reiniciar.</p><details open><summary>Teoría interactiva: mostrar u ocultar</summary><div class="theory">'+s.theory+'</div></details><div class="tip"><strong>Reto de práctica</strong>: responde. Si fallas, aparecerá la respuesta correcta con una explicación.</div><div id="quiz" class="quiz"></div><div class="game"><h3>Juego: arrastra y clasifica</h3><p>Arrastra cada tarjeta a su definición. También puedes seleccionar una tarjeta y luego su destino con el teclado o pulsando.</p><div id="dragBoard" class="dragarea"></div><p id="dragStatus" class="status" aria-live="polite"></p></div><div class="actions"><button class="button primary" id="restart">Reiniciar esta sección con nuevos datos</button><button class="button" id="next">Siguiente sección →</button></div><p id="sectionStatus" class="status" aria-live="polite"></p></section>';
+      renderQuestions(qs);renderDrag(s.drag);
+      document.getElementById("restart").onclick=function(){completed[s.id]=false;render()};
+      document.getElementById("next").onclick=function(){current=(current+1)%sections.length;render();main.focus()};
+      updateProgress();
+    }
+    function renderQuestions(qs){
+      var box=document.getElementById("quiz"),done=0,all=qs.length;
+      qs.forEach(function(q,i){
+        var el=document.createElement("article");el.className="question";
+        var prompt=document.createElement("p");prompt.textContent=(i+1)+". "+q.text;el.appendChild(prompt);
+        var fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");
+        if(q.type==="mc"){
+          var opts=document.createElement("div");opts.className="options";
+          shuffle(q.options.slice()).forEach(function(opt){
+            var btn=document.createElement("button");btn.type="button";btn.textContent=opt;
+            btn.onclick=function(){if(btn.disabled)return;var ok=opt===q.answer;Array.from(opts.children).forEach(function(x){x.disabled=true});fb.className="feedback "+(ok?"good":"bad");fb.textContent=ok?"¡Correcto! "+q.why:"No exactamente. Respuesta correcta: "+q.answer+". "+q.why;mark()};
+            opts.appendChild(btn)
+          });el.appendChild(opts);
+        }else{
+          var input=document.createElement("input");input.className="answer";input.type="text";input.setAttribute("aria-label","Tu respuesta");
+          var check=document.createElement("button");check.className="button";check.type="button";check.textContent="Comprobar";
+          check.onclick=function(){if(check.disabled)return;var val=input.value.trim().toLowerCase().replace(",",".");var ans=q.answer.toLowerCase();var ok=val===ans || (ans==="no"&&["no","n"].includes(val)) || (Number(val)===Number(ans)&&val!=="");check.disabled=true;input.disabled=true;fb.className="feedback "+(ok?"good":"bad");fb.textContent=ok?"¡Correcto! "+q.why:"Respuesta correcta: "+q.answer+". "+q.why;mark()};
+          input.onkeydown=function(e){if(e.key==="Enter")check.click()};
+          el.appendChild(input);el.appendChild(check)
+        }
+        el.appendChild(fb);box.appendChild(el);
+        function mark(){done++;if(done===all){completed[sections[current].id]=true;document.getElementById("sectionStatus").textContent="¡Reto completado! La sección queda marcada en tu progreso.";updateProgress()}}
+      })
+    }
+    function renderDrag(pairs){
+      var board=document.getElementById("dragBoard"),status=document.getElementById("dragStatus"),cards=shuffle(pairs.map(function(x,i){return {label:x[0],target:x[1],id:"card"+i}})),selected=null,correct=0;
+      var cardCol=document.createElement("div");cardCol.innerHTML="<strong>Tarjetas</strong>";
+      var targetCol=document.createElement("div");targetCol.innerHTML="<strong>Definiciones</strong>";
+      board.appendChild(cardCol);board.appendChild(targetCol);
+      cards.forEach(function(c){
+        var el=document.createElement("button");el.className="dragcard";el.textContent=c.label;el.draggable=true;el.type="button";el.setAttribute("aria-label","Tarjeta "+c.label+". Selecciona y luego elige una definición.");
+        el.ondragstart=function(e){selected=c; e.dataTransfer.setData("text/plain",c.id)};
+        el.onclick=function(){selected=c;status.textContent="Seleccionada: "+c.label+". Ahora elige una definición."};
+        cardCol.appendChild(el);c.el=el;
+      });
+      shuffle(pairs.slice()).forEach(function(pair){
+        var zone=document.createElement("div");zone.className="dropzone";zone.tabIndex=0;zone.setAttribute("role","button");zone.setAttribute("aria-label","Destino: "+pair[1]);
+        var title=document.createElement("strong");title.textContent=pair[1];zone.appendChild(title);
+        zone.ondragover=function(e){e.preventDefault();zone.classList.add("over")};
+        zone.ondragleave=function(){zone.classList.remove("over")};
+        zone.ondrop=function(e){e.preventDefault();zone.classList.remove("over");var id=e.dataTransfer.getData("text/plain");selected=cards.find(function(x){return x.id===id})||selected;place()};
+        zone.onclick=place;zone.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();place()}};
+        function place(){
+          if(!selected){status.textContent="Selecciona primero una tarjeta.";return}
+          if(selected.target===pair[1]){
+            selected.el.disabled=true;selected.el.textContent+=" ✓";zone.style.borderStyle="solid";zone.style.borderColor="#18794e";zone.appendChild(document.createTextNode(" ✓ "+selected.label));correct++;selected=null;
+            status.textContent="¡Bien clasificado! "+(correct===pairs.length?"Has completado el juego.":"");
+            if(correct===pairs.length){completed[sections[current].id]=true;updateProgress()}
+          }else{
+            status.textContent="No es ese destino. Respuesta correcta: "+selected.label+" → "+selected.target+". Comprueba la definición: "+selected.target+".";
+          }
+        }
+        targetCol.appendChild(zone)
+      });
+    }
+    function updateProgress(){
+      var count=sections.filter(function(s){return completed[s.id]}).length;
+      document.getElementById("progress").value=count;document.getElementById("progressText").textContent=count+" de "+sections.length+" secciones completadas";
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
+

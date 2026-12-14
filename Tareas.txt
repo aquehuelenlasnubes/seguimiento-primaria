@@ -1,0 +1,5 @@
+1. Incluir botones para ir para atrás en todas las webs específicas.
+2. Borrar todo lo que pone pendiente de la UX, en su lugar crear issues específicos en Github
+3. Quitar las etiquetas "Con material" de todas las asignaturas
+4. Crear issus para las pruebas que faltan. Cada tema debe tener su prueba de nivel.
+5. Eliminar la sección de material de estudio de todas las asignaturas

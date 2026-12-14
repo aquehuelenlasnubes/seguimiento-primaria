@@ -1,0 +1,534 @@
+From e2328d2f900c40aa66a311880473bbf437149727 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 17:55:59 +0000
+Subject: [PATCH] Fusionar seguimiento_v2 en index.html conservando
+ importar/exportar; eliminar v2
+
+---
+ index.html                   |  52 +++--
+ material/seguimiento_v2.html | 361 -----------------------------------
+ sw.js                        |   2 +-
+ 3 files changed, 38 insertions(+), 377 deletions(-)
+ delete mode 100644 material/seguimiento_v2.html
+
+diff --git a/index.html b/index.html
+index c94f5c6..1b1831b 100644
+--- a/index.html
++++ b/index.html
+@@ -77,8 +77,9 @@ var Tm=function(t,c,l,k,r){return {t:t,c:c,l:l||[],k:k,r:r}};
+ var X0={
+ mat:[Tm("Tema 1 · Números de hasta cinco cifras",["Valor de las cifras (UM, DM)","Lectura y escritura","Descomposición","Comparar, anterior y posterior","Aproximaciones","Números ordinales","Números romanos","Problemas"],["ENoULFSosD5BBERasrEiFV"],"mat1"),
+  Tm("Monográfico · Números romanos",["Lectura y escritura de números romanos"],["PShD7MAo9AcyiNL58PQoNG"]),
++ Tm("Tema 2 · Sumas y restas",["Propiedad conmutativa","Propiedad asociativa","Operaciones combinadas","Estimar"],["mat_t2_sumas"]),
+  Tm("Temas siguientes",[])],
+-ing:[Tm("Prueba de nivel · English Check",["Vocabulario básico","Gramática hasta 3.º","Comprensión lectora"],["9yDX7svon1p1QVjGdBtTTY"],"ingn"),
++ing:[Tm("Prueba de nivel · English Check",["Vocabulario básico","Gramática hasta 3.º","Comprensión lectora"],[],"ingn"),
+  Tm("Go Far! 4 · Unit 1 · Super Sports",["Deportes (vocabulario)","Play, go o do","Good at / bad at","Mayúsculas en días y meses","Do you…? y respuestas cortas","Be a good sport"],["MTaSVwGbeZyHxqoBRAW1bb","8sBmedALaUzhnQU2WqwDNm"],"ingu"),
+  Tm("English Basics Lab",["Verbos to be y have got (afirmativa, negativa y preguntas)","Colores","Partes del cuerpo"],["PL3MU4xxapkQ1yqP6pTYE7"])],
+ len:[Tm("Para empezar · La lengua que hablamos",[]),
+@@ -98,7 +99,20 @@ len:[Tm("Para empezar · La lengua que hablamos",[]),
+  Tm("Refuerzo y prueba de nivel",["Ortografía, gramática y comprensión de 1.º a 4.º"],["6j7zCp4FGvCVukLc1pBoqE","LAs6Ddh19kzjTqdpDAaeS7"],"lenn")],
+ gal:[Tm("Tema 1 · Comunicación e textos literarios",["Comunicación verbal e non verbal","Textos literarios: narrativos, líricos e dramáticos"],["BBS46ZcgfbFF3i5r9LXmSF"],"gal1"),
+  Tm("Tema 2 · Versos e palabras agudas e graves",["A medida dos versos e a sinalefa","Palabras agudas e graves"],["BBS46ZcgfbFF3i5r9LXmSF"],"gal2")],
+-nat:[],soc:[Tm("Tema 1 · Como é a Terra?",["O planeta Terra no sistema solar","A Terra, un planeta activo","Representación da Terra","Mapas"],[],0,"A Terra"),Tm("Tema 2 · O clima, como está cambiando?",["Os climas da Terra","Climas de España e Galicia","Cambio climático"]),Tm("Tema 3 · Cantos somos e onde vivimos?",["Territorio de España","Goberno de España","Estudo da población"]),Tm("Tema 4 · Producimos de forma responsable?",["Actividades productivas","Transformación do medio","Consumo responsable"]),Tm("Tema 5 · Coñecemos a Prehistoria",["Paleolítico","Neolítico","Idade dos Metais","Arte da Prehistoria"]),Tm("Tema 6 · O mundo na Idade Antiga",["Grecia e Roma","Chegada dos romanos","Vida romana"])]}
++nat:[Tm("Proba de nivel de Naturais",["15 preguntas · de 1.º a 3.º · uns 10 min"],[],"natn"),
++ Tm("Unidade 1 · As persoas somos seres vivos (p. 6)",["Somos seres vivos","Como é o noso corpo","Crecemos e cambiamos","Temos hábitos saudables"],["naturais_t1_persoas"]),
++ Tm("Unidade 2 · A relación e a reprodución (p. 22)",["Que é a relación","A vista e o oído","O olfacto, o gusto e o tacto","Movémonos","A reprodución"]),
++ Tm("Unidade 3 · A nutrición é importante (p. 44)",["Como é a nutrición?","Dixerimos os alimentos","A respiración","A circulación e a excreción"]),
++ Tm("Unidade 4 · Coidas a saúde? (p. 60)",["Que é a saúde?","Os nosos alimentos","A dieta saudable","Estamos en forma"]),
++ Tm("Unidade 5 · Forzas e máquinas por todas as partes (p. 80)",["Que son as forzas?","As máquinas e as forzas","As máquinas cambian","Os avances técnicos e a sociedade"]),
++ Tm("Unidade 6 · Navegamos por Internet (p. 96)",["Internet e a www","Buscamos información en Internet","A comunicación na era dixital","Regras básicas de netiqueta"]),
++ Tm("Retos e STEAM lab",["Reto: elaborar unha dieta semanal completa e saudable (unidades 1-2)","Reto: promover o consumo responsable (unidades 3-4)","Reto: valorar as diferenzas (unidades 5-6)","Proxecto dixital: Mulleres na informática"])],soc:[Tm("Proba de nivel de Sociais",["15 preguntas · de 1.º a 3.º · uns 10 min"],[],"socn"),
++ Tm("Tema 1 · Como é a Terra?",["O planeta Terra no sistema solar","A Terra, un planeta activo","Representación da Terra","Mapas"],["sociais_t1_terra"],null,"A Terra"),
++ Tm("Tema 2 · O clima, como está cambiando?",["Os climas da Terra","Climas de España e Galicia","Cambio climático"],["sociais_t2_clima"]),
++ Tm("Tema 3 · Cantos somos e onde vivimos?",["Territorio de España","Goberno de España","Estudo da poboación"]),
++ Tm("Tema 4 · Producimos de forma responsable?",["Actividades produtivas","Transformación do medio","Consumo responsable"]),
++ Tm("Tema 5 · Coñecemos a Prehistoria",["Paleolítico","Neolítico","Idade dos Metais","Arte da Prehistoria"]),
++ Tm("Tema 6 · O mundo na Idade Antiga",["Grecia e Roma","Chegada dos romanos","Vida romana"])]};
+ function ml(id){return "material/"+id+".html"}
+ function tema(id){var xs=X0[id];return "<h2>Temario</h2>"+(xs.length?xs.map(function(x){var ok=x.l.length;return '<div class="card"><div class="top"><b>'+E(x.t)+'</b></div>'+(x.r?'<p class="mu">Lectura: '+E(x.r)+"</p>":"")+(x.c.length?"<ul>"+x.c.map(function(c){return "<li>"+E(c)+"</li>"}).join("")+"</ul>":"")+(ok||x.k?"<p>"+x.l.map(function(m,i){return '<a href="'+ml(m)+'" target="_blank" rel="noopener noreferrer">📘 '+(x.l.length>1?"Material "+(i+1):"Abrir material")+"</a>"}).join(" · ")+(x.k?(ok?" ":"")+'<button class="btn" data-a="start" data-id="'+x.k+'">Hacer prueba</button>':"")+"</p>":"")+"</div>"}).join(""):'<p class="mu">Sin temario todavía: pásame el índice del libro y lo añado.</p>')}
+ 
+@@ -127,7 +141,7 @@ M(1,"What is it?",["dog","cat","fish","bird"],0,"🐶"),
+ M(1,"What color is this?",["red","blue","green","yellow"],0,"🔴"),
+ M(1,"How many apples?",["three","two","four","five"],0,"🍎🍎🍎"),
+ M(1,"Hello! What’s your name? — “___ name is Sam.”",["My","Me","I","Is"]),
+-M(1,"Listen and choose.",["🐰","🐶","🐭","🐱"],0,0,"rabbit"),
++M(1,"Which animal is a rabbit?",["🐰","🐶","🐭","🐱"],0,"🐰"),
+ M(2,"I ___ a girl.",["am","is","are","do"],0,"👧"),
+ M(2,"What day comes after Monday?",["Tuesday","Sunday","Friday","Wednesday"]),
+ M(2,"The cat is inside the box. The cat is ___ the box.",["in","on","under","next"],0,"🐱📦"),
+@@ -160,7 +174,7 @@ M(1,"Cantas sílabas ten a palabra «casa»?",["2","1","3"]),
+ M(1,"Cal destas palabras é un animal?",["gato","mesa","libro"]),
+ M(1,"Cal é o plural de «libro»?",["libros","libres","libroas"]),
+ M(1,"Cal é o contrario de «grande»?",["pequeno","alto","longo"]),
+-M(1,"Que oración está ben escrita?",["O sol quenta moito.","o sol quenta moito","O sol quenta moito"]),
++M(1,"Que oración está ben escrita?",["O sol quenta moito.","o sol quenta moito.","O sol quenta moito,"]),
+ M(2,"Cal é o feminino de «o neno»?",["a nena","a neno","o nena"]),
+ M(2,"Cal está ben escrita?",["árbore","arbore","arbóre"]),
+ M(2,"Cal é o verbo en «A nena canta unha canción»?",["canta","nena","canción"]),
+@@ -183,9 +197,9 @@ M(2,"Os animais que só comen plantas chámanse…",["herbívoros","carnívoros"
+ M(2,"En que estado está a auga do xeo?",["Sólido","Líquido","Gasoso"]),
+ M(2,"Que órgano bombea o sangue polo corpo?",["O corazón","Os pulmóns","O estómago"]),
+ M(3,"Que gas respiramos para vivir?",["Osíxeno","Dióxido de carbono","Nitróxeno"]),
+-M(3,"Como se chama o proceso polo que as plantas fabrican o seu alimento coa luz?",["Fotosíntese","Respiración","Dixestión"]),
++M(3,"Que órgano usamos para respirar?",["Os pulmóns","O estómago","O corazón"]),
+ M(3,"Cal destes animais é un mamífero?",["O golfiño","O tiburón","A tartaruga"]),
+-M(3,"Cal destes materiais atrae un imán?",["O ferro","A madeira","O vidro"]),
++M(3,"Cal destes órganos pertence ao aparato dixestivo?",["O estómago","Os pulmóns","O corazón"]),
+ M(3,"Que fan os músculos?",["Moven os ósos","Fabrican sangue","Filtran o aire"])];
+ var SN=[
+ M(1,"Cal destes é un medio de transporte?",["O autobús","A mesa","O libro"]),
+@@ -202,7 +216,7 @@ M(3,"Cantas provincias ten Galicia?",["4","3","5"]),
+ M(3,"Cal destas é unha provincia galega?",["Ourense","Asturias","León"]),
+ M(3,"Que é o concello?",["O goberno do municipio","Un tipo de escola","Unha estrada"]),
+ M(3,"Cal destas actividades é do sector primario?",["A pesca","A fábrica de coches","O comercio"]),
+-M(3,"Cal é a outra lingua oficial de Galicia, xunto co castelán?",["O galego","O catalán","O euskera"])];
++M(3,"Cal é a lingua propia de Galicia, xunto co castelán, que tamén é oficial?",["O galego","O catalán","O euskera"])];
+ var B=[
+ ["Valor de las cifras",[["1 UM = … U","1000"],["1 DM = … U","10000"],["3 DM = … U","30000"],["2 DM + 3 UM = … U","23000"],["4 DM + 6 UM = … U","46000"],["Valor en unidades de la cifra 8 de 3.876","800"],["Valor en unidades de la cifra 8 de 8.340","8000"],["Valor en unidades de la cifra 8 de 80.509","80000"]]],
+ ["Escribir con cifras",[["Treinta y siete mil novecientos cuarenta y nueve","37949"],["Treinta y seis mil ochocientos veintiuno","36821"],["Tres mil ochocientos setenta y seis","3876"],["Cuarenta y cuatro mil doscientos siete","44207"],["Ochenta mil quinientos nueve","80509"]]],
+@@ -218,6 +232,8 @@ function mateQ(){var r=[];B.forEach(function(b,gi){shuf(b[1]).slice(0,2).forEach
+ var G1=[["Cal é un exemplo de comunicación verbal?",["Unha conversa","Un semáforo","Un aceno coa man"]],["Cal é un exemplo de comunicación non verbal?",["Un sorriso","Unha carta","Unha chamada de teléfono"]],["Un poema é un texto…",["lírico","narrativo","dramático"]],["Unha obra de teatro é un texto…",["dramático","lírico","narrativo"]],["Un conto é un texto…",["narrativo","lírico","dramático"]],["Para que serven os textos literarios?",["Para crear beleza e emocionar","Para dar instrucións de uso","Para anunciar un produto"]]].map(function(x){return M(1,x[0],x[1])});
+ var G2=[["Que é a sinalefa?",["Unir unha vogal final e unha inicial nunha sílaba métrica","Separar unha palabra en sílabas","Repetir un son ao final do verso"]],["Que expresión ten sinalefa?",["casa azul","casa vella","pedra grande"]],["Se o verso acaba en palabra aguda, que facemos?",["Sumamos unha sílaba","Restamos unha sílaba","Non facemos nada"]],["Cal é unha palabra aguda?",["café","cadeira","libro","mesa"]],["Cal é unha palabra grave (llana)?",["cadeira","canción","sofá","camiñar"]],["Se o verso acaba en palabra esdrúxula, que facemos?",["Restamos unha sílaba","Sumamos unha sílaba","Non facemos nada"]]].map(function(x){return M(1,x[0],x[1])});
+ var SS=[["Do you ___ basketball?",["play","go","do"]],["Do you ___ swimming?",["go","play","do"]],["Do you ___ yoga?",["do","play","go"]],["Do you ___ karate?",["do","play","go"]],["Do you ___ table tennis?",["play","go","do"]],["Do you ___ skateboarding?",["go","play","do"]],["Do you play football? (No)",["No, I don’t.","No, I do.","Yes, I don’t."]],["Do you do yoga? (Yes)",["Yes, I do.","Yes, I don’t.","No, I do."]],["Guau scores ten goals. He’s ___ football.",["good at","bad at"]],["Pipo breaks the window. He’s ___ football.",["bad at","good at"]],["Pipo sings terribly. He’s ___ singing.",["bad at","good at"]],["Which sentence is correct?",["I speak English.","I speak english.","i speak English."]],["Which sentence is correct?",["We play on Tuesday.","We play on tuesday.","we play on Tuesday."]],["Which sentence is correct?",["My name’s Pipo.","my name’s Pipo.","My name’s pipo."]],["Days and months start with…",["a capital letter","a small letter","a number"]],["Guau loses a game. He says…",["It’s just a game.","I’m the best!","I hate it!"]],["After the game, we…",["shake hands","run away","shout"]],["Everyone’s ___ at something.",["good","goods","well"]],["Which is correct?",["Do you go running?","Do you play running?","Do you do running?"]],["Which is correct?",["Do you do gymnastics?","Do you play gymnastics?","Do you go gymnastics?"]]];
++var ORN=[{g:1,q:"Ordena as palabras para formar unha frase:",w:["As","persoas","somos","seres","vivos"],t:["As persoas somos seres vivos"]},{g:2,q:"Ordena as palabras para formar unha frase:",w:["A","dieta","saudable","inclúe","froitas","e","verduras"],t:["A dieta saudable inclúe froitas e verduras"]},{g:3,q:"Ordena as palabras para formar unha frase:",w:["As","máquinas","axúdannos","a","facer","tarefas"],t:["As máquinas axúdannos a facer tarefas"]}];
++var ORS=[{g:1,q:"Ordena as palabras para formar unha frase:",w:["A","Terra","xira","ao","redor","do","Sol"],t:["A Terra xira ao redor do Sol"]},{g:2,q:"Ordena as palabras para formar unha frase:",w:["En","Galicia","chove","moito"],t:["En Galicia chove moito"]},{g:3,q:"Ordena as palabras para formar unha frase:",w:["Os","romanos","construíron","moitas","estradas"],t:["Os romanos construíron moitas estradas"]}];
+ var NL=["Inferior a 1.º de Primaria","1.º de Primaria","2.º de Primaria","3.º de Primaria o más"],SL=["Inferior a 1.º","1.º","2.º","3.º o más"];
+ function lvc(g){var v=0;for(var c=1;c<=3;c++){if(g[c]&&g[c][0]>=4)v=c;else break}return NL[v]}
+ 
+@@ -225,9 +241,9 @@ var T={
+ lenn:{s:"len",n:"Prueba de nivel de Lengua",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return L},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+ matn:{s:"mat",n:"Prueba de nivel de Matemáticas",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return MN},hint:"Escribe solo el número.",gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+ galn:{s:"gal",n:"Proba de nivel de Lingua galega",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return GN},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-natn:{s:"nat",n:"Proba de nivel de Naturais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return NN},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-socn:{s:"soc",n:"Proba de nivel de Sociais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return SN},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-ingn:{s:"ing",n:"English Check · prueba de nivel",d:"15 preguntas · de 1.º a 3.º · 1 audio · unos 10 min",b:function(){return EC},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
++natn:{s:"nat",n:"Proba de nivel de Naturais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return NN.slice(0,12).concat(ORN)},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
++socn:{s:"soc",n:"Proba de nivel de Sociais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return SN.slice(0,12).concat(ORS)},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
++ingn:{s:"ing",n:"English Check · prueba de nivel",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return EC},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+ ingu:{s:"ing",n:"Unit 1 · Super Sports · examen final",d:"10 preguntas al azar",b:function(){return shuf(SS).slice(0,10).map(function(x){return M(1,x[0],x[1])})}},
+ mat1:{s:"mat",n:"Tema 1 · Números de hasta cinco cifras",d:"20 ejercicios al azar del tema",b:mateQ,hint:"Escribe la respuesta, con o sin puntos.",gn:B.map(function(b){return b[0]})},
+ gal1:{s:"gal",n:"Tema 1 · Comunicación e textos literarios",d:"6 preguntas",b:function(){return G1}},
+@@ -235,7 +251,8 @@ gal2:{s:"gal",n:"Tema 2 · Versos e palabras agudas e graves",d:"6 preguntas",b:
+ 
+ /* cuestionarios de los temas 3 a 12 de Lengua */
+ var LQ={"3":[["¿Qué es un prefijo?",["Una partícula que se coloca antes de la palabra","Una partícula al final de la palabra","Una palabra de dos sílabas"]],["«Rehacer» significa...",["hacer otra vez","hacer antes","hacer contra"]],["¿Qué prefijo significa «antes»?",["pre-","anti-","re-"]],["«Anticongelante» significa...",["contra la congelación","congelar otra vez","congelar mucho"]],["«Bicolor» tiene...",["dos colores","tres colores","ningún color"]],["¿Qué prefijo significa «contra»?",["anti-","co-","super-"]],["En una palabra llana, la sílaba tónica es...",["la penúltima","la última","la antepenúltima"]],["¿Por qué «árbol» lleva tilde?",["Es llana y no acaba en n, s ni vocal","Es aguda y acaba en vocal","Es esdrújula"]],["¿Cuál es llana sin tilde?",["examen","lápiz","azúcar"]],["¿Cómo se escribe bien?",["móvil","movil","mobil"]],["¿Cómo se escribe bien?",["azúcar","azucar","asúcar"]],["¿Cómo se escribe bien?",["césped","cesped","cézped"]],["¿Qué demostrativo señala lo que está cerca de quien habla?",["este","ese","aquel"]],["«Aquella» señala algo...",["lejos de quien habla y de quien escucha","muy cerca de quien habla","a distancia media"]],["El plural femenino de «ese» es...",["esas","esos","eses"]],["___ casas que se ven al fondo de la calle.",["Aquellas","Estas","Esos"]],["En un cuento, ¿quién cuenta la historia?",["El narrador","El personaje","El autor del libro de texto"]],["La parte del cuento donde aparece el problema es...",["el nudo","el planteamiento","el desenlace"]],["El desenlace es...",["el final de la historia","el principio","el título"]],["Un buen anuncio de tablón debe incluir...",["qué se ofrece y cómo contactar","solo un dibujo","una receta de cocina"]],["¿Cuál es una obra narrativa?",["Un cuento","Un poema","Una lista de la compra"]]],"4":[["Los prefijos in-, im-, i-, des- y a- expresan...",["negación o lo contrario","lugar","repetición"]],["Lo contrario de «posible» es...",["imposible","inposible","desposible"]],["Delante de p y b se usa el prefijo...",["im-","in-","i-"]],["Lo contrario de «legal» es...",["ilegal","inlegal","deslegal"]],["Lo contrario de «conocido» es...",["desconocido","inconocido","aconocido"]],["Lo contrario de «normal» es...",["anormal","desnormal","imnormal"]],["En una palabra esdrújula la sílaba tónica es...",["la antepenúltima","la penúltima","la última"]],["Las palabras esdrújulas...",["siempre llevan tilde","nunca llevan tilde","llevan tilde si acaban en vocal"]],["¿Cuál es esdrújula?",["pájaro","camino","canción"]],["¿Cuál es esdrújula?",["teléfono","mesa","reloj"]],["¿Cómo se escribe bien?",["máquina","maquina","maquína"]],["¿Cómo se escribe bien?",["plátano","platano","platáno"]],["El posesivo de «yo» es...",["mi","tu","su"]],["«Vuestro» corresponde a...",["vosotros","nosotros","ellos"]],["El plural de «mi» es...",["mis","mies","nuestros"]],["Nosotros tenemos ___ casa.",["nuestra","vuestra","mis"]],["Un enlace es...",["una palabra o imagen que lleva a otra página","un tipo de letra","un dibujo sin función"]],["El buscador de una web sirve para...",["encontrar información","cambiar el color","borrar la página"]],["Ante un enlace sospechoso hay que...",["no pulsarlo y avisar a un adulto","pulsar rápido","compartirlo con todos"]],["Una entrada de blog suele llevar...",["título y fecha","solo imágenes","un menú de comidas"]]],"5":[["El prefijo sub- significa...",["debajo","entre","fuera de"]],["El prefijo inter- significa...",["entre","a través de","delante"]],["El prefijo trans- significa...",["a través de","debajo","fuera de"]],["El prefijo extra- significa...",["fuera de","debajo","entre"]],["«Submarino» significa...",["debajo del mar","entre mares","fuera del mar"]],["«Extraescolar» significa...",["fuera de la escuela","debajo de la escuela","entre escuelas"]],["Los adjetivos acabados en -ivo se escriben con...",["v","b","g"]],["¿Cómo se escribe bien?",["nuevo","nuebo","nuebó"]],["¿Cómo se escribe bien?",["breve","brebe","vrebe"]],["¿Cómo se escribe bien?",["activo","actibo","agtivo"]],["¿Cómo se escribe bien?",["octavo","octabo","ocstavo"]],["¿Cuál es un numeral cardinal?",["tres","tercero","algunos"]],["¿Cuál es un numeral ordinal?",["quinto","cinco","varios"]],["¿Cuál es un indefinido?",["varios","cuatro","sexto"]],["«Ningún» es un...",["indefinido","numeral cardinal","numeral ordinal"]],["Un verso es...",["cada línea de un poema","un grupo de poemas","un título"]],["Una estrofa es...",["un grupo de versos","una sola palabra","un autor"]],["En la rima consonante coinciden...",["vocales y consonantes","solo las vocales","solo las consonantes"]],["En la rima asonante coinciden...",["solo las vocales","vocales y consonantes","ninguna letra"]],["«Luna – cuna» es rima...",["consonante","asonante","no hay rima"]],["Una solicitud sirve para...",["pedir algo","contar un chiste","anunciar un producto"]]],"6":[["Un sufijo se coloca...",["al final de la palabra","al principio de la palabra","en medio de la frase"]],["El sufijo -ito indica...",["pequeño","golpe","tienda"]],["«Frutería» es el lugar donde se vende...",["fruta","pan","libros"]],["El «zapatero»...",["hace o arregla zapatos","vende fruta","conduce un tren"]],["«Balonazo» significa...",["golpe con un balón","balón pequeño","tienda de balones"]],["El «pescador» es...",["el que pesca","el que pinta","el que corre"]],["¿Cómo se escribe bien?",["coger","cojer","coguer"]],["¿Cómo se escribe bien?",["elegir","elejir","eleguir"]],["¿Cómo se escribe bien?",["proteger","protejer","protejir"]],["Yo (recoger) →",["recojo","recogo","recoxo"]],["¿Qué verbo es excepción y se escribe con j?",["tejer","coger","elegir"]],["El verbo expresa...",["acciones, estados o fenómenos","solo objetos","solo cualidades"]],["El infinitivo termina en...",["-ar, -er o -ir","-ado o -ido","-ito o -ita"]],["«Cantar» es de la conjugación...",["1.ª","2.ª","3.ª"]],["«Comer» es de la conjugación...",["2.ª","1.ª","3.ª"]],["«Vivir» es de la conjugación...",["3.ª","1.ª","2.ª"]],["En «Mi hermana lee un cuento», el verbo es...",["lee","hermana","cuento"]],["Un anuncio publicitario quiere...",["convencer","enseñar a multiplicar","contar una leyenda"]],["Un eslogan es...",["una frase corta y pegadiza","un poema largo","una noticia"]],["«Apaga la tele y juega» es un eslogan que...",["da una orden","usa rima","hace una pregunta"]],["Una viñeta es...",["cada cuadro de un cómic","la voz del narrador","un tipo de rima"]],["Los bocadillos sirven para...",["escribir lo que dicen los personajes","dibujar el fondo","poner el título"]]],"7":[["Los sufijos -dad, -ura, -eza y -miento forman...",["sustantivos","adjetivos","verbos"]],["«Felicidad» se forma con el sufijo...",["-dad","-ura","-eza"]],["«Altura» viene de...",["alto","altar","alzar"]],["«Tristeza» se forma con...",["-eza","-dad","-miento"]],["«Movimiento» viene del verbo...",["mover","mojar","morir"]],["¿Cómo se escribe bien?",["escribir","escrivir","escribír"]],["¿Cómo se escribe bien?",["recibir","recivir","resibir"]],["¿Qué verbo en -ir se escribe con v?",["vivir","subir","recibir"]],["¿Cómo se escribe bien?",["hervir","herbir","ervir"]],["El pretérito imperfecto de cantar es...",["cantaba","cantava","cantaua"]],["¿Cómo se escribe bien?",["beber","bever","vever"]],["«Cantamos» está en...",["1.ª persona del plural","1.ª del singular","2.ª del plural"]],["«Tú cantas» está en...",["2.ª persona del singular","1.ª del singular","3.ª del plural"]],["«Ellos» corresponde a la...",["3.ª persona del plural","2.ª del singular","1.ª del plural"]],["Un verbo en singular se refiere a...",["una sola persona o cosa","varias personas","una acción pasada"]],["La sinalefa une...",["la vocal final de una palabra con la inicial de la siguiente","dos versos","dos estrofas"]],["Un verso de arte menor tiene...",["hasta 8 sílabas","más de 8 sílabas","solo 2 sílabas"]],["El titular de una noticia es...",["su título","su final","una opinión"]],["La entradilla de una noticia responde a...",["qué, quién, cuándo y dónde","tu opinión","un chiste"]],["Una noticia debe contar...",["hechos reales","historias inventadas","solo opiniones"]]],"8":[["Los sufijos -oso, -ble, -al, -ico y -ero forman...",["adjetivos","sustantivos","verbos"]],["«Peligroso» viene de...",["peligro","pelear","peligrar"]],["«Ruidoso» se forma con...",["-oso","-ble","-al"]],["«Lavable» se forma con...",["-ble","-oso","-ero"]],["«Musical» se forma con...",["-al","-ico","-ero"]],["«Callejero» viene de...",["calle","callar","callo"]],["El pasado de «leer» (él) es...",["leyó","lió","lloyó"]],["El pasado de «oír» (él) es...",["oyó","oió","ollo"]],["El pasado de «caer» (él) es...",["cayó","caió","calló"]],["El pasado de «construir» (él) es...",["construyó","construió","construllo"]],["«Ayer» indica tiempo...",["pasado","presente","futuro"]],["«Mañana» indica tiempo...",["futuro","pasado","presente"]],["«Ahora» indica tiempo...",["presente","pasado","futuro"]],["«Cantaré» está en...",["futuro","pasado","presente"]],["«Cantó» está en...",["pasado","futuro","presente"]],["Los tiempos verbales básicos son...",["pasado, presente y futuro","alto, medio y bajo","singular, plural y dual"]],["Un hecho es...",["algo que se puede comprobar","lo que alguien siente","una exageración"]],["«Los parques son lo mejor del mundo» es...",["una opinión","un hecho","una pregunta"]],["En un texto argumentativo, los argumentos sirven para...",["defender la idea principal","cambiar de tema","contar un chiste"]],["La conclusión de un texto argumentativo...",["cierra y resume la idea","presenta el tema","cuenta una anécdota"]]],"9":[["Una palabra compuesta...",["está formada por dos o más palabras","no se puede dividir","tiene siempre un prefijo"]],["¿Cuál es compuesta?",["rascacielos","mesa","sol"]],["«Abrelatas» está formada por...",["abre + latas","abrir + las","abre + lata + s"]],["«Girasol» = ...",["gira + sol","giro + sol","gira + soles"]],["¿Cuál es una palabra simple?",["libro","paraguas","cumpleaños"]],["¿Cómo se escribe bien?",["hojear","hogear","ojear"]],["¿Cómo se escribe bien?",["cojear","cogear","cojéar"]],["Yo (traer) en pasado →",["traje","trage","trajé"]],["Yo (decir) en pasado →",["dije","dige","dixe"]],["Yo (conducir) en pasado →",["conduje","condugí","condusí"]],["Ellos (decir) en pasado →",["dijeron","dijieron","digeron"]],["El adverbio es...",["invariable","tiene plural","tiene femenino"]],["«Aquí» es un adverbio de...",["lugar","tiempo","modo"]],["«Ayer» es un adverbio de...",["tiempo","lugar","cantidad"]],["«Despacio» es un adverbio de...",["modo","cantidad","lugar"]],["«Muy» es un adverbio de...",["cantidad","modo","tiempo"]],["Un adverbio puede acompañar a...",["un verbo, un adjetivo u otro adverbio","solo a un nombre","solo a una conjunción"]],["Las acotaciones son...",["indicaciones para actores y escenario","lo que dicen los personajes","el título"]],["Un texto teatral se divide en...",["actos y escenas","capítulos y versos","estrofas"]],["Una leyenda cuenta...",["hechos fantásticos unidos a un lugar","las noticias del día","una receta"]]],"10":[["Las palabras homónimas...",["se escriben o suenan igual pero significan cosas distintas","significan lo mismo","son contrarias"]],["«Vela» puede ser...",["una barra de cera o la tela de un barco","solo una tela","solo un verbo"]],["«Banco» puede significar...",["asiento o entidad de dinero","solo un asiento","solo un pez"]],["«Sierra» puede ser...",["herramienta o cadena de montañas","solo montaña","solo un animal"]],["«Llama» puede ser...",["animal, fuego o una forma del verbo llamar","solo un animal","solo un número"]],["¿Cómo se escribe bien?",["estuve","estube","estuvé"]],["¿Cómo se escribe bien?",["anduve","andube","anduvé"]],["¿Cómo se escribe bien?",["tuve","tube","tuvé"]],["El verbo «ir» (yo, presente) es...",["voy","boy","voi"]],["¿Cómo se escribe bien?",["volver","bolver","volber"]],["¿Cómo se escribe bien?",["observar","obserbar","obzervar"]],["¿Qué verbo se escribe con b?",["beber","volver","servir"]],["¿Cuál es una preposición?",["con","y","¡ay!"]],["¿Cuál es una conjunción?",["pero","sobre","¡uf!"]],["¿Cuál es una interjección?",["¡vaya!","entre","porque"]],["Una interjección sirve para...",["expresar emociones","unir palabras","indicar lugar"]],["Una conjunción sirve para...",["unir palabras u oraciones","expresar emociones","señalar cosas"]],["Una reseña...",["da una opinión razonada sobre una obra","cuenta el final entero","es una receta"]],["Un buen texto...",["cita sus fuentes y está bien escrito","tiene muchas faltas","no se entiende"]],["Deportividad es...",["respetar a los rivales y las normas","ganar a toda costa","protestar al árbitro"]]],"11":[["Una sigla se forma con...",["las letras iniciales de varias palabras","las últimas letras","solo las vocales"]],["«ONU» significa...",["Organización de las Naciones Unidas","Oficina Nacional Unida","Organismo Nacional Universal"]],["«DNI» es...",["Documento Nacional de Identidad","Dirección Nacional de Internet","Documento Normal Internacional"]],["Las siglas se escriben...",["en mayúsculas y sin puntos","en minúsculas","con puntos y espacios"]],["El plural de «ONG» es...",["las ONG","las ONGs","las ONGes"]],["El punto y coma indica...",["una pausa mayor que la coma y menor que el punto","el final del texto","una pregunta"]],["Después de punto y coma se escribe...",["minúscula","mayúscula siempre","otro punto"]],["El punto y coma sirve para...",["separar partes largas de una enumeración","empezar una pregunta","abreviar palabras"]],["Una oración es...",["un grupo de palabras con sentido completo","una sola sílaba","un poema"]],["«¿Vienes conmigo?» es...",["interrogativa","exclamativa","enunciativa"]],["«¡Qué bonito!» es...",["exclamativa","interrogativa","dubitativa"]],["«Cierra la puerta» es...",["exhortativa","enunciativa","dubitativa"]],["«Quizá venga» es...",["dubitativa","desiderativa","exhortativa"]],["«Ojalá llueva» es...",["desiderativa","dubitativa","exclamativa"]],["«Ojos como estrellas» es...",["una comparación","una metáfora","una personificación"]],["«El viento canta» es...",["una personificación","una comparación","una hipérbole"]],["«Me muero de sueño» es...",["una hipérbole","una metáfora","una comparación"]],["La metáfora...",["identifica una cosa con otra sin «como»","siempre usa «como»","exagera"]],["Una ficha sirve para...",["resumir datos de forma ordenada","contar un chiste","copiar un poema"]],["El «Quijote» es una obra de...",["Cervantes","Bécquer","Lorca"]]],"12":[["Un refrán es...",["una frase popular con un consejo","una noticia","un cuento largo"]],["«Más vale tarde que nunca» aconseja...",["hacer las cosas aunque sea tarde","no hacer nada","correr siempre"]],["«Al mal tiempo, buena cara» significa...",["afrontar las dificultades con ánimo","que siempre llueve","sonreír al cielo"]],["«A quien madruga, Dios le ayuda» habla de...",["el esfuerzo y empezar pronto","dormir mucho","el tiempo que hace"]],["Al final de línea las palabras se dividen...",["por sílabas","por letras sueltas","al azar"]],["¿Se puede dividir «a-gua»?",["No, quedaría una vocal sola","Sí","Solo en poemas"]],["«Carro» se divide...",["ca-rro","car-ro","carr-o"]],["«Ciudad» se divide...",["ciu-dad","ci-udad","ciud-ad"]],["«Lluvia» se divide...",["llu-via","l-luvia","lluvi-a"]],["El sujeto es...",["de quien se dice algo","lo que se dice del sujeto","el verbo"]],["El predicado es...",["lo que se dice del sujeto","de quien se habla","solo un adjetivo"]],["El núcleo del predicado es...",["el verbo","el sujeto","el adverbio"]],["En «Mi hermana canta», el sujeto es...",["Mi hermana","canta","Mi"]],["En «Los pájaros vuelan alto», el predicado es...",["vuelan alto","Los pájaros","Los"]],["Una noticia falsa es...",["información inventada o engañosa","siempre un chiste","un refrán"]],["Una señal de noticia fiable es...",["citar sus fuentes","pedir que se comparta ya","no tener autor"]],["Antes de compartir una noticia hay que...",["comprobar la fuente","compartirla rápido","no leerla"]],["Un titular escandaloso debe hacernos...",["dudar y comprobar","compartirlo","creerlo siempre"]],["La igualdad significa...",["que todas las personas tienen los mismos derechos","que todos somos iguales en todo","que unos mandan"]],["Un buen cartel de igualdad tiene...",["mensaje claro, eslogan e imagen","mucho texto pequeño","ninguna idea"]]]};
+-function lq(n){return function(){return shuf(LQ[n]).slice(0,10).map(function(x){return M(1,x[0],x[1])})}}
++var OR={"3":[["Aquellas","casas","son","muy","altas"],["Estos","prefijos","sirven","para","formar","palabras"]],"4":[["Nosotros","tenemos","nuestra","casa","en","el","campo"],["Lo","contrario","de","posible","es","imposible"]],"5":[["El","submarino","viaja","debajo","del","mar"],["Los","numerales","cardinales","indican","cantidad"]],"6":[["El","zapatero","arregla","los","zapatos"],["Mi","hermana","lee","un","cuento"]],"7":[["La","felicidad","es","un","sentimiento"],["Ellos","cantaron","en","la","fiesta"]],"8":[["El","pasado","de","leer","es","leyó"],["Ayer","llovió","mucho","en","la","ciudad"]],"9":[["El","girasol","sigue","al","sol"],["Mañana","iremos","al","parque","con","Max"]],"10":[["La","vela","del","barco","es","blanca"],["Juan","come","una","manzana","roja"]],"11":[["Una","oración","tiene","sentido","completo"],["Cierra","la","puerta","con","cuidado"]],"12":[["El","sujeto","es","mi","hermana"],["Más","vale","tarde","que","nunca"]]};
++function lq(n){return function(){var ex=(OR[n]||[]).map(function(w){return {g:1,q:"Ordena las palabras para formar una frase:",w:w,t:[w.join(" ")]}});var b=shuf(LQ[n]).slice(0,10-ex.length).map(function(x){return M(1,x[0],x[1])});return shuf(b.concat(ex))}}
+ for(var n=3;n<=12;n++)T["lt"+n]={s:"len",n:"Tema "+n+" · Cuestionario",d:"10 preguntas al azar de "+LQ[n].length,b:lq(n)};
+ 
+ /* ---------- ALMACENAMIENTO (solo este navegador) ---------- */
+@@ -293,16 +310,19 @@ function sub(id){
+ /* ---------- EJECUCIÓN DE PRUEBAS ---------- */
+ function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ function startTest(id){
+-  var qs=T[id].b().map(function(q){var c=Object.assign({},q);if(c.o)c.ord=shuf(c.o.map(function(_,k){return k}));return c});
+-  run={id:id,qs:qs,i:0,a:[],sel:null};ask();
++  var qs=T[id].b().map(function(q){var c=Object.assign({},q);if(c.o&&c.q.indexOf("___")>=0){c.t=[c.o[0]];delete c.o}
++    if(c.o)c.ord=shuf(c.o.map(function(_,k){return k}));if(c.w)c.wo=shuf(c.w.map(function(_,k){return k}));return c});
++  run={id:id,qs:qs,i:0,a:[],sel:null,ws:[]};ask();
+ }
++function ordUI(q){return '<div class="bank">'+q.wo.map(function(k){return '<button class="opt" data-a="w" data-k="'+k+'">'+E(q.w[k])+'</button>'}).join("")+'</div><p><button class="btn alt" data-a="wu">Borrar última</button></p><input type="text" id="tx" readonly aria-label="Tu frase" placeholder="Toca las palabras en orden">'}
++function wsync(){var t=document.getElementById("tx");t.value=run.ws.map(function(b){return b.textContent}).join(" ");$("#nx").disabled=!t.value}
+ function ask(){
+   window.scrollTo(0,0);
+-  var r=run,q=r.qs[r.i],t=T[r.id],last=r.i==r.qs.length-1;r.sel=null;
++  var r=run,q=r.qs[r.i],t=T[r.id],last=r.i==r.qs.length-1;r.sel=null;r.ws=[];
+   app.innerHTML='<p class="mu">'+E(t.n)+" · pregunta "+(r.i+1)+" de "+r.qs.length+'</p><div class="pg"><i style="width:'+(r.i/r.qs.length*100)+'%"></i></div><div class="card">'+
+   (q.p?'<div class="pas">'+E(q.p)+"</div>":"")+(q.b?'<div class="big" aria-hidden="true">'+E(q.b)+"</div>":"")+"<h2 style=\"margin-top:0\">"+E(q.q)+"</h2>"+
+   (q.s?'<p><button class="btn alt" data-a="say">🔊 Escuchar</button></p>':"")+
+-  (q.o?q.ord.map(function(k){return '<button class="opt" aria-pressed="false" data-a="opt" data-k="'+k+'">'+E(q.o[k])+"</button>"}).join(""):'<input type="text" id="tx" autocomplete="off" autocapitalize="off" aria-label="Tu respuesta" placeholder="Escribe aquí…">'+(t.hint?'<p class="mu">'+E(t.hint)+"</p>":""))+
++  (q.w?ordUI(q):q.o?q.ord.map(function(k){return '<button class="opt" aria-pressed="false" data-a="opt" data-k="'+k+'">'+E(q.o[k])+"</button>"}).join(""):'<input type="text" id="tx" autocomplete="off" autocapitalize="off" aria-label="Tu respuesta" placeholder="Escribe aquí…">'+(t.hint?'<p class="mu">'+E(t.hint)+"</p>":""))+
+   '<p style="text-align:right;margin-top:14px"><button class="btn" id="nx" data-a="next" disabled>'+(last?"Terminar":"Siguiente")+"</button></p></div>"+
+   '<p><button class="btn alt" data-a="sub" data-id="'+t.s+'">Abandonar prueba</button></p>';
+   if(q.s)setTimeout(function(){speak(q.s)},300);
+@@ -329,6 +349,8 @@ document.addEventListener("click",function(e){
+   else if(a=="home"){V={v:"home"};render()}
+   else if(a=="start")startTest(el.dataset.id);
+   else if(a=="opt"){run.sel=+el.dataset.k;document.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",String(x===el))});$("#nx").disabled=false}
++  else if(a=="w"){run.ws.push(el);el.disabled=true;wsync()}
++  else if(a=="wu"){var b2=run.ws.pop();if(b2)b2.disabled=false;wsync()}
+   else if(a=="say")speak(run.qs[run.i].s);
+   else if(a=="next"){var q=run.qs[run.i];run.a[run.i]=q.o?run.sel:$("#tx").value;if(run.i==run.qs.length-1)finish();else{run.i++;ask()}}
+   else if(a=="exp"){var js=JSON.stringify(db);$("#bk").value=js;$("#bkm").textContent="Texto listo para copiar.";try{var bl=new Blob([js],{type:"application/json"}),lk=document.createElement("a");lk.href=URL.createObjectURL(bl);lk.download="seguimiento-primaria.json";lk.click()}catch(x){}}
+diff --git a/material/seguimiento_v2.html b/material/seguimiento_v2.html
+deleted file mode 100644
+index 267f66b..0000000
+--- a/material/seguimiento_v2.html
++++ /dev/null
+@@ -1,361 +0,0 @@
+-<!DOCTYPE html>
+-<html lang="es">
+-<head>
+-<meta charset="utf-8">
+-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+-<title>Seguimiento de primaria</title>
+-<style>
+-:root{--bg:#f5f3ee;--card:#fff;--tx:#232029;--mu:#6a6672;--ac:#5b4fe0;--acb:#ebe9ff;--a:#1f8a4c;--b:#2f6fed;--c:#b86a08;--d:#c0392b;--bd:#e0dbd0;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161c;--card:#23212b;--tx:#efedf3;--mu:#a6a2b0;--ac:#9a90ff;--acb:#2c2950;--a:#4cc380;--b:#6b9bff;--c:#f0a04a;--d:#ff7b6b;--bd:#37343f;--on:#17161c}}
+-:root[data-theme="dark"]{--bg:#17161c;--card:#23212b;--tx:#efedf3;--mu:#a6a2b0;--ac:#9a90ff;--acb:#2c2950;--a:#4cc380;--b:#6b9bff;--c:#f0a04a;--d:#ff7b6b;--bd:#37343f;--on:#17161c}
+-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+-*{box-sizing:border-box}
+-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+-main{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+-h1{font-size:26px;margin:6px 0 12px}h2{font-size:19px;margin:22px 0 8px}p{margin:6px 0}
+-.mu{color:var(--mu);font-size:15px}
+-button,input{font:inherit;color:inherit}
+-.btn{background:var(--ac);color:var(--on);border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer}
+-.btn.alt{background:transparent;color:var(--tx);border:2px solid var(--bd)}
+-.btn:disabled{opacity:.4;cursor:default}
+-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+-.users{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+-.chip{border:2px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+-.chip.on{border-color:var(--ac);background:var(--acb)}
+-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin:10px 0}
+-.sc{text-align:left;cursor:pointer;margin:0;width:100%;border:1px solid var(--bd)}
+-.sc:hover{border-color:var(--ac)}
+-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+-.pill{border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;border:2px solid currentColor;white-space:nowrap}
+-.pill.a{color:var(--a)}.pill.b{color:var(--b)}.pill.c{color:var(--c)}.pill.d{color:var(--d)}.pill.n{color:var(--mu)}
+-.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+-.row b{width:120px;font-size:15px}
+-.bar{flex:1;height:12px;background:var(--bd);border-radius:8px;overflow:hidden}
+-.bar i{display:block;height:100%;background:var(--a)}
+-.lvl{font-size:26px;font-weight:800;color:var(--ac);margin:4px 0}
+-.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+-.opt[aria-pressed="true"]{border-color:var(--ac);background:var(--acb)}
+-input[type=text]{width:100%;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--card)}
+-.pas{background:var(--acb);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:16px}
+-.big{font-size:54px;text-align:center;line-height:1.2}
+-.pg{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 12px}.pg i{display:block;height:100%;background:var(--ac)}
+-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:left}
+-.rev{border-top:1px solid var(--bd);padding:8px 0;font-size:16px}
+-.warn{background:var(--acb);border-radius:12px;padding:10px 14px}
+-a{color:var(--ac)}
+-ul{margin:6px 0;padding-left:22px}
+-.hs{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--bd)}
+-</style>
+-</head>
+-<body>
+-<main id="app"></main>
+-<script>
+-var K="hubprim:v1",BASE="https://claude.ai/artifact/";
+-var $=function(s){return document.querySelector(s)};
+-var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+-var M=function(g,q,o,p,b,s){return {g:g,q:q,o:o,p:p,b:b,s:s}},X=function(g,q,t){return {g:g,q:q,t:t}};
+-var shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
+-var norm=function(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f.¡!¿?,\s]/g,"")};
+-
+-/* ---------- ASIGNATURAS ---------- */
+-var PN=["Contenidos de estudio (en gallego)","Pruebas por tema"];
+-var S=[
+-{id:"mat",n:"Matemáticas",e:"🔢",p:["Temas 3 en adelante (falta el índice del libro)"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Matemáticas · Tema 2 · Sumas y restas","54r5VyqkSjhdhSd9Ni3G8Q"]]},
+-{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"]]},
+-{id:"len",n:"Lengua castellana",e:"📖",p:["Web del Tema 2 · ¡Te lo regalo! (aún sin enlazar)","Cuestionario con nota del Tema 1 y del Tema 2 (el Tema 1 solo tiene juegos)"],l:[["Lengua Castellana · Tema 1","8VLf3jqeU7V3m6Eymm2wq5"],["Aprendo Lengua · Primaria","6j7zCp4FGvCVukLc1pBoqE"],["Refuerzo de Lengua","LAs6Ddh19kzjTqdpDAaeS7"]]},
+-{id:"gal",n:"Lingua galega",e:"🌿",p:["Temas seguintes (falta o índice do libro)"],l:[["Lingua galega · Temas 1 e 2","BBS46ZcgfbFF3i5r9LXmSF"]]},
+-{id:"nat",n:"Naturais (en galego)",e:"🔬",p:PN,l:[]},
+-{id:"soc",n:"Sociais (en galego)",e:"🗺️",p:PN,l:[]}];
+-
+-/* ---------- TEMARIO ---------- */
+-var Tm=function(t,c,l,k,r){return {t:t,c:c,l:l||[],k:k,r:r}};
+-var X0={
+-mat:[Tm("Tema 1 · Números de hasta cinco cifras",["Valor de las cifras (UM, DM)","Lectura y escritura","Descomposición","Comparar, anterior y posterior","Aproximaciones","Números ordinales","Números romanos","Problemas"],["ENoULFSosD5BBERasrEiFV"],"mat1"),
+- Tm("Monográfico · Números romanos",["Lectura y escritura de números romanos"],["PShD7MAo9AcyiNL58PQoNG"]),
+- Tm("Tema 2 · Sumas y restas",["Propiedad conmutativa","Propiedad asociativa","Operaciones combinadas","Estimar"],["54r5VyqkSjhdhSd9Ni3G8Q"]),
+- Tm("Temas siguientes",[])],
+-ing:[Tm("Prueba de nivel · English Check",["Vocabulario básico","Gramática hasta 3.º","Comprensión lectora"],[],"ingn"),
+- Tm("Go Far! 4 · Unit 1 · Super Sports",["Deportes (vocabulario)","Play, go o do","Good at / bad at","Mayúsculas en días y meses","Do you…? y respuestas cortas","Be a good sport"],["MTaSVwGbeZyHxqoBRAW1bb","8sBmedALaUzhnQU2WqwDNm"],"ingu"),
+- Tm("English Basics Lab",["Verbos to be y have got (afirmativa, negativa y preguntas)","Colores","Partes del cuerpo"],["PL3MU4xxapkQ1yqP6pTYE7"])],
+-len:[Tm("Para empezar · La lengua que hablamos",[]),
+- Tm("Tema 1 · En familia",["Campo semántico","Palabras agudas, llanas y esdrújulas","El sintagma nominal"],["8VLf3jqeU7V3m6Eymm2wq5"],0,"Los tres humanitos"),
+- Tm("Tema 2 · ¡Te lo regalo!",["Campo léxico","Acentuación de palabras agudas","Los pronombres personales"],[],0,"El califa y el pastor"),
+- Tm("Tema 3 · ¿Cuánto cuesta?",["Los prefijos","Acentuación de palabras llanas","Los demostrativos"],["LS5ooFyoYQC8M3x4WF6QDh"],"lt3","Villancicos en pleno verano"),
+- Tm("Tema 4 · ¿Adónde vamos?",["Prefijos de negación","Acentuación de palabras esdrújulas","Los posesivos"],["DT8wwN4pNdiypwG3LUexpK"],"lt4","El viaje a China"),
+- Tm("Tema 5 · ¿Nos unimos?",["Prefijos de lugar","Adjetivos con v","Numerales e indefinidos"],["Utor1n5q7KFwdPo4eKpQtU"],"lt5","Un monte para vivir"),
+- Tm("Tema 6 · ¿Demasiada tele?",["Los sufijos","Verbos acabados en -ger o -gir","El verbo"],["PX6XbL3sqEZ3pE2xCX2mPi"],"lt6","Las siete vidas del gato"),
+- Tm("Tema 7 · ¿Eso es verdad?",["Sufijos para formar sustantivos","La b en los verbos","Número y persona de los verbos"],["8a3GTAHihGmdLrCiNYeAJs"],"lt7","El zorro hambriento"),
+- Tm("Tema 8 · ¿Queremos ciudades más sanas?",["Sufijos para formar adjetivos","La y en los verbos","Los tiempos verbales"],["9aTmqHDLgqyQVL3fsZZE9R"],"lt8","Misterio en la ciudad"),
+- Tm("Tema 9 · ¡Cuántas leyendas!",["Palabras simples y compuestas","La j en los verbos","El adverbio"],["Dw4RhHGWSmcePk27ECJkTn"],"lt9","Ingenio y valor"),
+- Tm("Tema 10 · ¿Echamos una carrera?",["Las palabras homónimas","La v en los verbos","Preposiciones, conjunciones e interjecciones"],["W5BA9SEiN9RUuAbwL7Z6Vc"],"lt10","Hipómenes y Atalanta"),
+- Tm("Tema 11 · ¿Qué lees?",["Las siglas","El punto y coma","La oración y sus clases"],["6JdBYa4qn3zKyGEyzTjasB"],"lt11","El ratón de cómic"),
+- Tm("Tema 12 · ¿Puede hacerlo cualquiera?",["Los refranes","División de palabras a final de línea","El sujeto y el predicado"],["Pud9aZndby9cNVJNru1KbR"],"lt12","Una vocación heroica"),
+- Tm("Repasos trimestrales y retos",["Reto: cuidar la alimentación (tras el tema 4)","Reto: consumo responsable (tras el tema 8)","Reto: valorar las diferencias (tras el tema 12)"]),
+- Tm("Refuerzo y prueba de nivel",["Ortografía, gramática y comprensión de 1.º a 4.º"],["6j7zCp4FGvCVukLc1pBoqE","LAs6Ddh19kzjTqdpDAaeS7"],"lenn")],
+-gal:[Tm("Tema 1 · Comunicación e textos literarios",["Comunicación verbal e non verbal","Textos literarios: narrativos, líricos e dramáticos"],["BBS46ZcgfbFF3i5r9LXmSF"],"gal1"),
+- Tm("Tema 2 · Versos e palabras agudas e graves",["A medida dos versos e a sinalefa","Palabras agudas e graves"],["BBS46ZcgfbFF3i5r9LXmSF"],"gal2")],
+-nat:[Tm("Proba de nivel de Naturais",["15 preguntas · de 1.º a 3.º · uns 10 min"],[],"natn"),
+- Tm("Unidade 1 · As persoas somos seres vivos (p. 6)",["Somos seres vivos","Como é o noso corpo","Crecemos e cambiamos","Temos hábitos saudables"],["Nhf2W54M93JsAaWWJUsmgK"]),
+- Tm("Unidade 2 · A relación e a reprodución (p. 22)",["Que é a relación","A vista e o oído","O olfacto, o gusto e o tacto","Movémonos","A reprodución"]),
+- Tm("Unidade 3 · A nutrición é importante (p. 44)",["Como é a nutrición?","Dixerimos os alimentos","A respiración","A circulación e a excreción"]),
+- Tm("Unidade 4 · Coidas a saúde? (p. 60)",["Que é a saúde?","Os nosos alimentos","A dieta saudable","Estamos en forma"]),
+- Tm("Unidade 5 · Forzas e máquinas por todas as partes (p. 80)",["Que son as forzas?","As máquinas e as forzas","As máquinas cambian","Os avances técnicos e a sociedade"]),
+- Tm("Unidade 6 · Navegamos por Internet (p. 96)",["Internet e a www","Buscamos información en Internet","A comunicación na era dixital","Regras básicas de netiqueta"]),
+- Tm("Retos e STEAM lab",["Reto: elaborar unha dieta semanal completa e saudable (unidades 1-2)","Reto: promover o consumo responsable (unidades 3-4)","Reto: valorar as diferenzas (unidades 5-6)","Proxecto dixital: Mulleres na informática"])],soc:[Tm("Proba de nivel de Sociais",["15 preguntas · de 1.º a 3.º · uns 10 min"],[],"socn"),
+- Tm("Tema 1 · Como é a Terra?",["O planeta Terra no sistema solar","A Terra, un planeta activo","Representación da Terra","Mapas"],["EbKAY26PWPo3dz3Z2So4KD"],null,"A Terra"),
+- Tm("Tema 2 · O clima, como está cambiando?",["Os climas da Terra","Climas de España e Galicia","Cambio climático"],["AmPNhSHzFQrUs4DzX57cnz"]),
+- Tm("Tema 3 · Cantos somos e onde vivimos?",["Territorio de España","Goberno de España","Estudo da poboación"]),
+- Tm("Tema 4 · Producimos de forma responsable?",["Actividades produtivas","Transformación do medio","Consumo responsable"]),
+- Tm("Tema 5 · Coñecemos a Prehistoria",["Paleolítico","Neolítico","Idade dos Metais","Arte da Prehistoria"]),
+- Tm("Tema 6 · O mundo na Idade Antiga",["Grecia e Roma","Chegada dos romanos","Vida romana"])]};
+-function ml(id){return BASE+id}
+-function tema(id){var xs=X0[id];return "<h2>Temario</h2>"+(xs.length?xs.map(function(x){var ok=x.l.length;return '<div class="card"><div class="top"><b>'+E(x.t)+'</b><span class="pill '+(ok?"a":"n")+'">'+(ok?"Con material":"Pendiente")+"</span></div>"+(x.r?'<p class="mu">Lectura: '+E(x.r)+"</p>":"")+(x.c.length?"<ul>"+x.c.map(function(c){return "<li>"+E(c)+"</li>"}).join("")+"</ul>":"")+(ok||x.k?"<p>"+x.l.map(function(m,i){return '<a href="'+ml(m)+'" target="_blank" rel="noopener noreferrer">📘 '+(x.l.length>1?"Material "+(i+1):"Abrir material")+"</a>"}).join(" · ")+(x.k?(ok?" ":"")+'<button class="btn" data-a="start" data-id="'+x.k+'">Hacer prueba</button>':"")+"</p>":"")+"</div>"}).join(""):'<p class="mu">Sin temario todavía: pásame el índice del libro y lo añado.</p>')}
+-
+-/* ---------- PRUEBAS REUTILIZADAS ---------- */
+-var PA="Lola tiene un perro pequeño. Se llama Nube porque es blanco y suave. Todas las tardes, Lola y Nube van al parque. Allí corren detrás de la pelota y beben agua de la fuente.";
+-var PB="Las abejas viven en colmenas. En cada colmena hay una reina, zánganos y miles de obreras. La reina pone los huevos; las obreras limpian la colmena, cuidan de las crías y buscan néctar para fabricar miel. Gracias a las abejas, muchas plantas producen frutos, porque llevan el polen de una flor a otra.";
+-var L=[
+-M(1,"¿De qué color es Nube?",["Blanco","Negro","Marrón"],PA),
+-M(1,"Completa: pe__o (animal que ladra)",["rr","r"]),
+-M(1,"¿Qué oración está bien ordenada?",["Los niños están jugando en el parque","Parque el en jugando están niños los","Jugando los niños parque el en están"]),
+-X(1,"Escribe el plural de «lápiz»",["lápices"]),
+-M(1,"¿Cuál es el contrario de «alto»?",["Bajo","Ancho","Largo"]),
+-M(2,"¿Por qué se llama Nube el perro?",["Porque es blanco y suave","Porque le gusta el cielo","Porque es muy grande"],PA),
+-M(2,"Completa: ca__po",["m","n"]),
+-M(2,"¿Qué palabras son nombres propios en «Pedro vive en Sevilla con su gato»?",["Pedro y Sevilla","Sevilla y gato","Pedro y gato"]),
+-M(2,"¿Cuál es el femenino de «el profesor»?",["La profesora","La profesor","La profesoro"]),
+-M(2,"¿Qué orden alfabético es correcto?",["kiwi, manzana, pera, uva","manzana, kiwi, uva, pera","pera, kiwi, manzana, uva"]),
+-M(3,"¿Quién pone los huevos en la colmena?",["La reina","Las obreras","Los zánganos"],PB),
+-M(3,"Completa: via__e",["j","g"]),
+-M(3,"Elige la palabra bien escrita: «El ___ de mi tío es rápido»",["camión","camion","cámion"]),
+-M(3,"¿Cuál es el verbo en «Mi hermana canta una canción»?",["canta","hermana","canción"]),
+-M(3,"¿Qué palabra significa lo mismo que «contento»?",["Alegre","Triste","Cansado"])];
+-var PM="Mia is 8. She likes pizza and swimming. She has a brown dog called Max. Every Saturday, they play in the park.";
+-var EC=[
+-M(1,"What is it?",["dog","cat","fish","bird"],0,"🐶"),
+-M(1,"What color is this?",["red","blue","green","yellow"],0,"🔴"),
+-M(1,"How many apples?",["three","two","four","five"],0,"🍎🍎🍎"),
+-M(1,"Hello! What’s your name? — “___ name is Sam.”",["My","Me","I","Is"]),
+-M(1,"Which animal is a rabbit?",["🐰","🐶","🐭","🐱"],0,"🐰"),
+-M(2,"I ___ a girl.",["am","is","are","do"],0,"👧"),
+-M(2,"What day comes after Monday?",["Tuesday","Sunday","Friday","Wednesday"]),
+-M(2,"The cat is inside the box. The cat is ___ the box.",["in","on","under","next"],0,"🐱📦"),
+-M(2,"Can a fish fly?",["No, it can’t.","Yes, it can.","Yes, it is.","No, it isn’t."],0,"🐟"),
+-M(2,"Big is the opposite of ___.",["small","tall","long","old"],0,"🐘 🐭"),
+-M(3,"There ___ three books on the table.",["are","is","am","be"],0,"📚"),
+-M(3,"She ___ to school every day.",["goes","go","going","is go"]),
+-M(3,"Yesterday I ___ to the park.",["went","go","goes","going"]),
+-M(3,"My brother is ___ than me.",["taller","tall","tallest","more tall"]),
+-M(3,"What does Mia do on Saturdays?",["She plays in the park with Max.","She swims at school.","She eats pizza at home.","She sleeps all day."],PM)];
+-
+-var MN=[
+-X(1,"7 + 5 = ?",["12"]),
+-X(1,"¿Qué número va después del 39?",["40"]),
+-X(1,"15 − 6 = ?",["9"]),
+-M(1,"¿Cuál es el número mayor?",["48","39","45"]),
+-M(1,"¿Qué figura tiene 3 lados?",["Triángulo","Cuadrado","Círculo"]),
+-X(2,"46 + 28 = ?",["74"]),
+-X(2,"83 − 35 = ?",["48"]),
+-X(2,"4 × 5 = ?",["20"]),
+-M(2,"En el número 372, ¿qué valor tiene la cifra 7?",["70","7","700"]),
+-X(2,"5 niños tienen 3 caramelos cada uno. ¿Cuántos caramelos hay en total?",["15"]),
+-X(3,"6 × 7 = ?",["42"]),
+-X(3,"56 ÷ 8 = ?",["7"]),
+-X(3,"528 + 374 = ?",["902"]),
+-X(3,"¿Cuánto es 1/4 de 20?",["5"]),
+-X(3,"Un cuadrado tiene un lado de 5 cm. ¿Cuánto mide su perímetro (en cm)?",["20"])];
+-var GN=[
+-M(1,"Cantas sílabas ten a palabra «casa»?",["2","1","3"]),
+-M(1,"Cal destas palabras é un animal?",["gato","mesa","libro"]),
+-M(1,"Cal é o plural de «libro»?",["libros","libres","libroas"]),
+-M(1,"Cal é o contrario de «grande»?",["pequeno","alto","longo"]),
+-M(1,"Que oración está ben escrita?",["O sol quenta moito.","o sol quenta moito.","O sol quenta moito,"]),
+-M(2,"Cal é o feminino de «o neno»?",["a nena","a neno","o nena"]),
+-M(2,"Cal está ben escrita?",["árbore","arbore","arbóre"]),
+-M(2,"Cal é o verbo en «A nena canta unha canción»?",["canta","nena","canción"]),
+-M(2,"Cal é o plural de «flor»?",["flores","flors","floras"]),
+-M(2,"Que palabra significa o mesmo que «contento»?",["alegre","triste","canso"]),
+-M(3,"Cal é unha palabra aguda?",["café","cadeira","árbore"]),
+-M(3,"Cal é o suxeito en «Os nenos xogan no patio»?",["Os nenos","xogan","no patio"]),
+-M(3,"Completa: Onte eu ___ ao parque.",["fun","vou","irei"]),
+-M(3,"Cal é un texto narrativo?",["Un conto","Unha lista da compra","Un cartel"]),
+-M(3,"Cal é o plural de «limón»?",["limóns","limones","limónes"])];
+-var NN=[
+-M(1,"Cal destes é un ser vivo?",["Unha árbore","Unha pedra","Unha mesa"]),
+-M(1,"Cantos sentidos temos?",["5","3","7"]),
+-M(1,"Con que sentido saboreamos os alimentos?",["Co gusto (a lingua)","Coa vista","Co oído"]),
+-M(1,"Cal destes animais ten plumas?",["A galiña","O peixe","O can"]),
+-M(1,"Que estación vén despois do verán?",["O outono","A primavera","O inverno"]),
+-M(2,"Que parte da planta absorbe a auga do chan?",["A raíz","A folla","A flor"]),
+-M(2,"Cal destes animais é un peixe?",["O salmón","A formiga","A araña"]),
+-M(2,"Os animais que só comen plantas chámanse…",["herbívoros","carnívoros","omnívoros"]),
+-M(2,"En que estado está a auga do xeo?",["Sólido","Líquido","Gasoso"]),
+-M(2,"Que órgano bombea o sangue polo corpo?",["O corazón","Os pulmóns","O estómago"]),
+-M(3,"Que gas respiramos para vivir?",["Osíxeno","Dióxido de carbono","Nitróxeno"]),
+-M(3,"Que órgano usamos para respirar?",["Os pulmóns","O estómago","O corazón"]),
+-M(3,"Cal destes animais é un mamífero?",["O golfiño","O tiburón","A tartaruga"]),
+-M(3,"Cal destes órganos pertence ao aparato dixestivo?",["O estómago","Os pulmóns","O corazón"]),
+-M(3,"Que fan os músculos?",["Moven os ósos","Fabrican sangue","Filtran o aire"])];
+-var SN=[
+-M(1,"Cal destes é un medio de transporte?",["O autobús","A mesa","O libro"]),
+-M(1,"Cantos días ten unha semana?",["7","5","10"]),
+-M(1,"Que día vén despois do luns?",["O martes","O domingo","O mércores"]),
+-M(1,"Onde estudan os nenos e as nenas?",["Na escola","Na praia","No hospital"]),
+-M(1,"Quen coida da nosa saúde?",["O médico","O panadeiro","O bombeiro"]),
+-M(2,"Cantos meses ten un ano?",["12","10","11"]),
+-M(2,"Quen apaga os lumes?",["O bombeiro","O carteiro","O cociñeiro"]),
+-M(2,"Como se chama o lugar con moita xente, edificios altos e moitos servizos?",["Cidade","Aldea","Monte"]),
+-M(2,"Que é un río?",["Auga doce que corre cara ao mar","Un monte moi alto","Unha cidade grande"]),
+-M(2,"Cal é a capital de Galicia?",["Santiago de Compostela","A Coruña","Vigo"]),
+-M(3,"Cantas provincias ten Galicia?",["4","3","5"]),
+-M(3,"Cal destas é unha provincia galega?",["Ourense","Asturias","León"]),
+-M(3,"Que é o concello?",["O goberno do municipio","Un tipo de escola","Unha estrada"]),
+-M(3,"Cal destas actividades é do sector primario?",["A pesca","A fábrica de coches","O comercio"]),
+-M(3,"Cal é a lingua propia de Galicia, xunto co castelán, que tamén é oficial?",["O galego","O catalán","O euskera"])];
+-var B=[
+-["Valor de las cifras",[["1 UM = … U","1000"],["1 DM = … U","10000"],["3 DM = … U","30000"],["2 DM + 3 UM = … U","23000"],["4 DM + 6 UM = … U","46000"],["Valor en unidades de la cifra 8 de 3.876","800"],["Valor en unidades de la cifra 8 de 8.340","8000"],["Valor en unidades de la cifra 8 de 80.509","80000"]]],
+-["Escribir con cifras",[["Treinta y siete mil novecientos cuarenta y nueve","37949"],["Treinta y seis mil ochocientos veintiuno","36821"],["Tres mil ochocientos setenta y seis","3876"],["Cuarenta y cuatro mil doscientos siete","44207"],["Ochenta mil quinientos nueve","80509"]]],
+-["Descomposición",[["3.876 = 3.000 + 800 + 70 + …","6"],["25.805 = 20.000 + 5.000 + 800 + …","5"],["36.821 = 30.000 + 6.000 + 800 + 20 + …","1"],["44.207 = 40.000 + 4.000 + 200 + …","7"]]],
+-["Comparar",[["3.190 … 3.910 (elige < o >)","<",1],["30.919 … 31.909 (elige < o >)","<",1],["39.010 … 31.990 (elige < o >)",">",1],["46.325 … 46.532 (elige < o >)","<",1]]],
+-["Anterior y posterior",[["Anterior a 10.000","9999"],["Posterior a 29.999","30000"],["Anterior a 20.000","19999"],["Posterior a 59.999","60000"]]],
+-["Aproximaciones",[["46 a las decenas","50"],["74 a las decenas","70"],["85 a las decenas","90"],["429 a las centenas","400"],["856 a las centenas","900"],["672 a las decenas","670"],["3.678 a las centenas","3700"],["3.521 a los millares","4000"],["7.802 a los millares","8000"],["5.647 a los millares","6000"]]],
+-["Ordinales",[["Vigésimo segundo (con cifras)","22"],["Decimoctavo (con cifras)","18"],["Trigésimo quinto (con cifras)","35"],["Cuadragésimo sexto (con cifras)","46"],["12.º (con letras)","duodécimo"],["30.º (con letras)","trigésimo"],["21.º (con letras)","vigésimo primero"],["Vas 3 puestos por detrás del decimonoveno: ¿en qué lugar vas?","22"],["Vas 5 puestos después del vigésimo tercero: ¿en qué lugar vas?","28"],["Vas 2 puestos antes del trigésimo primero: ¿en qué lugar vas?","29"]]],
+-["Números romanos",[["VII","7"],["XVIII","18"],["IV","4"],["XL","40"],["XIV","14"],["CMXV","915"],["MMCXL","2140"],["Constitución, año MCMLXXVIII","1978"],["Descubrimiento de Urano, año MDCCLXXXI","1781"],["Unión Europea, año MCMXCIII","1993"],["95 en romanos","XCV"],["460 en romanos","CDLX"],["1.650 en romanos","MDCL"],["2.090 en romanos","MMXC"]]],
+-["Problemas",[["Luis tiene un trozo de cuerda de 4 m y 8 cm y otro de 3 m y 59 cm. ¿Cuántos centímetros tiene en total?","767"],["Sara compró 3 kg y 250 g de fresas, 2.170 g de peras y 1 kg de plátanos. ¿Cuántos gramos pesa la compra?","6420"],["A una función de magia asistieron 1.592 niños (entrada 7 €) y 678 adultos (entrada 9 €). ¿Cuántos euros se recaudaron?","17246"],["Un museo recibió 872 personas por la mañana y 768 por la tarde, en grupos de 8. ¿Cuántos grupos se hicieron?","205"],["María tiene 4.326 € y Luis tiene 2.000 € más que ella. ¿Cuánto dinero tiene Luis?","6326"],["De los 450 cuadros de una exposición se vendieron 300. ¿Cuántos no se vendieron?","150"],["La grada 1 de un estadio tiene 19.356 butacas ocupadas y 320 libres. ¿Cuántas butacas tiene en total?","19676"]]],
+-["Reto de pensamiento",[["El menor número de cinco cifras","10000"],["El mayor número de cinco cifras","99999"],["El mayor número par de cinco cifras","99998"],["El menor número capicúa de cinco cifras","10001"]]]];
+-function mateQ(){var r=[];B.forEach(function(b,gi){shuf(b[1]).slice(0,2).forEach(function(it){r.push(it[2]?M(gi,it[0],[it[1],it[1]=="<"?">":"<"]):X(gi,it[0],[it[1]]))})});return r}
+-var G1=[["Cal é un exemplo de comunicación verbal?",["Unha conversa","Un semáforo","Un aceno coa man"]],["Cal é un exemplo de comunicación non verbal?",["Un sorriso","Unha carta","Unha chamada de teléfono"]],["Un poema é un texto…",["lírico","narrativo","dramático"]],["Unha obra de teatro é un texto…",["dramático","lírico","narrativo"]],["Un conto é un texto…",["narrativo","lírico","dramático"]],["Para que serven os textos literarios?",["Para crear beleza e emocionar","Para dar instrucións de uso","Para anunciar un produto"]]].map(function(x){return M(1,x[0],x[1])});
+-var G2=[["Que é a sinalefa?",["Unir unha vogal final e unha inicial nunha sílaba métrica","Separar unha palabra en sílabas","Repetir un son ao final do verso"]],["Que expresión ten sinalefa?",["casa azul","casa vella","pedra grande"]],["Se o verso acaba en palabra aguda, que facemos?",["Sumamos unha sílaba","Restamos unha sílaba","Non facemos nada"]],["Cal é unha palabra aguda?",["café","cadeira","libro","mesa"]],["Cal é unha palabra grave (llana)?",["cadeira","canción","sofá","camiñar"]],["Se o verso acaba en palabra esdrúxula, que facemos?",["Restamos unha sílaba","Sumamos unha sílaba","Non facemos nada"]]].map(function(x){return M(1,x[0],x[1])});
+-var SS=[["Do you ___ basketball?",["play","go","do"]],["Do you ___ swimming?",["go","play","do"]],["Do you ___ yoga?",["do","play","go"]],["Do you ___ karate?",["do","play","go"]],["Do you ___ table tennis?",["play","go","do"]],["Do you ___ skateboarding?",["go","play","do"]],["Do you play football? (No)",["No, I don’t.","No, I do.","Yes, I don’t."]],["Do you do yoga? (Yes)",["Yes, I do.","Yes, I don’t.","No, I do."]],["Guau scores ten goals. He’s ___ football.",["good at","bad at"]],["Pipo breaks the window. He’s ___ football.",["bad at","good at"]],["Pipo sings terribly. He’s ___ singing.",["bad at","good at"]],["Which sentence is correct?",["I speak English.","I speak english.","i speak English."]],["Which sentence is correct?",["We play on Tuesday.","We play on tuesday.","we play on Tuesday."]],["Which sentence is correct?",["My name’s Pipo.","my name’s Pipo.","My name’s pipo."]],["Days and months start with…",["a capital letter","a small letter","a number"]],["Guau loses a game. He says…",["It’s just a game.","I’m the best!","I hate it!"]],["After the game, we…",["shake hands","run away","shout"]],["Everyone’s ___ at something.",["good","goods","well"]],["Which is correct?",["Do you go running?","Do you play running?","Do you do running?"]],["Which is correct?",["Do you do gymnastics?","Do you play gymnastics?","Do you go gymnastics?"]]];
+-var ORN=[{g:1,q:"Ordena as palabras para formar unha frase:",w:["As","persoas","somos","seres","vivos"],t:["As persoas somos seres vivos"]},{g:2,q:"Ordena as palabras para formar unha frase:",w:["A","dieta","saudable","inclúe","froitas","e","verduras"],t:["A dieta saudable inclúe froitas e verduras"]},{g:3,q:"Ordena as palabras para formar unha frase:",w:["As","máquinas","axúdannos","a","facer","tarefas"],t:["As máquinas axúdannos a facer tarefas"]}];
+-var ORS=[{g:1,q:"Ordena as palabras para formar unha frase:",w:["A","Terra","xira","ao","redor","do","Sol"],t:["A Terra xira ao redor do Sol"]},{g:2,q:"Ordena as palabras para formar unha frase:",w:["En","Galicia","chove","moito"],t:["En Galicia chove moito"]},{g:3,q:"Ordena as palabras para formar unha frase:",w:["Os","romanos","construíron","moitas","estradas"],t:["Os romanos construíron moitas estradas"]}];
+-var NL=["Inferior a 1.º de Primaria","1.º de Primaria","2.º de Primaria","3.º de Primaria o más"],SL=["Inferior a 1.º","1.º","2.º","3.º o más"];
+-function lvc(g){var v=0;for(var c=1;c<=3;c++){if(g[c]&&g[c][0]>=4)v=c;else break}return NL[v]}
+-
+-var T={
+-lenn:{s:"len",n:"Prueba de nivel de Lengua",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return L},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-matn:{s:"mat",n:"Prueba de nivel de Matemáticas",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return MN},hint:"Escribe solo el número.",gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-galn:{s:"gal",n:"Proba de nivel de Lingua galega",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return GN},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-natn:{s:"nat",n:"Proba de nivel de Naturais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return NN.slice(0,12).concat(ORN)},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-socn:{s:"soc",n:"Proba de nivel de Sociais",d:"15 preguntas · de 1.º a 3.º · uns 10 min",b:function(){return SN.slice(0,12).concat(ORS)},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-ingn:{s:"ing",n:"English Check · prueba de nivel",d:"15 preguntas · de 1.º a 3.º · unos 10 min",b:function(){return EC},gn:{1:"1.º",2:"2.º",3:"3.º"},nv:1,lv:lvc},
+-ingu:{s:"ing",n:"Unit 1 · Super Sports · examen final",d:"10 preguntas al azar",b:function(){return shuf(SS).slice(0,10).map(function(x){return M(1,x[0],x[1])})}},
+-mat1:{s:"mat",n:"Tema 1 · Números de hasta cinco cifras",d:"20 ejercicios al azar del tema",b:mateQ,hint:"Escribe la respuesta, con o sin puntos.",gn:B.map(function(b){return b[0]})},
+-gal1:{s:"gal",n:"Tema 1 · Comunicación e textos literarios",d:"6 preguntas",b:function(){return G1}},
+-gal2:{s:"gal",n:"Tema 2 · Versos e palabras agudas e graves",d:"6 preguntas",b:function(){return G2}}};
+-
+-/* cuestionarios de los temas 3 a 12 de Lengua */
+-var LQ={"3":[["¿Qué es un prefijo?",["Una partícula que se coloca antes de la palabra","Una partícula al final de la palabra","Una palabra de dos sílabas"]],["«Rehacer» significa...",["hacer otra vez","hacer antes","hacer contra"]],["¿Qué prefijo significa «antes»?",["pre-","anti-","re-"]],["«Anticongelante» significa...",["contra la congelación","congelar otra vez","congelar mucho"]],["«Bicolor» tiene...",["dos colores","tres colores","ningún color"]],["¿Qué prefijo significa «contra»?",["anti-","co-","super-"]],["En una palabra llana, la sílaba tónica es...",["la penúltima","la última","la antepenúltima"]],["¿Por qué «árbol» lleva tilde?",["Es llana y no acaba en n, s ni vocal","Es aguda y acaba en vocal","Es esdrújula"]],["¿Cuál es llana sin tilde?",["examen","lápiz","azúcar"]],["¿Cómo se escribe bien?",["móvil","movil","mobil"]],["¿Cómo se escribe bien?",["azúcar","azucar","asúcar"]],["¿Cómo se escribe bien?",["césped","cesped","cézped"]],["¿Qué demostrativo señala lo que está cerca de quien habla?",["este","ese","aquel"]],["«Aquella» señala algo...",["lejos de quien habla y de quien escucha","muy cerca de quien habla","a distancia media"]],["El plural femenino de «ese» es...",["esas","esos","eses"]],["___ casas que se ven al fondo de la calle.",["Aquellas","Estas","Esos"]],["En un cuento, ¿quién cuenta la historia?",["El narrador","El personaje","El autor del libro de texto"]],["La parte del cuento donde aparece el problema es...",["el nudo","el planteamiento","el desenlace"]],["El desenlace es...",["el final de la historia","el principio","el título"]],["Un buen anuncio de tablón debe incluir...",["qué se ofrece y cómo contactar","solo un dibujo","una receta de cocina"]],["¿Cuál es una obra narrativa?",["Un cuento","Un poema","Una lista de la compra"]]],"4":[["Los prefijos in-, im-, i-, des- y a- expresan...",["negación o lo contrario","lugar","repetición"]],["Lo contrario de «posible» es...",["imposible","inposible","desposible"]],["Delante de p y b se usa el prefijo...",["im-","in-","i-"]],["Lo contrario de «legal» es...",["ilegal","inlegal","deslegal"]],["Lo contrario de «conocido» es...",["desconocido","inconocido","aconocido"]],["Lo contrario de «normal» es...",["anormal","desnormal","imnormal"]],["En una palabra esdrújula la sílaba tónica es...",["la antepenúltima","la penúltima","la última"]],["Las palabras esdrújulas...",["siempre llevan tilde","nunca llevan tilde","llevan tilde si acaban en vocal"]],["¿Cuál es esdrújula?",["pájaro","camino","canción"]],["¿Cuál es esdrújula?",["teléfono","mesa","reloj"]],["¿Cómo se escribe bien?",["máquina","maquina","maquína"]],["¿Cómo se escribe bien?",["plátano","platano","platáno"]],["El posesivo de «yo» es...",["mi","tu","su"]],["«Vuestro» corresponde a...",["vosotros","nosotros","ellos"]],["El plural de «mi» es...",["mis","mies","nuestros"]],["Nosotros tenemos ___ casa.",["nuestra","vuestra","mis"]],["Un enlace es...",["una palabra o imagen que lleva a otra página","un tipo de letra","un dibujo sin función"]],["El buscador de una web sirve para...",["encontrar información","cambiar el color","borrar la página"]],["Ante un enlace sospechoso hay que...",["no pulsarlo y avisar a un adulto","pulsar rápido","compartirlo con todos"]],["Una entrada de blog suele llevar...",["título y fecha","solo imágenes","un menú de comidas"]]],"5":[["El prefijo sub- significa...",["debajo","entre","fuera de"]],["El prefijo inter- significa...",["entre","a través de","delante"]],["El prefijo trans- significa...",["a través de","debajo","fuera de"]],["El prefijo extra- significa...",["fuera de","debajo","entre"]],["«Submarino» significa...",["debajo del mar","entre mares","fuera del mar"]],["«Extraescolar» significa...",["fuera de la escuela","debajo de la escuela","entre escuelas"]],["Los adjetivos acabados en -ivo se escriben con...",["v","b","g"]],["¿Cómo se escribe bien?",["nuevo","nuebo","nuebó"]],["¿Cómo se escribe bien?",["breve","brebe","vrebe"]],["¿Cómo se escribe bien?",["activo","actibo","agtivo"]],["¿Cómo se escribe bien?",["octavo","octabo","ocstavo"]],["¿Cuál es un numeral cardinal?",["tres","tercero","algunos"]],["¿Cuál es un numeral ordinal?",["quinto","cinco","varios"]],["¿Cuál es un indefinido?",["varios","cuatro","sexto"]],["«Ningún» es un...",["indefinido","numeral cardinal","numeral ordinal"]],["Un verso es...",["cada línea de un poema","un grupo de poemas","un título"]],["Una estrofa es...",["un grupo de versos","una sola palabra","un autor"]],["En la rima consonante coinciden...",["vocales y consonantes","solo las vocales","solo las consonantes"]],["En la rima asonante coinciden...",["solo las vocales","vocales y consonantes","ninguna letra"]],["«Luna – cuna» es rima...",["consonante","asonante","no hay rima"]],["Una solicitud sirve para...",["pedir algo","contar un chiste","anunciar un producto"]]],"6":[["Un sufijo se coloca...",["al final de la palabra","al principio de la palabra","en medio de la frase"]],["El sufijo -ito indica...",["pequeño","golpe","tienda"]],["«Frutería» es el lugar donde se vende...",["fruta","pan","libros"]],["El «zapatero»...",["hace o arregla zapatos","vende fruta","conduce un tren"]],["«Balonazo» significa...",["golpe con un balón","balón pequeño","tienda de balones"]],["El «pescador» es...",["el que pesca","el que pinta","el que corre"]],["¿Cómo se escribe bien?",["coger","cojer","coguer"]],["¿Cómo se escribe bien?",["elegir","elejir","eleguir"]],["¿Cómo se escribe bien?",["proteger","protejer","protejir"]],["Yo (recoger) →",["recojo","recogo","recoxo"]],["¿Qué verbo es excepción y se escribe con j?",["tejer","coger","elegir"]],["El verbo expresa...",["acciones, estados o fenómenos","solo objetos","solo cualidades"]],["El infinitivo termina en...",["-ar, -er o -ir","-ado o -ido","-ito o -ita"]],["«Cantar» es de la conjugación...",["1.ª","2.ª","3.ª"]],["«Comer» es de la conjugación...",["2.ª","1.ª","3.ª"]],["«Vivir» es de la conjugación...",["3.ª","1.ª","2.ª"]],["En «Mi hermana lee un cuento», el verbo es...",["lee","hermana","cuento"]],["Un anuncio publicitario quiere...",["convencer","enseñar a multiplicar","contar una leyenda"]],["Un eslogan es...",["una frase corta y pegadiza","un poema largo","una noticia"]],["«Apaga la tele y juega» es un eslogan que...",["da una orden","usa rima","hace una pregunta"]],["Una viñeta es...",["cada cuadro de un cómic","la voz del narrador","un tipo de rima"]],["Los bocadillos sirven para...",["escribir lo que dicen los personajes","dibujar el fondo","poner el título"]]],"7":[["Los sufijos -dad, -ura, -eza y -miento forman...",["sustantivos","adjetivos","verbos"]],["«Felicidad» se forma con el sufijo...",["-dad","-ura","-eza"]],["«Altura» viene de...",["alto","altar","alzar"]],["«Tristeza» se forma con...",["-eza","-dad","-miento"]],["«Movimiento» viene del verbo...",["mover","mojar","morir"]],["¿Cómo se escribe bien?",["escribir","escrivir","escribír"]],["¿Cómo se escribe bien?",["recibir","recivir","resibir"]],["¿Qué verbo en -ir se escribe con v?",["vivir","subir","recibir"]],["¿Cómo se escribe bien?",["hervir","herbir","ervir"]],["El pretérito imperfecto de cantar es...",["cantaba","cantava","cantaua"]],["¿Cómo se escribe bien?",["beber","bever","vever"]],["«Cantamos» está en...",["1.ª persona del plural","1.ª del singular","2.ª del plural"]],["«Tú cantas» está en...",["2.ª persona del singular","1.ª del singular","3.ª del plural"]],["«Ellos» corresponde a la...",["3.ª persona del plural","2.ª del singular","1.ª del plural"]],["Un verbo en singular se refiere a...",["una sola persona o cosa","varias personas","una acción pasada"]],["La sinalefa une...",["la vocal final de una palabra con la inicial de la siguiente","dos versos","dos estrofas"]],["Un verso de arte menor tiene...",["hasta 8 sílabas","más de 8 sílabas","solo 2 sílabas"]],["El titular de una noticia es...",["su título","su final","una opinión"]],["La entradilla de una noticia responde a...",["qué, quién, cuándo y dónde","tu opinión","un chiste"]],["Una noticia debe contar...",["hechos reales","historias inventadas","solo opiniones"]]],"8":[["Los sufijos -oso, -ble, -al, -ico y -ero forman...",["adjetivos","sustantivos","verbos"]],["«Peligroso» viene de...",["peligro","pelear","peligrar"]],["«Ruidoso» se forma con...",["-oso","-ble","-al"]],["«Lavable» se forma con...",["-ble","-oso","-ero"]],["«Musical» se forma con...",["-al","-ico","-ero"]],["«Callejero» viene de...",["calle","callar","callo"]],["El pasado de «leer» (él) es...",["leyó","lió","lloyó"]],["El pasado de «oír» (él) es...",["oyó","oió","ollo"]],["El pasado de «caer» (él) es...",["cayó","caió","calló"]],["El pasado de «construir» (él) es...",["construyó","construió","construllo"]],["«Ayer» indica tiempo...",["pasado","presente","futuro"]],["«Mañana» indica tiempo...",["futuro","pasado","presente"]],["«Ahora» indica tiempo...",["presente","pasado","futuro"]],["«Cantaré» está en...",["futuro","pasado","presente"]],["«Cantó» está en...",["pasado","futuro","presente"]],["Los tiempos verbales básicos son...",["pasado, presente y futuro","alto, medio y bajo","singular, plural y dual"]],["Un hecho es...",["algo que se puede comprobar","lo que alguien siente","una exageración"]],["«Los parques son lo mejor del mundo» es...",["una opinión","un hecho","una pregunta"]],["En un texto argumentativo, los argumentos sirven para...",["defender la idea principal","cambiar de tema","contar un chiste"]],["La conclusión de un texto argumentativo...",["cierra y resume la idea","presenta el tema","cuenta una anécdota"]]],"9":[["Una palabra compuesta...",["está formada por dos o más palabras","no se puede dividir","tiene siempre un prefijo"]],["¿Cuál es compuesta?",["rascacielos","mesa","sol"]],["«Abrelatas» está formada por...",["abre + latas","abrir + las","abre + lata + s"]],["«Girasol» = ...",["gira + sol","giro + sol","gira + soles"]],["¿Cuál es una palabra simple?",["libro","paraguas","cumpleaños"]],["¿Cómo se escribe bien?",["hojear","hogear","ojear"]],["¿Cómo se escribe bien?",["cojear","cogear","cojéar"]],["Yo (traer) en pasado →",["traje","trage","trajé"]],["Yo (decir) en pasado →",["dije","dige","dixe"]],["Yo (conducir) en pasado →",["conduje","condugí","condusí"]],["Ellos (decir) en pasado →",["dijeron","dijieron","digeron"]],["El adverbio es...",["invariable","tiene plural","tiene femenino"]],["«Aquí» es un adverbio de...",["lugar","tiempo","modo"]],["«Ayer» es un adverbio de...",["tiempo","lugar","cantidad"]],["«Despacio» es un adverbio de...",["modo","cantidad","lugar"]],["«Muy» es un adverbio de...",["cantidad","modo","tiempo"]],["Un adverbio puede acompañar a...",["un verbo, un adjetivo u otro adverbio","solo a un nombre","solo a una conjunción"]],["Las acotaciones son...",["indicaciones para actores y escenario","lo que dicen los personajes","el título"]],["Un texto teatral se divide en...",["actos y escenas","capítulos y versos","estrofas"]],["Una leyenda cuenta...",["hechos fantásticos unidos a un lugar","las noticias del día","una receta"]]],"10":[["Las palabras homónimas...",["se escriben o suenan igual pero significan cosas distintas","significan lo mismo","son contrarias"]],["«Vela» puede ser...",["una barra de cera o la tela de un barco","solo una tela","solo un verbo"]],["«Banco» puede significar...",["asiento o entidad de dinero","solo un asiento","solo un pez"]],["«Sierra» puede ser...",["herramienta o cadena de montañas","solo montaña","solo un animal"]],["«Llama» puede ser...",["animal, fuego o una forma del verbo llamar","solo un animal","solo un número"]],["¿Cómo se escribe bien?",["estuve","estube","estuvé"]],["¿Cómo se escribe bien?",["anduve","andube","anduvé"]],["¿Cómo se escribe bien?",["tuve","tube","tuvé"]],["El verbo «ir» (yo, presente) es...",["voy","boy","voi"]],["¿Cómo se escribe bien?",["volver","bolver","volber"]],["¿Cómo se escribe bien?",["observar","obserbar","obzervar"]],["¿Qué verbo se escribe con b?",["beber","volver","servir"]],["¿Cuál es una preposición?",["con","y","¡ay!"]],["¿Cuál es una conjunción?",["pero","sobre","¡uf!"]],["¿Cuál es una interjección?",["¡vaya!","entre","porque"]],["Una interjección sirve para...",["expresar emociones","unir palabras","indicar lugar"]],["Una conjunción sirve para...",["unir palabras u oraciones","expresar emociones","señalar cosas"]],["Una reseña...",["da una opinión razonada sobre una obra","cuenta el final entero","es una receta"]],["Un buen texto...",["cita sus fuentes y está bien escrito","tiene muchas faltas","no se entiende"]],["Deportividad es...",["respetar a los rivales y las normas","ganar a toda costa","protestar al árbitro"]]],"11":[["Una sigla se forma con...",["las letras iniciales de varias palabras","las últimas letras","solo las vocales"]],["«ONU» significa...",["Organización de las Naciones Unidas","Oficina Nacional Unida","Organismo Nacional Universal"]],["«DNI» es...",["Documento Nacional de Identidad","Dirección Nacional de Internet","Documento Normal Internacional"]],["Las siglas se escriben...",["en mayúsculas y sin puntos","en minúsculas","con puntos y espacios"]],["El plural de «ONG» es...",["las ONG","las ONGs","las ONGes"]],["El punto y coma indica...",["una pausa mayor que la coma y menor que el punto","el final del texto","una pregunta"]],["Después de punto y coma se escribe...",["minúscula","mayúscula siempre","otro punto"]],["El punto y coma sirve para...",["separar partes largas de una enumeración","empezar una pregunta","abreviar palabras"]],["Una oración es...",["un grupo de palabras con sentido completo","una sola sílaba","un poema"]],["«¿Vienes conmigo?» es...",["interrogativa","exclamativa","enunciativa"]],["«¡Qué bonito!» es...",["exclamativa","interrogativa","dubitativa"]],["«Cierra la puerta» es...",["exhortativa","enunciativa","dubitativa"]],["«Quizá venga» es...",["dubitativa","desiderativa","exhortativa"]],["«Ojalá llueva» es...",["desiderativa","dubitativa","exclamativa"]],["«Ojos como estrellas» es...",["una comparación","una metáfora","una personificación"]],["«El viento canta» es...",["una personificación","una comparación","una hipérbole"]],["«Me muero de sueño» es...",["una hipérbole","una metáfora","una comparación"]],["La metáfora...",["identifica una cosa con otra sin «como»","siempre usa «como»","exagera"]],["Una ficha sirve para...",["resumir datos de forma ordenada","contar un chiste","copiar un poema"]],["El «Quijote» es una obra de...",["Cervantes","Bécquer","Lorca"]]],"12":[["Un refrán es...",["una frase popular con un consejo","una noticia","un cuento largo"]],["«Más vale tarde que nunca» aconseja...",["hacer las cosas aunque sea tarde","no hacer nada","correr siempre"]],["«Al mal tiempo, buena cara» significa...",["afrontar las dificultades con ánimo","que siempre llueve","sonreír al cielo"]],["«A quien madruga, Dios le ayuda» habla de...",["el esfuerzo y empezar pronto","dormir mucho","el tiempo que hace"]],["Al final de línea las palabras se dividen...",["por sílabas","por letras sueltas","al azar"]],["¿Se puede dividir «a-gua»?",["No, quedaría una vocal sola","Sí","Solo en poemas"]],["«Carro» se divide...",["ca-rro","car-ro","carr-o"]],["«Ciudad» se divide...",["ciu-dad","ci-udad","ciud-ad"]],["«Lluvia» se divide...",["llu-via","l-luvia","lluvi-a"]],["El sujeto es...",["de quien se dice algo","lo que se dice del sujeto","el verbo"]],["El predicado es...",["lo que se dice del sujeto","de quien se habla","solo un adjetivo"]],["El núcleo del predicado es...",["el verbo","el sujeto","el adverbio"]],["En «Mi hermana canta», el sujeto es...",["Mi hermana","canta","Mi"]],["En «Los pájaros vuelan alto», el predicado es...",["vuelan alto","Los pájaros","Los"]],["Una noticia falsa es...",["información inventada o engañosa","siempre un chiste","un refrán"]],["Una señal de noticia fiable es...",["citar sus fuentes","pedir que se comparta ya","no tener autor"]],["Antes de compartir una noticia hay que...",["comprobar la fuente","compartirla rápido","no leerla"]],["Un titular escandaloso debe hacernos...",["dudar y comprobar","compartirlo","creerlo siempre"]],["La igualdad significa...",["que todas las personas tienen los mismos derechos","que todos somos iguales en todo","que unos mandan"]],["Un buen cartel de igualdad tiene...",["mensaje claro, eslogan e imagen","mucho texto pequeño","ninguna idea"]]]};
+-var OR={"3":[["Aquellas","casas","son","muy","altas"],["Estos","prefijos","sirven","para","formar","palabras"]],"4":[["Nosotros","tenemos","nuestra","casa","en","el","campo"],["Lo","contrario","de","posible","es","imposible"]],"5":[["El","submarino","viaja","debajo","del","mar"],["Los","numerales","cardinales","indican","cantidad"]],"6":[["El","zapatero","arregla","los","zapatos"],["Mi","hermana","lee","un","cuento"]],"7":[["La","felicidad","es","un","sentimiento"],["Ellos","cantaron","en","la","fiesta"]],"8":[["El","pasado","de","leer","es","leyó"],["Ayer","llovió","mucho","en","la","ciudad"]],"9":[["El","girasol","sigue","al","sol"],["Mañana","iremos","al","parque","con","Max"]],"10":[["La","vela","del","barco","es","blanca"],["Juan","come","una","manzana","roja"]],"11":[["Una","oración","tiene","sentido","completo"],["Cierra","la","puerta","con","cuidado"]],"12":[["El","sujeto","es","mi","hermana"],["Más","vale","tarde","que","nunca"]]};
+-function lq(n){return function(){var ex=(OR[n]||[]).map(function(w){return {g:1,q:"Ordena las palabras para formar una frase:",w:w,t:[w.join(" ")]}});var b=shuf(LQ[n]).slice(0,10-ex.length).map(function(x){return M(1,x[0],x[1])});return shuf(b.concat(ex))}}
+-for(var n=3;n<=12;n++)T["lt"+n]={s:"len",n:"Tema "+n+" · Cuestionario",d:"10 preguntas al azar de "+LQ[n].length,b:lq(n)};
+-
+-/* ---------- ALMACENAMIENTO (solo este navegador) ---------- */
+-var db=null,mem=false,armed=-1,run=null,V={v:"home"};
+-function fresh(){return {c:0,u:[{n:"Alumno 1",h:[]},{n:"Alumno 2",h:[]}]}}
+-function load(){try{var r=localStorage.getItem(K);if(r)db=JSON.parse(r);localStorage.setItem(K+":t","1");localStorage.removeItem(K+":t")}catch(e){mem=true}if(!db||!db.u||db.u.length!=2)db=fresh()}
+-function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){mem=true}}
+-
+-/* ---------- CÁLCULOS ---------- */
+-var pc=function(x){return Math.round(x.s/x.m*100)},avg=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};
+-function sh(id){return db.u[db.c].h.filter(function(x){return T[x.t].s===id})}
+-function dom(p){return p==null?["Sin datos","n"]:p>=90?["Destacado","a"]:p>=70?["Adecuado","b"]:p>=50?["En progreso","c"]:["A reforzar","d"]}
+-var nvh=function(id){return sh(id).filter(function(x){return T[x.t].nv})},lix=function(x){var i=NL.indexOf(x.lb);return i>=0?i:(x.lb=="Inicial"?0:x.lb=="4.º de Primaria o más"?3:0)};
+-function nivel(id){var h=nvh(id);if(!h.length)return ["Sin nivel","n"];var i=lix(h[h.length-1]);return [SL[i],["d","c","b","a"][i]]}
+-function curso(id){var h=nvh(id);return h.length?NL[lix(h[h.length-1])]:null}
+-function trend(id){var h=nvh(id);if(h.length<2)return "";var d=lix(h[h.length-1])-lix(h[h.length-2]);return d>0?"↑ Sube de nivel":d<0?"↓ Baja de nivel":"→ Mismo nivel"}
+-function nvcard(id,nv,cs,h){var n=nvh(id),k=Object.keys(T).filter(function(k){return T[k].s===id&&T[k].nv})[0],tr=trend(id);return '<div class="card"><span class="pill '+nv[1]+'">'+nv[0]+'</span> '+(tr?'<span class="mu">'+tr+'</span>':'')+(cs?'<div class="lvl">'+E(cs)+'</div><div class="mu">Según la última prueba de nivel ('+fd(n[n.length-1].d)+')</div>':'<p class="mu">El nivel se calcula solo con la prueba de nivel, que aún no se ha hecho.</p>')+(n.length>1?'<p class="mu"><b>Evolución:</b> '+n.map(function(x){return fd(x.d)+' · '+SL[lix(x)]}).join(' → ')+'</p>':'')+(k?'<p><button class="btn" data-a="start" data-id="'+k+'">'+(n.length?'Repetir prueba de nivel':'Hacer prueba de nivel')+'</button></p>':'')+'<p class="mu">Notas de todas las pruebas</p>'+plot(h,320,130,true)+'</div>'}
+-function fd(t){return new Date(t).toLocaleDateString("es-ES",{day:"2-digit",month:"2-digit",year:"2-digit"})}
+-function plot(h,W,H,big){
+-  if(!h.length)return '<p class="mu">Aún no hay resultados.</p>';
+-  var p=h.map(pc),px=10,py=10;
+-  var xs=function(i){return p.length==1?W/2:px+i*(W-2*px)/(p.length-1)},ys=function(v){return H-py-v/100*(H-2*py)};
+-  var g=big?[50,70,90].map(function(v){return '<line x1="0" x2="'+W+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="var(--bd)" stroke-dasharray="3 3"/><text x="'+(W-2)+'" y="'+(ys(v)-3)+'" text-anchor="end" font-size="10" fill="var(--mu)">'+v+'%</text>'}).join(""):"";
+-  var pts=p.map(function(v,i){return xs(i)+","+ys(v)}).join(" ");
+-  return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="Evolución de las notas">'+g+'<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="'+pts+'"/>'+p.map(function(v,i){return '<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="'+(big?4:3)+'" fill="var(--ac)"/>'}).join("")+'</svg>';
+-}
+-
+-/* ---------- VISTAS ---------- */
+-var app=$("#app");
+-function render(){window.scrollTo(0,0);V.v=="home"?home():V.v=="sub"?sub(V.id):0}
+-function home(){
+-  var u=db.u;
+-  app.innerHTML=(mem?'<p class="warn">Este navegador no permite guardar datos: las notas se perderán al cerrar la página.</p>':"")+
+-  '<h1>🎒 Seguimiento de primaria</h1><div class="users" role="group" aria-label="Alumno">'+
+-  u.map(function(x,i){return '<button class="chip'+(i==db.c?" on":"")+'" data-a="user" data-i="'+i+'">'+(i?"🟠":"🟣")+" "+E(x.n)+"</button>"}).join("")+"</div>"+
+-  '<div class="grid">'+S.map(function(s){
+-    var h=sh(s.id),nv=nivel(s.id),cs=curso(s.id),l=h[h.length-1];
+-    return '<button class="card sc" data-a="sub" data-id="'+s.id+'"><div class="top"><b>'+s.e+" "+E(s.n)+'</b><span class="pill '+nv[1]+'">'+nv[0]+"</span></div>"+
+-    (h.length?'<div class="mu">Última: '+pc(l)+"% · "+h.length+" prueba"+(h.length>1?"s":"")+" "+trend(s.id)+"</div>"+(cs?'<div class="mu">Curso estimado: <b>'+E(cs)+"</b></div>":"")+plot(h,200,44,false):'<div class="mu">'+(T_has(s.id)?"Aún sin pruebas hechas":"Sin pruebas todavía · pendiente")+"</div>")+"</button>"}).join("")+"</div>"+
+-  "<h2>Pendiente de preparar</h2>"+S.map(function(s){return '<div class="card"><b>'+s.e+" "+E(s.n)+"</b><ul>"+s.p.map(function(x){return "<li>"+E(x)+"</li>"}).join("")+"</ul></div>"}).join("")+
+-  "<h2>Ajustes</h2><div class=\"card\"><p class=\"mu\">Los datos se guardan solo en este navegador (almacenamiento local). No se envía nada a ningún sitio.</p>"+
+-  u.map(function(x,i){return '<div class="hs"><input type="text" maxlength="20" value="'+E(x.n)+'" data-a="name" data-i="'+i+'" aria-label="Nombre del alumno '+(i+1)+'" style="max-width:220px"><button class="btn alt" data-a="del" data-i="'+i+'">'+(armed==i?"¿Seguro? Pulsa otra vez":"Borrar sus notas")+"</button></div>"}).join("")+"</div>";
+-}
+-function T_has(id){return Object.keys(T).some(function(k){return T[k].s===id})}
+-function sub(id){
+-  var s=S.find(function(x){return x.id==id}),h=sh(id),nv=nivel(id),cs=curso(id);
+-  var tests=Object.keys(T).filter(function(k){return T[k].s===id}).sort(function(a,b){return (T[b].nv?1:0)-(T[a].nv?1:0)});
+-  app.innerHTML='<p><button class="btn alt" data-a="home">← Inicio</button> <span class="mu">'+E(db.u[db.c].n)+"</span></p><h1>"+s.e+" "+E(s.n)+"</h1>"+
+-  nvcard(id,nv,cs,h)+
+-  tema(id)+"<h2>Pruebas</h2>"+(tests.length?tests.map(function(k){var t=T[k],hh=h.filter(function(x){return x.t==k}),l=hh[hh.length-1];return '<div class="card"><div class="hs" style="border:0"><div><b>'+E(t.n)+'</b><div class="mu">'+E(t.d)+(l?" · última: "+pc(l)+"% ("+fd(l.d)+")":"")+'</div></div><button class="btn" data-a="start" data-id="'+k+'">Hacer prueba</button></div></div>'}).join(""):'<p class="mu">Todavía no hay pruebas en esta asignatura (pendiente).</p>')+
+-  "<h2>Historial</h2>"+(h.length?'<div class="card" style="overflow-x:auto"><table><tr><th>Fecha</th><th>Prueba</th><th>Nota</th><th>Nivel</th></tr>'+h.slice().reverse().slice(0,20).map(function(x){return "<tr><td>"+fd(x.d)+"</td><td>"+E(T[x.t].n)+"</td><td>"+x.s+"/"+x.m+" ("+pc(x)+"%)</td><td>"+E(x.lb||"")+"</td></tr>"}).join("")+"</table></div>":'<p class="mu">Sin resultados guardados.</p>')+
+-  "<h2>Material de estudio</h2>"+(s.l.length?'<div class="card"><ul>'+s.l.map(function(x){return '<li><a href="'+ml(x[1])+'" target="_blank" rel="noopener noreferrer">'+E(x[0])+"</a></li>"}).join("")+'</ul><p class="mu">Se abren en otra pestaña. Las notas de esas páginas no se guardan aquí: haz las pruebas desde este panel.</p></div>':'<p class="mu">Sin material todavía (pendiente).</p>')+
+-  "<h2>Pendiente</h2><div class=\"card\"><ul>"+s.p.map(function(x){return "<li>"+E(x)+"</li>"}).join("")+"</ul></div>";
+-}
+-
+-/* ---------- EJECUCIÓN DE PRUEBAS ---------- */
+-function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+-function startTest(id){
+-  var qs=T[id].b().map(function(q){var c=Object.assign({},q);if(c.o&&c.q.indexOf("___")>=0){c.t=[c.o[0]];delete c.o}
+-    if(c.o)c.ord=shuf(c.o.map(function(_,k){return k}));if(c.w)c.wo=shuf(c.w.map(function(_,k){return k}));return c});
+-  run={id:id,qs:qs,i:0,a:[],sel:null,ws:[]};ask();
+-}
+-function ordUI(q){return '<div class="bank">'+q.wo.map(function(k){return '<button class="opt" data-a="w" data-k="'+k+'">'+E(q.w[k])+'</button>'}).join("")+'</div><p><button class="btn alt" data-a="wu">Borrar última</button></p><input type="text" id="tx" readonly aria-label="Tu frase" placeholder="Toca las palabras en orden">'}
+-function wsync(){var t=document.getElementById("tx");t.value=run.ws.map(function(b){return b.textContent}).join(" ");$("#nx").disabled=!t.value}
+-function ask(){
+-  window.scrollTo(0,0);
+-  var r=run,q=r.qs[r.i],t=T[r.id],last=r.i==r.qs.length-1;r.sel=null;r.ws=[];
+-  app.innerHTML='<p class="mu">'+E(t.n)+" · pregunta "+(r.i+1)+" de "+r.qs.length+'</p><div class="pg"><i style="width:'+(r.i/r.qs.length*100)+'%"></i></div><div class="card">'+
+-  (q.p?'<div class="pas">'+E(q.p)+"</div>":"")+(q.b?'<div class="big" aria-hidden="true">'+E(q.b)+"</div>":"")+"<h2 style=\"margin-top:0\">"+E(q.q)+"</h2>"+
+-  (q.s?'<p><button class="btn alt" data-a="say">🔊 Escuchar</button></p>':"")+
+-  (q.w?ordUI(q):q.o?q.ord.map(function(k){return '<button class="opt" aria-pressed="false" data-a="opt" data-k="'+k+'">'+E(q.o[k])+"</button>"}).join(""):'<input type="text" id="tx" autocomplete="off" autocapitalize="off" aria-label="Tu respuesta" placeholder="Escribe aquí…">'+(t.hint?'<p class="mu">'+E(t.hint)+"</p>":""))+
+-  '<p style="text-align:right;margin-top:14px"><button class="btn" id="nx" data-a="next" disabled>'+(last?"Terminar":"Siguiente")+"</button></p></div>"+
+-  '<p><button class="btn alt" data-a="sub" data-id="'+t.s+'">Abandonar prueba</button></p>';
+-  if(q.s)setTimeout(function(){speak(q.s)},300);
+-  if(!q.o)$("#tx").focus();
+-}
+-function okq(q,a){if(a==null||a==="")return false;return q.o?a===0:q.t.map(norm).indexOf(norm(a))>=0}
+-function finish(){
+-  var r=run,t=T[r.id],g={},sc=0;
+-  r.qs.forEach(function(q,i){var k=okq(q,r.a[i]);if(k)sc++;g[q.g]=g[q.g]||[0,0];g[q.g][1]++;if(k)g[q.g][0]++});
+-  var lb=t.lv?t.lv(g):null,m=r.qs.length;
+-  db.u[db.c].h.push({t:r.id,d:Date.now(),s:sc,m:m,lb:lb});save();
+-  var p=Math.round(sc/m*100),rev=r.qs.map(function(q,i){return okq(q,r.a[i])?"":'<div class="rev"><b style="color:var(--d)">✗</b> '+E(q.q)+'<br><span class="mu">Respuesta correcta: '+E(q.o?q.o[0]:q.t[q.t.length-1])+"</span></div>"}).join("");
+-  var bars=t.gn?Object.keys(g).map(function(k){return '<div class="row"><b>'+E(t.gn[k])+'</b><div class="bar"><i style="width:'+Math.round(g[k][0]/g[k][1]*100)+'%"></i></div><span>'+g[k][0]+"/"+g[k][1]+"</span></div>"}).join(""):"";
+-  app.innerHTML="<h1>Resultado</h1>"+'<div class="card"><p class="mu">'+E(t.n)+"</p>"+(lb?'<p class="mu">Nivel estimado</p><div class="lvl">'+E(lb)+"</div>":"")+"<p><b>"+sc+" de "+m+"</b> aciertos ("+p+"%) · guardado para "+E(db.u[db.c].n)+"</p>"+bars+(lb?'<p class="mu">Se considera dominado un curso con 4 o más aciertos de 5.</p>':"")+"</div>"+
+-  '<div class="card"><h2 style="margin-top:0">Para repasar</h2>'+(rev||"<p>¡Todo correcto! 🎉</p>")+'</div><p><button class="btn" data-a="sub" data-id="'+t.s+'">Volver a la asignatura</button> <button class="btn alt" data-a="start" data-id="'+r.id+'">Repetir</button></p>';
+-  window.scrollTo(0,0);run=null;
+-}
+-
+-/* ---------- EVENTOS ---------- */
+-document.addEventListener("click",function(e){
+-  var el=e.target.closest("[data-a]");if(!el)return;var a=el.dataset.a;
+-  if(a=="user"){db.c=+el.dataset.i;save();home()}
+-  else if(a=="sub"){run=null;V={v:"sub",id:el.dataset.id};render()}
+-  else if(a=="home"){V={v:"home"};render()}
+-  else if(a=="start")startTest(el.dataset.id);
+-  else if(a=="opt"){run.sel=+el.dataset.k;document.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",String(x===el))});$("#nx").disabled=false}
+-  else if(a=="w"){run.ws.push(el);el.disabled=true;wsync()}
+-  else if(a=="wu"){var b2=run.ws.pop();if(b2)b2.disabled=false;wsync()}
+-  else if(a=="say")speak(run.qs[run.i].s);
+-  else if(a=="next"){var q=run.qs[run.i];run.a[run.i]=q.o?run.sel:$("#tx").value;if(run.i==run.qs.length-1)finish();else{run.i++;ask()}}
+-  else if(a=="del"){var i=+el.dataset.i;if(armed==i){db.u[i].h=[];save();armed=-1}else armed=i;home()}
+-});
+-document.addEventListener("input",function(e){if(e.target.id=="tx"&&run)$("#nx").disabled=!e.target.value.trim()});
+-document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target.id=="tx"&&!$("#nx").disabled)$("#nx").click()});
+-document.addEventListener("change",function(e){var el=e.target;if(el.dataset&&el.dataset.a=="name"){db.u[+el.dataset.i].n=el.value.trim().slice(0,20)||("Alumno "+(+el.dataset.i+1));save();home()}});
+-load();render();
+-</script>
+-</body>
+-</html>
+diff --git a/sw.js b/sw.js
+index c01cff2..0489f86 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-var C="primaria-v2",F=["./", "index.html", "manifest.webmanifest", "icon.svg", "material/6JdBYa4qn3zKyGEyzTjasB.html", "material/6j7zCp4FGvCVukLc1pBoqE.html", "material/8VLf3jqeU7V3m6Eymm2wq5.html", "material/8a3GTAHihGmdLrCiNYeAJs.html", "material/8sBmedALaUzhnQU2WqwDNm.html", "material/9aTmqHDLgqyQVL3fsZZE9R.html", "material/9yDX7svon1p1QVjGdBtTTY.html", "material/BBS46ZcgfbFF3i5r9LXmSF.html", "material/DT8wwN4pNdiypwG3LUexpK.html", "material/Dw4RhHGWSmcePk27ECJkTn.html", "material/ENoULFSosD5BBERasrEiFV.html", "material/LAs6Ddh19kzjTqdpDAaeS7.html", "material/LS5ooFyoYQC8M3x4WF6QDh.html", "material/MTaSVwGbeZyHxqoBRAW1bb.html", "material/PL3MU4xxapkQ1yqP6pTYE7.html", "material/PShD7MAo9AcyiNL58PQoNG.html", "material/PX6XbL3sqEZ3pE2xCX2mPi.html", "material/Pud9aZndby9cNVJNru1KbR.html", "material/Utor1n5q7KFwdPo4eKpQtU.html", "material/W5BA9SEiN9RUuAbwL7Z6Vc.html"];
++var C="primaria-v3",F=["./", "index.html", "manifest.webmanifest", "icon.svg", "material/6JdBYa4qn3zKyGEyzTjasB.html", "material/6j7zCp4FGvCVukLc1pBoqE.html", "material/8VLf3jqeU7V3m6Eymm2wq5.html", "material/8a3GTAHihGmdLrCiNYeAJs.html", "material/8sBmedALaUzhnQU2WqwDNm.html", "material/9aTmqHDLgqyQVL3fsZZE9R.html", "material/9yDX7svon1p1QVjGdBtTTY.html", "material/BBS46ZcgfbFF3i5r9LXmSF.html", "material/DT8wwN4pNdiypwG3LUexpK.html", "material/Dw4RhHGWSmcePk27ECJkTn.html", "material/ENoULFSosD5BBERasrEiFV.html", "material/LAs6Ddh19kzjTqdpDAaeS7.html", "material/LS5ooFyoYQC8M3x4WF6QDh.html", "material/MTaSVwGbeZyHxqoBRAW1bb.html", "material/PL3MU4xxapkQ1yqP6pTYE7.html", "material/PShD7MAo9AcyiNL58PQoNG.html", "material/PX6XbL3sqEZ3pE2xCX2mPi.html", "material/Pud9aZndby9cNVJNru1KbR.html", "material/Utor1n5q7KFwdPo4eKpQtU.html", "material/W5BA9SEiN9RUuAbwL7Z6Vc.html"];
+ self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
+ self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+ self.addEventListener("fetch",function(e){if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(C).then(function(k){k.put(e.request,c)});return r}).catch(function(){return caches.match(e.request)}))});
+-- 
+2.43.0
+

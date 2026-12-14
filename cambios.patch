@@ -1,0 +1,487 @@
+From c019f6e3d88f2854e2d53df93bb796461e48b6ec Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 17:51:35 +0000
+Subject: [PATCH] =?UTF-8?q?Bot=C3=B3n=20volver=20en=20webs=20tem=C3=A1tica?=
+ =?UTF-8?q?s;=20quitar=20etiqueta=20Con=20material=20y=20secci=C3=B3n=20Ma?=
+ =?UTF-8?q?terial=20de=20estudio?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ index.html                           | 3 +--
+ material/6j7zcp4fgvcvuklc1pboqe.html | 4 ++--
+ material/6jdbya4qn3zkygeyztjasb.html | 2 +-
+ material/8a3gtahihgmdlrcinyeajs.html | 2 +-
+ material/8sbmedalauzhnqu2wqwdnm.html | 4 ++--
+ material/8vlf3jqeu7v3m6eymm2wq5.html | 4 ++--
+ material/9atmqhdlgqyqvl3fszze9r.html | 2 +-
+ material/9ydx7svon1p1qvjgdbttty.html | 4 ++--
+ material/bbs46zcgfbff3i5r9lxmsf.html | 4 ++--
+ material/dt8wwn4pndiypwg3luexpk.html | 2 +-
+ material/dw4rhhgwsmcepk27ecjktn.html | 2 +-
+ material/enoulfsosd5bberasreifv.html | 2 +-
+ material/ing_basica_hora.html        | 4 ++--
+ material/ing_basica_numeros.html     | 4 ++--
+ material/ing_basica_pronombres.html  | 4 ++--
+ material/ing_tema2.html              | 4 ++--
+ material/las6ddh19kzjtqdpdaaes7.html | 4 ++--
+ material/ls5oofyoyqc8m3x4wf6qdh.html | 2 +-
+ material/mat_basica_problemas.html   | 4 ++--
+ material/mat_t2_sumas.html           | 4 ++--
+ material/mtasvwgbezyhxqobraw1bb.html | 2 +-
+ material/naturais_t1_persoas.html    | 4 ++--
+ material/pl3mu4xxapkq1yqp6ptye7.html | 4 ++--
+ material/pshd7mao9acyinl58pqong.html | 2 +-
+ material/pud9azndby9cnvjnru1kbr.html | 2 +-
+ material/px6xbl3sqez3pe2xcx2mpi.html | 2 +-
+ material/sociais_t1_terra.html       | 4 ++--
+ material/sociais_t2_clima.html       | 4 ++--
+ material/utor1n5q7kfwdpo4ekpqtu.html | 2 +-
+ material/w5ba9sein9ruuabwl7z6vc.html | 2 +-
+ sw.js                                | 2 +-
+ 31 files changed, 47 insertions(+), 48 deletions(-)
+
+diff --git a/index.html b/index.html
+index 231cbc4..c94f5c6 100644
+--- a/index.html
++++ b/index.html
+@@ -100,7 +100,7 @@ gal:[Tm("Tema 1 · Comunicación e textos literarios",["Comunicación verbal e n
+  Tm("Tema 2 · Versos e palabras agudas e graves",["A medida dos versos e a sinalefa","Palabras agudas e graves"],["BBS46ZcgfbFF3i5r9LXmSF"],"gal2")],
+ nat:[],soc:[Tm("Tema 1 · Como é a Terra?",["O planeta Terra no sistema solar","A Terra, un planeta activo","Representación da Terra","Mapas"],[],0,"A Terra"),Tm("Tema 2 · O clima, como está cambiando?",["Os climas da Terra","Climas de España e Galicia","Cambio climático"]),Tm("Tema 3 · Cantos somos e onde vivimos?",["Territorio de España","Goberno de España","Estudo da población"]),Tm("Tema 4 · Producimos de forma responsable?",["Actividades productivas","Transformación do medio","Consumo responsable"]),Tm("Tema 5 · Coñecemos a Prehistoria",["Paleolítico","Neolítico","Idade dos Metais","Arte da Prehistoria"]),Tm("Tema 6 · O mundo na Idade Antiga",["Grecia e Roma","Chegada dos romanos","Vida romana"])]}
+ function ml(id){return "material/"+id+".html"}
+-function tema(id){var xs=X0[id];return "<h2>Temario</h2>"+(xs.length?xs.map(function(x){var ok=x.l.length;return '<div class="card"><div class="top"><b>'+E(x.t)+'</b><span class="pill '+(ok?"a":"n")+'">'+(ok?"Con material":"Pendiente")+"</span></div>"+(x.r?'<p class="mu">Lectura: '+E(x.r)+"</p>":"")+(x.c.length?"<ul>"+x.c.map(function(c){return "<li>"+E(c)+"</li>"}).join("")+"</ul>":"")+(ok||x.k?"<p>"+x.l.map(function(m,i){return '<a href="'+ml(m)+'" target="_blank" rel="noopener noreferrer">📘 '+(x.l.length>1?"Material "+(i+1):"Abrir material")+"</a>"}).join(" · ")+(x.k?(ok?" ":"")+'<button class="btn" data-a="start" data-id="'+x.k+'">Hacer prueba</button>':"")+"</p>":"")+"</div>"}).join(""):'<p class="mu">Sin temario todavía: pásame el índice del libro y lo añado.</p>')}
++function tema(id){var xs=X0[id];return "<h2>Temario</h2>"+(xs.length?xs.map(function(x){var ok=x.l.length;return '<div class="card"><div class="top"><b>'+E(x.t)+'</b></div>'+(x.r?'<p class="mu">Lectura: '+E(x.r)+"</p>":"")+(x.c.length?"<ul>"+x.c.map(function(c){return "<li>"+E(c)+"</li>"}).join("")+"</ul>":"")+(ok||x.k?"<p>"+x.l.map(function(m,i){return '<a href="'+ml(m)+'" target="_blank" rel="noopener noreferrer">📘 '+(x.l.length>1?"Material "+(i+1):"Abrir material")+"</a>"}).join(" · ")+(x.k?(ok?" ":"")+'<button class="btn" data-a="start" data-id="'+x.k+'">Hacer prueba</button>':"")+"</p>":"")+"</div>"}).join(""):'<p class="mu">Sin temario todavía: pásame el índice del libro y lo añado.</p>')}
+ 
+ /* ---------- PRUEBAS REUTILIZADAS ---------- */
+ var PA="Lola tiene un perro pequeño. Se llama Nube porque es blanco y suave. Todas las tardes, Lola y Nube van al parque. Allí corren detrás de la pelota y beben agua de la fuente.";
+@@ -287,7 +287,6 @@ function sub(id){
+   nvcard(id,nv,cs,h)+
+   tema(id)+"<h2>Pruebas</h2>"+(tests.length?tests.map(function(k){var t=T[k],hh=h.filter(function(x){return x.t==k}),l=hh[hh.length-1];return '<div class="card"><div class="hs" style="border:0"><div><b>'+E(t.n)+'</b><div class="mu">'+E(t.d)+(l?" · última: "+pc(l)+"% ("+fd(l.d)+")":"")+'</div></div><button class="btn" data-a="start" data-id="'+k+'">Hacer prueba</button></div></div>'}).join(""):'<p class="mu">Todavía no hay pruebas en esta asignatura (pendiente).</p>')+
+   "<h2>Historial</h2>"+(h.length?'<div class="card" style="overflow-x:auto"><table><tr><th>Fecha</th><th>Prueba</th><th>Nota</th><th>Nivel</th></tr>'+h.slice().reverse().slice(0,20).map(function(x){return "<tr><td>"+fd(x.d)+"</td><td>"+E(T[x.t].n)+"</td><td>"+x.s+"/"+x.m+" ("+pc(x)+"%)</td><td>"+E(x.lb||"")+"</td></tr>"}).join("")+"</table></div>":'<p class="mu">Sin resultados guardados.</p>')+
+-  "<h2>Material de estudio</h2>"+(s.l.length?'<div class="card"><ul>'+s.l.map(function(x){return '<li><a href="'+ml(x[1])+'" target="_blank" rel="noopener noreferrer">'+E(x[0])+"</a></li>"}).join("")+'</ul><p class="mu">Se abren en otra pestaña. Las notas de esas páginas no se guardan aquí: haz las pruebas desde este panel.</p></div>':'<p class="mu">Sin material todavía (pendiente).</p>')+
+   "<h2>Pendiente</h2><div class=\"card\"><ul>"+s.p.map(function(x){return "<li>"+E(x)+"</li>"}).join("")+"</ul></div>";
+ }
+ 
+diff --git a/material/6j7zcp4fgvcvuklc1pboqe.html b/material/6j7zcp4fgvcvuklc1pboqe.html
+index e98fb97..544c790 100644
+--- a/material/6j7zcp4fgvcvuklc1pboqe.html
++++ b/material/6j7zcp4fgvcvuklc1pboqe.html
+@@ -39,8 +39,8 @@ th{background:var(--bg)}
+ .end .big{font-size:2.4rem}
+ u{text-decoration-color:var(--col);text-decoration-thickness:3px}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main>
+ <h1>📚 Aprendo Lengua</h1>
+ <p class="sub">Practica, acierta y consigue estrellas ⭐</p>
+diff --git a/material/6jdbya4qn3zkygeyztjasb.html b/material/6jdbya4qn3zkygeyztjasb.html
+index d8847e6..0019a36 100644
+--- a/material/6jdbya4qn3zkygeyztjasb.html
++++ b/material/6jdbya4qn3zkygeyztjasb.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 11</span><h1>¿Qué lees?</h1><p class="hook">Siglas, punto y coma, clases de oraciones y las herramientas secretas de los poetas.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="scroll"></main>
+diff --git a/material/8a3gtahihgmdlrcinyeajs.html b/material/8a3gtahihgmdlrcinyeajs.html
+index 62a2211..cd0c3a9 100644
+--- a/material/8a3gtahihgmdlrcinyeajs.html
++++ b/material/8a3gtahihgmdlrcinyeajs.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 7</span><h1>¿Eso es verdad?</h1><p class="hook">Sufijos que crean nombres, la b en los verbos, personas del verbo, ritmo en los versos y noticias.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="scroll"></main>
+diff --git a/material/8sbmedalauzhnqu2wqwdnm.html b/material/8sbmedalauzhnqu2wqwdnm.html
+index 7f81c8d..891faa9 100644
+--- a/material/8sbmedalauzhnqu2wqwdnm.html
++++ b/material/8sbmedalauzhnqu2wqwdnm.html
+@@ -61,8 +61,8 @@ ul.r{padding-left:20px;margin:6px 0}
+ @media (max-width:420px){.opts{gap:8px}.opt{font-size:17px}#q{font-size:21px}}
+ @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main>
+ <h1>Super Sports 🏅</h1>
+ <p class="sub">Go Far! 4 · Unit 1. Aprende el vocabulario y la gramática, y luego practica.</p>
+diff --git a/material/8vlf3jqeu7v3m6eymm2wq5.html b/material/8vlf3jqeu7v3m6eymm2wq5.html
+index f23d922..ce0ddfd 100644
+--- a/material/8vlf3jqeu7v3m6eymm2wq5.html
++++ b/material/8vlf3jqeu7v3m6eymm2wq5.html
+@@ -67,8 +67,8 @@ section{padding:2.5rem 0;border-top:2px solid var(--line)}
+ footer{padding:2rem 0 3rem;text-align:center;color:var(--mut);font-size:.9rem}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <nav aria-label="Secciones">
+ <a href="#campo" id="nav-campo">Campo semántico</a>
+ <a href="#sn" id="nav-sn">Sintagma nominal</a>
+diff --git a/material/9atmqhdlgqyqvl3fszze9r.html b/material/9atmqhdlgqyqvl3fszze9r.html
+index 65b3c43..d4960c4 100644
+--- a/material/9atmqhdlgqyqvl3fszze9r.html
++++ b/material/9atmqhdlgqyqvl3fszze9r.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 8</span><h1>¿Queremos ciudades más sanas?</h1><p class="hook">Sufijos de adjetivos, la y en los verbos, tiempos verbales y argumentos para cuidar nuestra ciudad.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="tabs"></main>
+diff --git a/material/9ydx7svon1p1qvjgdbttty.html b/material/9ydx7svon1p1qvjgdbttty.html
+index 90b5834..420ab70 100644
+--- a/material/9ydx7svon1p1qvjgdbttty.html
++++ b/material/9ydx7svon1p1qvjgdbttty.html
+@@ -56,8 +56,8 @@ input{font:700 20px "Nunito",sans-serif;width:100%;padding:12px 14px;border-radi
+ @media print{.acts,.top{display:none}body{background:#fff;color:#000}}
+ @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main>
+ 
+ <section id="intro">
+diff --git a/material/bbs46zcgfbff3i5r9lxmsf.html b/material/bbs46zcgfbff3i5r9lxmsf.html
+index b2a5868..ad9694f 100644
+--- a/material/bbs46zcgfbff3i5r9lxmsf.html
++++ b/material/bbs46zcgfbff3i5r9lxmsf.html
+@@ -30,8 +30,8 @@ button:active{transform:scale(.98)}
+ .chip{border-radius:20px;padding:8px 14px}
+ .score{text-align:center;font-size:1.1rem}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <h1>📘 Lingua galega</h1>
+ <p class="sub">Comunicación, versos e palabras · Temas 1 e 2</p>
+ <div class="tabs" id="temas"></div>
+diff --git a/material/dt8wwn4pndiypwg3luexpk.html b/material/dt8wwn4pndiypwg3luexpk.html
+index d836761..f7eea98 100644
+--- a/material/dt8wwn4pndiypwg3luexpk.html
++++ b/material/dt8wwn4pndiypwg3luexpk.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 4</span><h1>¿Adónde vamos?</h1><p class="hook">Prefijos que dicen «no», palabras con tilde siempre, posesivos y páginas web para viajar sin moverte.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="tabs"></main>
+diff --git a/material/dw4rhhgwsmcepk27ecjktn.html b/material/dw4rhhgwsmcepk27ecjktn.html
+index 733662f..a83cb49 100644
+--- a/material/dw4rhhgwsmcepk27ecjktn.html
++++ b/material/dw4rhhgwsmcepk27ecjktn.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 9</span><h1>¡Cuántas leyendas!</h1><p class="hook">Palabras compuestas, verbos con j, adverbios y un escenario esperando tu leyenda.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="scroll"></main>
+diff --git a/material/enoulfsosd5bberasreifv.html b/material/enoulfsosd5bberasreifv.html
+index cd24444..fb0beb8 100644
+--- a/material/enoulfsosd5bberasreifv.html
++++ b/material/enoulfsosd5bberasreifv.html
+@@ -34,7 +34,7 @@ input.g{background:#bff0d0;color:#111}input.b{background:#ffc9c9;color:#111}
+ .m{height:68px;font:bold 1.3rem inherit;border-radius:12px;border:2px solid var(--ac);background:var(--ac);color:transparent;cursor:pointer;font-family:inherit}
+ .m.up{background:var(--card);color:var(--fg)}.m.ok{background:#bff0d0;color:#111;border-color:var(--ok)}
+ .big{font-size:1.4rem;font-weight:bold;letter-spacing:1px}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header><h1>🔢 Mates 4.º · <span>Tema 1</span></h1><div>Números de hasta cinco cifras</div><div class="sc">⭐ <span id="tot">0</span> aciertos</div></header>
+ <nav id="nav"><button data-t="a" class="on">📘 Aprende</button><button data-t="p">✏️ Practica</button><button data-t="j">🎮 Juegos</button></nav>
+ <main>
+diff --git a/material/ing_basica_hora.html b/material/ing_basica_hora.html
+index 8ff1e60..491d1a0 100644
+--- a/material/ing_basica_hora.html
++++ b/material/ing_basica_hora.html
+@@ -72,8 +72,8 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:4px 16px 28p
+ @media(max-width:520px){header{padding-top:25px}.card{border-radius:17px}.timeline{grid-template-columns:1fr}.question{font-size:1.18rem}}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header>
+   <div class="wrap">
+     <div class="brand">Inglés · práctica interactiva</div>
+diff --git a/material/ing_basica_numeros.html b/material/ing_basica_numeros.html
+index 9bf86c1..d9d19fd 100644
+--- a/material/ing_basica_numeros.html
++++ b/material/ing_basica_numeros.html
+@@ -73,8 +73,8 @@ td,th{padding:10px;border-bottom:1px solid #ffffff18;text-align:left}
+ footer{text-align:center;color:var(--muted);padding:25px}
+ .small{font-size:.9rem;color:var(--muted)}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ 
+ <header>
+   <h1>English Numbers Lab</h1>
+diff --git a/material/ing_basica_pronombres.html b/material/ing_basica_pronombres.html
+index ad9b161..94535f2 100644
+--- a/material/ing_basica_pronombres.html
++++ b/material/ing_basica_pronombres.html
+@@ -575,8 +575,8 @@ main {
+   display: none !important;
+ }
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <div class="app">
+   <header>
+     <div class="hero">
+diff --git a/material/ing_tema2.html b/material/ing_tema2.html
+index 4b013be..770f999 100644
+--- a/material/ing_tema2.html
++++ b/material/ing_tema2.html
+@@ -380,8 +380,8 @@
+       *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; }
+     }
+   </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+   <main class="page">
+     <header class="hero">
+       <p class="eyebrow">Inglés · práctica interactiva</p>
+diff --git a/material/las6ddh19kzjtqdpdaaes7.html b/material/las6ddh19kzjtqdpdaaes7.html
+index 3dd0af9..c671e2f 100644
+--- a/material/las6ddh19kzjtqdpdaaes7.html
++++ b/material/las6ddh19kzjtqdpdaaes7.html
+@@ -35,8 +35,8 @@ button{font:inherit}
+ .bar>i{display:block;height:100%;background:var(--ok);transition:width .3s}
+ .big{font-size:56px;text-align:center;margin:0}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main id="app"></main>
+ <script>
+ const PB="Las abejas viven en colmenas. En cada colmena hay una reina, zánganos y miles de obreras. La reina pone los huevos; las obreras limpian la colmena, cuidan de las crías y buscan néctar para fabricar miel. Gracias a las abejas, muchas plantas producen frutos, porque llevan el polen de una flor a otra.";
+diff --git a/material/ls5oofyoyqc8m3x4wf6qdh.html b/material/ls5oofyoyqc8m3x4wf6qdh.html
+index b181112..c7a3d37 100644
+--- a/material/ls5oofyoyqc8m3x4wf6qdh.html
++++ b/material/ls5oofyoyqc8m3x4wf6qdh.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 3</span><h1>¿Cuánto cuesta?</h1><p class="hook">Prefijos, tildes, demostrativos y cuentos... ¡todo a buen precio en el mercadillo de la lengua!</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="scroll"></main>
+diff --git a/material/mat_basica_problemas.html b/material/mat_basica_problemas.html
+index 62966f9..bb2d6a4 100644
+--- a/material/mat_basica_problemas.html
++++ b/material/mat_basica_problemas.html
+@@ -179,8 +179,8 @@
+       .answer-row input { flex: 1; }
+     }
+   </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+   <header class="topbar">
+     <div class="topbar-inner">
+       <div class="brand">
+diff --git a/material/mat_t2_sumas.html b/material/mat_t2_sumas.html
+index 7447e65..3868b70 100644
+--- a/material/mat_t2_sumas.html
++++ b/material/mat_t2_sumas.html
+@@ -73,8 +73,8 @@ section{margin-top:2.6rem}
+   .ticket:hover{transform:rotate(0deg)}
+ }
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <div class="toldo" aria-hidden="true"></div>
+ <main>
+ 
+diff --git a/material/mtasvwgbezyhxqobraw1bb.html b/material/mtasvwgbezyhxqobraw1bb.html
+index a8f1015..bf12278 100644
+--- a/material/mtasvwgbezyhxqobraw1bb.html
++++ b/material/mtasvwgbezyhxqobraw1bb.html
+@@ -39,7 +39,7 @@ table{border-collapse:collapse;width:100%}td,th{border:2px solid var(--line);pad
+ .bb.r{align-self:flex-end}
+ @media(max-width:520px){.comic{grid-template-columns:1fr}}
+ .dl{cursor:pointer;border-bottom:2px dotted var(--blu)}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header><h1>💥 SUPER SPORTS! 💥</h1><p>Unit 1 · Capitán Guau 🐶 y Pipo 🐱 te enseñan inglés</p></header>
+ <nav id="nav"></nav>
+ <main>
+diff --git a/material/naturais_t1_persoas.html b/material/naturais_t1_persoas.html
+index 39a33c3..2ab7af3 100644
+--- a/material/naturais_t1_persoas.html
++++ b/material/naturais_t1_persoas.html
+@@ -39,8 +39,8 @@ select{font:inherit;padding:6px;border-radius:8px;border:2px solid var(--bd);bac
+ .step span{flex:1}
+ .big{font-size:22px;text-align:center;margin:10px 0}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main>
+ <h1>As persoas somos seres vivos</h1>
+ <p class="mu">Naturais · Unidade 1 · páx. 6 · Libro <em>Que vas aprender?</em></p>
+diff --git a/material/pl3mu4xxapkq1yqp6ptye7.html b/material/pl3mu4xxapkq1yqp6ptye7.html
+index 5256bee..4181894 100644
+--- a/material/pl3mu4xxapkq1yqp6ptye7.html
++++ b/material/pl3mu4xxapkq1yqp6ptye7.html
+@@ -79,8 +79,8 @@ summary{font:600 20px "Fredoka",sans-serif;cursor:pointer;padding:10px 0}
+ .good{border-left:6px solid var(--good);background:var(--bg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+ @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <main>
+ <div class="top"><span id="mc" aria-hidden="true">🦊</span><div><h1>English Basics Lab</h1><p class="sub">Verbos to be, have got y can, colores y cuerpo. ¡Con audio!</p></div></div>
+ <div class="tabs" role="tablist">
+diff --git a/material/pshd7mao9acyinl58pqong.html b/material/pshd7mao9acyinl58pqong.html
+index b17bfb5..21cfced 100644
+--- a/material/pshd7mao9acyinl58pqong.html
++++ b/material/pshd7mao9acyinl58pqong.html
+@@ -30,7 +30,7 @@ input{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--b
+ .box{background:var(--bg);border-radius:12px;padding:6px 12px;margin-top:8px;min-height:30px}
+ .tip{background:var(--bg);border-left:6px solid var(--ac2);padding:6px 12px;border-radius:8px;margin:10px 0}
+ .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header><h1>🏛️ Números <span>romanos</span></h1><div>Monográfico: de las 7 letras a los números grandes</div></header>
+ <nav><a href="#s1">1 Las letras</a><a href="#s2">2 Sumar</a><a href="#s3">3 Restar</a><a href="#s4">4 Números grandes</a><a href="#s5">5 Taller</a><a href="#s6">6 Errores</a><a href="#s7">7 Entrena</a><a href="#s8">8 Años</a></nav>
+ <main>
+diff --git a/material/pud9azndby9cnvjnru1kbr.html b/material/pud9azndby9cnvjnru1kbr.html
+index d4a24d6..9f6c5d6 100644
+--- a/material/pud9azndby9cnvjnru1kbr.html
++++ b/material/pud9azndby9cnvjnru1kbr.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 12</span><h1>¿Puede hacerlo cualquiera?</h1><p class="hook">Refranes, palabras a final de línea, sujeto y predicado, y cómo cazar noticias falsas.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="tabs"></main>
+diff --git a/material/px6xbl3sqez3pe2xcx2mpi.html b/material/px6xbl3sqez3pe2xcx2mpi.html
+index 5f27474..7b6c9fa 100644
+--- a/material/px6xbl3sqez3pe2xcx2mpi.html
++++ b/material/px6xbl3sqez3pe2xcx2mpi.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 6</span><h1>¿Demasiada tele?</h1><p class="hook">Sufijos, verbos con g y j, eslóganes y un cómic: ¡pantalla en modo aprendizaje!</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="tabs"></main>
+diff --git a/material/sociais_t1_terra.html b/material/sociais_t1_terra.html
+index d8c57c5..b9c65dc 100644
+--- a/material/sociais_t1_terra.html
++++ b/material/sociais_t1_terra.html
+@@ -39,8 +39,8 @@ p, li { line-height:1.5; }
+ .map { width:100%; max-width:420px; display:block; margin:0 auto; }
+ .tag { display:inline-block; background:var(--soft); padding:2px 8px; border-radius:6px; font-size:.82rem; margin:2px; }
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header>
+   <h1>Tema 1 · Como é a Terra?</h1>
+   <div>Puntuación: <span class="score" id="total">0</span> pts</div>
+diff --git a/material/sociais_t2_clima.html b/material/sociais_t2_clima.html
+index d9918d2..0903278 100644
+--- a/material/sociais_t2_clima.html
++++ b/material/sociais_t2_clima.html
+@@ -31,8 +31,8 @@ p, li { line-height:1.5; }
+ .row p { margin:0 0 4px; }
+ .row span.mark { font-weight:700; }
+ </style>
+-</head>
+-<body>
++<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
++<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header>
+   <h1>Tema 2 · O clima, como está cambiando?</h1>
+   <div>Puntuación: <span class="score" id="total">0</span> pts</div>
+diff --git a/material/utor1n5q7kfwdpo4ekpqtu.html b/material/utor1n5q7kfwdpo4ekpqtu.html
+index d817146..42f4c43 100644
+--- a/material/utor1n5q7kfwdpo4ekpqtu.html
++++ b/material/utor1n5q7kfwdpo4ekpqtu.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 5</span><h1>¿Nos unimos?</h1><p class="hook">Prefijos de lugar, adjetivos con v, números, indefinidos y poesía que rima.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="scroll"></main>
+diff --git a/material/w5ba9sein9ruuabwl7z6vc.html b/material/w5ba9sein9ruuabwl7z6vc.html
+index 2498792..81c0147 100644
+--- a/material/w5ba9sein9ruuabwl7z6vc.html
++++ b/material/w5ba9sein9ruuabwl7z6vc.html
+@@ -70,7 +70,7 @@ input[type=text],textarea{width:100%;background:var(--bg);border:2px solid var(-
+ footer{text-align:center;padding:2rem 1rem 3rem;opacity:.7;font-size:.9rem}
+ @media (max-width:520px){.mt{grid-template-columns:1fr}}
+ @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}*{transition:none!important}}
+-</style></head><body>
++</style><style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head><body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+ <header class="hero wrap"><span class="badge">Tema 10</span><h1>¿Echamos una carrera?</h1><p class="hook">Homónimas, la v en los verbos, preposiciones, conjunciones, interjecciones, reseñas y deportividad.</p><p id="prog" class="pill">⭐ 0 / 0</p></header>
+ <nav aria-label="Secciones"></nav>
+ <main class="tabs"></main>
+diff --git a/sw.js b/sw.js
+index e3a254c..c01cff2 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-var C="primaria-v1",F=["./", "index.html", "manifest.webmanifest", "icon.svg", "material/6JdBYa4qn3zKyGEyzTjasB.html", "material/6j7zCp4FGvCVukLc1pBoqE.html", "material/8VLf3jqeU7V3m6Eymm2wq5.html", "material/8a3GTAHihGmdLrCiNYeAJs.html", "material/8sBmedALaUzhnQU2WqwDNm.html", "material/9aTmqHDLgqyQVL3fsZZE9R.html", "material/9yDX7svon1p1QVjGdBtTTY.html", "material/BBS46ZcgfbFF3i5r9LXmSF.html", "material/DT8wwN4pNdiypwG3LUexpK.html", "material/Dw4RhHGWSmcePk27ECJkTn.html", "material/ENoULFSosD5BBERasrEiFV.html", "material/LAs6Ddh19kzjTqdpDAaeS7.html", "material/LS5ooFyoYQC8M3x4WF6QDh.html", "material/MTaSVwGbeZyHxqoBRAW1bb.html", "material/PL3MU4xxapkQ1yqP6pTYE7.html", "material/PShD7MAo9AcyiNL58PQoNG.html", "material/PX6XbL3sqEZ3pE2xCX2mPi.html", "material/Pud9aZndby9cNVJNru1KbR.html", "material/Utor1n5q7KFwdPo4eKpQtU.html", "material/W5BA9SEiN9RUuAbwL7Z6Vc.html"];
++var C="primaria-v2",F=["./", "index.html", "manifest.webmanifest", "icon.svg", "material/6JdBYa4qn3zKyGEyzTjasB.html", "material/6j7zCp4FGvCVukLc1pBoqE.html", "material/8VLf3jqeU7V3m6Eymm2wq5.html", "material/8a3GTAHihGmdLrCiNYeAJs.html", "material/8sBmedALaUzhnQU2WqwDNm.html", "material/9aTmqHDLgqyQVL3fsZZE9R.html", "material/9yDX7svon1p1QVjGdBtTTY.html", "material/BBS46ZcgfbFF3i5r9LXmSF.html", "material/DT8wwN4pNdiypwG3LUexpK.html", "material/Dw4RhHGWSmcePk27ECJkTn.html", "material/ENoULFSosD5BBERasrEiFV.html", "material/LAs6Ddh19kzjTqdpDAaeS7.html", "material/LS5ooFyoYQC8M3x4WF6QDh.html", "material/MTaSVwGbeZyHxqoBRAW1bb.html", "material/PL3MU4xxapkQ1yqP6pTYE7.html", "material/PShD7MAo9AcyiNL58PQoNG.html", "material/PX6XbL3sqEZ3pE2xCX2mPi.html", "material/Pud9aZndby9cNVJNru1KbR.html", "material/Utor1n5q7KFwdPo4eKpQtU.html", "material/W5BA9SEiN9RUuAbwL7Z6Vc.html"];
+ self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
+ self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+ self.addEventListener("fetch",function(e){if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(C).then(function(k){k.put(e.request,c)});return r}).catch(function(){return caches.match(e.request)}))});
+-- 
+2.43.0
+
