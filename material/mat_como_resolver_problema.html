@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matemáticas · Cómo resolver un problema</title>
+<style>
+:root{
+  --paper:#FBF8EF; --ink:#1F2A44; --margen:#D9534F; --sello:#2F7D6B; --marca:#FFE58A; --card:#FFFFFF; --muted:#5C6578; --grid:rgba(31,42,68,.09);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#171C2A;--ink:#EEF1F8;--margen:#F07C78;--sello:#6FD0B6;--marca:#5A4D17;--card:#202637;--muted:#A9B2C6;--grid:rgba(238,241,248,.07);color-scheme:dark}
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px);
+  background-size:100% 28px;
+  font-family:"Nunito",system-ui,-apple-system,sans-serif;font-size:1.05rem;line-height:1.65;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+body::before{content:"";position:fixed;top:0;bottom:0;left:clamp(1.2rem,8vw,4.5rem);width:2px;background:var(--margen);opacity:.55;pointer-events:none}
+h1,h2,h3{font-family:"Patrick Hand","Nunito",cursive,system-ui,sans-serif;font-weight:400;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(2.4rem,7vw,3.8rem)}
+h2{font-size:2rem}
+h3{font-size:1.45rem}
+button,input{font:inherit}
+main{max-width:720px;margin:0 auto;padding:0 1.2rem 4rem 2.4rem}
+:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+
+header.hero{padding:2.2rem 0 1rem}
+header.hero p{color:var(--muted);max-width:40ch;margin:0}
+.indice{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.2rem 0 0}
+.indice a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--margen);padding:.1rem .2rem;font-weight:700}
+
+section{margin-top:2.8rem}
+
+/* Pasos (secuencia real: se numeran) */
+.pasos{list-style:none;padding:0;margin:0;counter-reset:paso}
+.paso{background:var(--card);border-radius:10px;padding:1rem 1.1rem;margin:0 0 1rem;box-shadow:0 1px 0 var(--grid),0 2px 6px rgba(0,0,0,.05);position:relative;counter-increment:paso}
+.paso::before{content:counter(paso);position:absolute;left:-2.1rem;top:.7rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--sello);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.paso h3 .verbo{color:var(--sello)}
+.paso p{margin:.2rem 0 .6rem}
+.pregunta-mini{background:var(--paper);border:1px dashed var(--muted);border-radius:8px;padding:.7rem .8rem}
+.pregunta-mini .enunciado{font-weight:700;margin:0 0 .5rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.45rem}
+.opciones button,.acciones button{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:.45rem .8rem;cursor:pointer;min-height:44px}
+.opciones button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.opciones button:disabled{cursor:default}
+.acciones button{background:var(--sello);border-color:var(--sello);color:#fff}
+.feedback{margin-top:.5rem;font-weight:700;min-height:1.4em}
+.ok{color:var(--sello)} .mal{color:var(--margen)}
+
+/* Enunciados y datos */
+.enunciado-caja{background:var(--card);border-left:5px solid var(--marca);padding:.9rem 1rem;border-radius:6px;margin:.6rem 0}
+.dato{display:inline;background:var(--marca);padding:0 .15rem;border-radius:3px}
+.item{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.4rem 0}
+.item > span{flex:1 1 14rem}
+
+/* Ejemplo resuelto */
+.ejemplo{background:var(--card);border-radius:12px;padding:1.1rem 1.2rem;margin-top:1rem}
+.ejemplo ol{padding-left:1.2rem;margin:.4rem 0}
+.ejemplo ol li{margin:.3rem 0}
+.oculto{display:none}
+.ejemplo .mostrar{margin-top:.6rem}
+.ejemplo .mostrar button{background:none;border:2px dashed var(--ink);color:var(--ink);border-radius:8px;padding:.4rem .8rem;cursor:pointer;min-height:44px}
+.ejemplo .sol{margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;background:var(--paper)}
+.operacion{font-family:"Patrick Hand",cursive;font-size:1.35rem;background:var(--paper);border-radius:6px;padding:.1rem .5rem;display:inline-block}
+
+/* Práctica */
+.nivel-titulo{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.etiqueta{font-size:.9rem;padding:.1rem .6rem;border-radius:999px;border:2px solid var(--ink);font-weight:700}
+.problema{background:var(--card);border-radius:12px;padding:1rem 1.1rem;margin:.9rem 0}
+.problema p{margin:0 0 .7rem}
+.resp{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.resp input{width:8rem;font-size:1.15rem;padding:.4rem .5rem;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
+.resp .acciones button{min-height:44px}
+.solucion{margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;background:var(--paper);font-size:.98rem}
+.solucion[hidden]{display:none}
+.solucion ol{margin:.3rem 0 0 1.1rem;padding:0}
+.ver{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:.3rem 0;min-height:44px}
+
+footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
+@media (max-width:520px){ .paso::before{left:-1.7rem} main{padding-left:2rem} }
+@media (prefers-reduced-motion:no-preference){ .paso{transition:transform .2s} .paso:focus-within{transform:translateX(3px)} }
+</style>
+<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
+<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+<main>
+
+<header class="hero">
+  <h1>Cómo resolver un problema</h1>
+  <p>Un problema es una historia con una pregunta. Si seguimos siempre los mismos pasos, podemos resolver cualquiera.</p>
+  <ul class="indice">
+    <li><a href="#pasos">1. Los cinco pasos</a></li>
+    <li><a href="#ejemplo">2. Un ejemplo</a></li>
+    <li><a href="#practica">3. Practicamos</a></li>
+  </ul>
+</header>
+
+<section id="pasos" aria-labelledby="t-pasos">
+  <h2 id="t-pasos">Los cinco pasos</h2>
+  <ol class="pasos">
+
+    <li class="paso">
+      <h3><span class="verbo">Leer</span> el problema despacio</h3>
+      <p>Léelo una vez para saber de qué trata, y otra vez para fijarte en los números.</p>
+      <div class="pregunta-mini" data-paso="1">
+        <p class="enunciado">¿Cuántas veces conviene leer un problema?</p>
+        <div class="opciones">
+          <button type="button" data-ok="false">Una vez</button>
+          <button type="button" data-ok="true">Dos veces o más</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </li>
+
+    <li class="paso">
+      <h3><span class="verbo">Entender</span> la pregunta</h3>
+      <p>La pregunta es lo que hay que contestar. Busca la frase que empieza con <em>¿cuánto?</em>, <em>¿cuántos?</em> o <em>¿cuánto queda?</em></p>
+      <div class="pregunta-mini" data-paso="2">
+        <p class="enunciado">Problema: «Juan tiene 12 canicas. Su prima le regala 7. ¿Cuántas tiene ahora?». ¿Qué hay que averiguar?</p>
+        <div class="opciones">
+          <button type="button" data-ok="false">Cuántas canicas le regala su prima</button>
+          <button type="button" data-ok="true">Cuántas canicas tiene Juan ahora</button>
+          <button type="button" data-ok="false">Cuántos años tiene su prima</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </li>
+
+    <li class="paso">
+      <h3><span class="verbo">Buscar</span> los datos útiles</h3>
+      <p>Los números que sirven para contestar son los datos útiles. A veces hay un dato que sobra.</p>
+      <div class="pregunta-mini" data-paso="3">
+        <p class="enunciado">«Una tienda tiene 30 lápices. Vende 8. El precio de cada lápiz es 1 €. ¿Cuántos lápices quedan?»: ¿qué dato sobra?</p>
+        <div class="opciones">
+          <button type="button" data-ok="false">30</button>
+          <button type="button" data-ok="false">8</button>
+          <button type="button" data-ok="true">1 €</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </li>
+
+    <li class="paso">
+      <h3><span class="verbo">Elegir</span> la operación y calcular</h3>
+      <p>Las palabras clave nos dan la pista: <em>en total, juntos</em> → sumar; <em>quedan, sobran</em> → restar; <em>cada, veces</em> → multiplicar; <em>repartir, por igual</em> → dividir.</p>
+      <div class="pregunta-mini" data-paso="4">
+        <p class="enunciado">«Hay 4 cajas con 6 huevos en cada una. ¿Cuántos huevos hay?». ¿Qué operación es?</p>
+        <div class="opciones">
+          <button type="button" data-ok="false">Sumar</button>
+          <button type="button" data-ok="true">Multiplicar</button>
+          <button type="button" data-ok="false">Dividir</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </li>
+
+    <li class="paso">
+      <h3><span class="verbo">Comprobar</span> y responder con frase</h3>
+      <p>Mira si la respuesta tiene sentido. Después contesta con una frase completa, con la unidad.</p>
+      <div class="pregunta-mini" data-paso="5">
+        <p class="enunciado">Un problema sobre 3 bolsas con 5 bolas cada una. Alguien responde «60 bolas». ¿Tiene sentido?</p>
+        <div class="opciones">
+          <button type="button" data-ok="false">Sí, es correcto</button>
+          <button type="button" data-ok="true">No, 3 × 5 = 15</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="ejemplo" aria-labelledby="t-ej">
+  <h2 id="t-ej">Un ejemplo</h2>
+  <div class="enunciado-caja">
+    En un mercado hay <span class="dato">3 cajas</span> con <span class="dato">24 manzanas</span> cada una. Se venden <span class="dato">40 manzanas</span>. ¿Cuántas manzanas quedan?
+  </div>
+  <div class="ejemplo">
+    <ol>
+      <li><strong>Leer:</strong> lo leo dos veces para entender la historia.</li>
+      <li><strong>Pregunta:</strong> ¿cuántas manzanas quedan?</li>
+      <li><strong>Datos:</strong> 3 cajas, 24 manzanas en cada caja, 40 vendidas. Todos sirven.</li>
+      <li><strong>Operaciones:</strong> primero, el total de manzanas: <span class="operacion">3 × 24 = 72</span>. Después, lo que queda: <span class="operacion">72 − 40 = 32</span>.</li>
+      <li><strong>Comprobar:</strong> <span class="operacion">32 + 40 = 72</span>, que es el total. Correcto.</li>
+      <li><strong>Respuesta:</strong> quedan 32 manzanas.</li>
+    </ol>
+    <div class="mostrar"><button type="button" id="btn-ej">Ver el ejemplo paso a paso</button></div>
+    <div class="sol oculto" id="sol-ej">Primero calculamos el total (72) y después restamos lo vendido (40). Quedan 32 manzanas.</div>
+  </div>
+</section>
+
+<section id="practica" aria-labelledby="t-pr">
+  <h2 id="t-pr">Practicamos</h2>
+  <p>Empieza por el nivel 1 y sigue. En cada problema puedes escribir tu respuesta y comprobarla, o ver la solución.</p>
+  <div id="practica-contenido"></div>
+</section>
+
+<footer>
+  Pulsa «Ver solución» cuando quieras. Lo importante es seguir los cinco pasos, aunque tardes.
+</footer>
+
+</main>
+
+<script>
+/* ===== Teoría interactiva ===== */
+document.querySelectorAll('.pregunta-mini').forEach(box=>{
+  const fb=box.querySelector('.feedback');
+  const botones=[...box.querySelectorAll('button')];
+  const correcta=botones.find(b=>b.dataset.ok==='true');
+  botones.forEach(b=>b.addEventListener('click',()=>{
+    botones.forEach(x=>{x.setAttribute('aria-pressed','false');x.disabled=true;});
+    b.setAttribute('aria-pressed','true');
+    if(b.dataset.ok==='true'){
+      fb.className='feedback ok';
+      fb.textContent='¡Correcto!';
+    }else{
+      fb.className='feedback mal';
+      fb.textContent='No es esta. La respuesta correcta es: «'+correcta.textContent+'».';
+      correcta.setAttribute('aria-pressed','true');
+    }
+    botones.forEach(x=>x.disabled=true);
+  }));
+});
+
+/* ===== Ejemplo ===== */
+(function(){
+  const b=document.getElementById('btn-ej'), s=document.getElementById('sol-ej');
+  b.addEventListener('click',()=>{
+    const abierto=!s.classList.contains('oculto');
+    s.classList.toggle('oculto');
+    b.textContent=abierto?'Ver el ejemplo paso a paso':'Ocultar la explicación';
+  });
+})();
+
+/* ===== Práctica ===== */
+const niveles=[
+  {nivel:'Nivel 1 · Una operación',etiqueta:'Fácil',problemas:[
+    {op:'Sumar',e:'Ana tiene 23 cromos. Su hermano le regala 14. ¿Cuántos cromos tiene ahora?',r:37,pasos:['Pregunta: cuántos cromos tiene ahora.','Datos: 23 y 14.','Operación: «tiene ahora» es el total, así que sumamos: 23 + 14 = 37.','Respuesta: Ana tiene 37 cromos.']},
+    {op:'Restar',e:'Había 50 caramelos en una bolsa y se han comido 18. ¿Cuántos caramelos quedan?',r:32,pasos:['Pregunta: cuántos quedan.','Datos: 50 y 18.','Operación: «se han comido» quita, así que restamos: 50 − 18 = 32.','Respuesta: quedan 32 caramelos.']},
+    {op:'Multiplicar',e:'Cada bolsa tiene 6 canicas. ¿Cuántas canicas hay en 7 bolsas?',r:42,pasos:['Pregunta: cuántas canicas hay en total.','Datos: 6 canicas en cada bolsa y 7 bolsas.','Operación: «cada» y «bolsas» → multiplicar: 6 × 7 = 42.','Respuesta: hay 42 canicas.']},
+    {op:'Dividir',e:'Reparto 24 pegatinas entre 4 amigos por igual. ¿Cuántas pegatinas le toca a cada uno?',r:6,pasos:['Pregunta: cuántas le toca a cada uno.','Datos: 24 pegatinas y 4 amigos.','Operación: «por igual» → repartir → dividir: 24 ÷ 4 = 6.','Respuesta: a cada amigo le tocan 6 pegatinas.']}
+  ]},
+  {nivel:'Nivel 2 · Números más grandes',etiqueta:'Medio',problemas:[
+    {op:'Sumar',e:'En una granja hay 145 gallinas y 238 conejos. ¿Cuántos animales hay en total?',r:383,pasos:['Pregunta: cuántos animales hay en total.','Datos: 145 gallinas y 238 conejos.','Operación: «en total» → sumar: 145 + 238 = 383.','Respuesta: hay 383 animales.']},
+    {op:'Restar',e:'Un tren lleva 312 viajeros. En la siguiente parada bajan 127. ¿Cuántos viajeros quedan?',r:185,pasos:['Pregunta: cuántos viajeros quedan.','Datos: 312 y 127.','Operación: «bajan» quita → restar: 312 − 127 = 185.','Respuesta: quedan 185 viajeros.']},
+    {op:'Multiplicar',e:'En un teatro hay 12 filas con 25 butacas en cada fila. ¿Cuántas butacas hay?',r:300,pasos:['Pregunta: cuántas butacas hay.','Datos: 12 filas y 25 butacas en cada fila.','Operación: «en cada» → multiplicar: 12 × 25 = 300.','Respuesta: hay 300 butacas.']},
+    {op:'Dividir',e:'Tenemos 96 naranjas y las metemos en cajas de 8. ¿Cuántas cajas llenamos?',r:12,pasos:['Pregunta: cuántas cajas llenamos.','Datos: 96 naranjas y 8 en cada caja.','Operación: juntar en grupos de 8 → dividir: 96 ÷ 8 = 12.','Respuesta: llenamos 12 cajas.']}
+  ]},
+  {nivel:'Nivel 3 · Combinando operaciones',etiqueta:'Difícil',problemas:[
+    {op:'Combinada',e:'Compro 3 cuadernos de 2 € cada uno y un lápiz de 1 €. ¿Cuánto pago?',r:7,pasos:['Pregunta: cuánto pago en total.','Primero: 3 cuadernos de 2 € → 3 × 2 = 6 €.','Después: sumamos el lápiz → 6 + 1 = 7 €.','Respuesta: pago 7 €.']},
+    {op:'Combinada',e:'En clase hay 4 mesas con 6 alumnos cada una. Luego llegan 5 alumnos más. ¿Cuántos alumnos hay ahora?',r:29,pasos:['Pregunta: cuántos alumnos hay ahora.','Primero: 4 mesas con 6 alumnos → 4 × 6 = 24.','Después: llegan 5 más → 24 + 5 = 29.','Respuesta: hay 29 alumnos.']},
+    {op:'Combinada',e:'Pablo tiene 80 €. Compra 3 juegos de 18 € cada uno y un balón de 12 €. ¿Cuánto dinero le queda?',r:14,pasos:['Pregunta: cuánto le queda.','Primero: gasta en juegos → 3 × 18 = 54 €.','Después: suma el balón → 54 + 12 = 66 € gastados.','Por último: 80 − 66 = 14 €.','Respuesta: le quedan 14 €.']}
+  ]}
+];
+
+function escapar(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+(function(){
+  const cont=document.getElementById('practica-contenido');
+  let n=0;
+  niveles.forEach(nv=>{
+    const bloque=document.createElement('div');
+    bloque.innerHTML='<div class="nivel-titulo"><h3>'+escapar(nv.nivel)+'</h3><span class="etiqueta">'+nv.etiqueta+'</span></div>';
+    nv.problemas.forEach(p=>{
+      n++;
+      const div=document.createElement('div');
+      div.className='problema';
+      div.innerHTML=
+        '<p><strong>'+n+'. '+escapar(p.op)+'.</strong> '+escapar(p.e)+'</p>'+
+        '<div class="resp"><label for="r'+n+'">Mi respuesta:</label><input id="r'+n+'" type="number" inputmode="numeric"><div class="acciones"><button type="button">Comprobar</button></div></div>'+
+        '<div class="feedback" aria-live="polite"></div>'+
+        '<button type="button" class="ver">Ver solución</button>'+
+        '<div class="solucion" hidden><strong>Solución: '+p.r+'</strong><ol>'+p.pasos.map(s=>'<li>'+escapar(s)+'</li>').join('')+'</ol></div>';
+      const input=div.querySelector('input');
+      const fb=div.querySelector('.feedback');
+      const sol=div.querySelector('.solucion');
+      const verBtn=div.querySelector('.ver');
+      div.querySelector('.acciones button').addEventListener('click',()=>{
+        if(input.value==='')return;
+        if(Number(input.value)===p.r){
+          fb.className='feedback ok';fb.textContent='¡Muy bien! La respuesta es '+p.r+'.';
+        }else{
+          fb.className='feedback mal';fb.textContent='Casi. La respuesta correcta es '+p.r+'. Mira los pasos.';
+          sol.hidden=false;
+        }
+      });
+      verBtn.addEventListener('click',()=>{sol.hidden=!sol.hidden;verBtn.textContent=sol.hidden?'Ver solución':'Ocultar solución';});
+      bloque.appendChild(div);
+    });
+    cont.appendChild(bloque);
+  });
+})();
+</script>
+</body>
+</html>

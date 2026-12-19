@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglés con "Dai Dai" – Monográfico</title>
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#1d2433;--acc:#2e7d32;--bad:#c62828;--ok:#2e7d32;--muted:#5b6475}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181f;--card:#1f2430;--ink:#e9ecf3;--acc:#66bb6a;--bad:#ef9a9a;--ok:#81c784;--muted:#a3abbb}}
+:root[data-theme="dark"]{--bg:#15181f;--card:#1f2430;--ink:#e9ecf3;--acc:#66bb6a;--bad:#ef9a9a;--ok:#81c784;--muted:#a3abbb}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:1rem;text-align:center}
+h1{font-size:1.4rem;margin:.2rem 0}
+main{max-width:720px;margin:auto;padding:0 1rem 2rem}
+section{background:var(--card);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--acc)}
+.word{display:inline-block;background:var(--bg);border-radius:8px;padding:.3rem .6rem;margin:.2rem;font-weight:600}
+.word small{display:block;font-weight:400;color:var(--muted)}
+.opts button,.chips button,.btn{font:inherit;border:1px solid var(--acc);background:transparent;color:var(--ink);border-radius:8px;padding:.45rem .8rem;margin:.2rem;cursor:pointer}
+.opts button.sel,.chips button.sel{background:var(--acc);color:#fff}
+.btn{background:var(--acc);color:#fff}
+.q{margin:.6rem 0}
+.fb{margin-top:.4rem;font-weight:600}
+.ok{color:var(--ok)} .ko{color:var(--bad)}
+input.gap{font:inherit;width:9rem;padding:.3rem;border-radius:6px;border:1px solid var(--muted);background:var(--bg);color:var(--ink)}
+.note{font-size:.9rem;color:var(--muted)}
+.score{font-weight:700;text-align:center;margin-top:.5rem}
+</style>
+<style>.volver-btn{position:fixed;top:10px;left:10px;z-index:9999;padding:8px 14px;border-radius:999px;background:#fff;color:#182447;border:2px solid #182447;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}.volver-btn:hover,.volver-btn:focus-visible{background:#182447;color:#fff}@media print{.volver-btn{display:none}}</style></head>
+<body><a class="volver-btn" href="../index.html" aria-label="Volver al inicio">← Volver</a>
+<header>
+  <h1>🎶 Inglés con "Dai Dai" ⚽</h1>
+  <p class="note">Monográfico de vocabulario y comprensión a partir del tema oficial del Mundial 2026 (Shakira y Burna Boy).</p>
+</header>
+<main>
+
+<section>
+  <h2>1. Vocabulario clave</h2>
+  <p class="note">Escucha la canción en el vídeo oficial y fíjate en estas palabras. Los ejemplos son frases propias, no letra de la canción.</p>
+  <div id="vocab"></div>
+</section>
+
+<section>
+  <h2>2. Juego: une cada palabra con su significado</h2>
+  <div id="match"></div>
+  <p class="score" id="matchScore"></p>
+  <button class="btn" onclick="renderMatch()">Nueva ronda</button>
+</section>
+
+<section>
+  <h2>3. Completa la frase</h2>
+  <div id="fill"></div>
+  <button class="btn" onclick="checkFill()">Comprobar</button>
+  <button class="btn" onclick="renderFill()">Otras frases</button>
+</section>
+
+<section>
+  <h2>4. Elige la opción correcta</h2>
+  <div id="mc"></div>
+  <button class="btn" onclick="renderMC()">Otras preguntas</button>
+</section>
+
+<section>
+  <h2>5. Ordena las palabras</h2>
+  <p class="note">Toca las palabras en orden para formar la frase. Pulsa de nuevo una ficha para quitarla.</p>
+  <div id="order"></div>
+  <button class="btn" onclick="checkOrder()">Comprobar</button>
+  <button class="btn" onclick="renderOrder()">Otra frase</button>
+</section>
+
+<section>
+  <h2>6. Frase suelta: tradúcela</h2>
+  <p class="note">Escribe la traducción al español de esta frase original.</p>
+  <div id="loose"></div>
+  <button class="btn" onclick="checkLoose()">Comprobar</button>
+  <button class="btn" onclick="renderLoose()">Otra frase</button>
+</section>
+
+</main>
+<script>
+// ---- utilidades ----
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+
+// ---- datos ----
+const VOCAB = [
+  {w:"Let's go", t:"¡Vamos!", ex:"Let's go, team!"},
+  {w:"Come on", t:"¡Venga!", ex:"Come on, you can do it!"},
+  {w:"Goal", t:"Gol", ex:"What a goal!"},
+  {w:"Team", t:"Equipo", ex:"Our team is great."},
+  {w:"Fans", t:"Aficionados", ex:"The fans sing all night."},
+  {w:"Win", t:"Ganar", ex:"We want to win the cup."},
+  {w:"Dance", t:"Bailar", ex:"Let's dance together."},
+  {w:"Champion", t:"Campeón", ex:"She is a champion."},
+  {w:"Celebrate", t:"Celebrar", ex:"We celebrate the goal."},
+  {w:"World Cup", t:"Mundial", ex:"The World Cup is every four years."}
+];
+
+const MATCH_POOL = VOCAB.map(v => ({en: v.w, es: v.t}));
+
+const FILL = [
+  {s:"Let's ___, team!", a:"go", opts:["go","run","stop"]},
+  {s:"The ___ sing all night.", a:"fans", opts:["fans","goal","ball"]},
+  {s:"We want to ___ the cup.", a:"win", opts:["win","lose","eat"]},
+  {s:"What a ___!", a:"goal", opts:["goal","team","dance"]},
+  {s:"Come ___, you can do it!", a:"on", opts:["on","in","at"]},
+  {s:"Let's ___ together.", a:"dance", opts:["dance","sleep","read"]},
+  {s:"She is a ___.", a:"champion", opts:["champion","fan","coach"]},
+  {s:"We ___ the goal!", a:"celebrate", opts:["celebrate","forget","cry"]}
+];
+
+const MC = [
+  {q:"¿Qué significa «Come on»?", a:"¡Venga!", opts:["¡Venga!","Adiós","Lento"]},
+  {q:"¿Cómo se dice «Mundial»?", a:"World Cup", opts:["World Cup","Big Team","Happy Day"]},
+  {q:"¿Qué significa «fans»?", a:"Aficionados", opts:["Ventiladores","Aficionados","Jugadores"]},
+  {q:"¿Qué significa «to celebrate»?", a:"Celebrar", opts:["Llorar","Celebrar","Esperar"]},
+  {q:"Elige la traducción de «champion»", a:"Campeón", opts:["Campo","Campeón","Canción"]}
+];
+
+const ORDER = [
+  {words:["we","want","to","win","the","cup"], es:"Queremos ganar la copa."},
+  {words:["let's","dance","together"], es:"Bailemos juntos."},
+  {words:["the","fans","celebrate","the","goal"], es:"Los aficionados celebran el gol."},
+  {words:["our","team","is","great"], es:"Nuestro equipo es genial."}
+];
+
+// ---- 1. vocabulario ----
+$('vocab').innerHTML = VOCAB.map(v => `<span class="word">${v.w}<small>${v.t} · ${v.ex}</small></span>`).join('');
+
+// ---- 2. emparejar ----
+let matchSel = null, matchPairs = [];
+function renderMatch(){
+  matchSel = null;
+  const set = pick(MATCH_POOL, 5);
+  matchPairs = set;
+  const en = shuffle(set.map(p => p.en));
+  const es = shuffle(set.map(p => p.es));
+  $('match').innerHTML = `<div class="chips" id="mEn">${en.map(x=>`<button data-k="en" data-v="${x}">${x}</button>`).join('')}</div>
+  <div class="chips" id="mEs">${es.map(x=>`<button data-k="es" data-v="${x}">${x}</button>`).join('')}</div>`;
+  $('matchScore').textContent = '';
+  document.querySelectorAll('#match button').forEach(b => b.onclick = () => pickMatch(b));
+}
+function pickMatch(b){
+  if (b.disabled) return;
+  if (!matchSel){ matchSel = b; b.classList.add('sel'); return; }
+  if (matchSel.dataset.k === b.dataset.k){ matchSel.classList.remove('sel'); matchSel = b; b.classList.add('sel'); return; }
+  const en = matchSel.dataset.k === 'en' ? matchSel : b;
+  const es = matchSel.dataset.k === 'es' ? matchSel : b;
+  const ok = matchPairs.some(p => p.en === en.dataset.v && p.es === es.dataset.v);
+  if (ok){ [en,es].forEach(x => {x.disabled = true; x.classList.remove('sel'); x.style.opacity=.5;}); }
+  else {
+    const correct = matchPairs.find(p => p.en === en.dataset.v);
+    $('matchScore').innerHTML = `<span class="ko">No es correcto. "${en.dataset.v}" = ${correct.es}</span>`;
+    matchSel.classList.remove('sel');
+  }
+  matchSel = null;
+  if ([...document.querySelectorAll('#match button')].every(x => x.disabled))
+    $('matchScore').innerHTML = '<span class="ok">¡Muy bien! Has completado la ronda.</span>';
+}
+
+// ---- 3. rellenar huecos ----
+let fillCur = [];
+function renderFill(){
+  fillCur = pick(FILL, 4);
+  $('fill').innerHTML = fillCur.map((f,i)=>`<div class="q">${f.s.replace('___', `<input class="gap" id="g${i}" autocomplete="off" placeholder="?">`)}<div class="fb" id="f${i}"></div></div>`).join('');
+}
+function checkFill(){
+  fillCur.forEach((f,i)=>{
+    const v = $('g'+i).value.trim().toLowerCase();
+    const fb = $('f'+i);
+    if (v === f.a) fb.innerHTML = '<span class="ok">✔ Correcto</span>';
+    else fb.innerHTML = `<span class="ko">✘ La respuesta es: <b>${f.a}</b></span>`;
+  });
+}
+
+// ---- 4. opción múltiple ----
+let mcCur = [];
+function renderMC(){
+  mcCur = pick(MC, 3);
+  $('mc').innerHTML = mcCur.map((m,i)=>`<div class="q"><div>${m.q}</div><div class="opts" id="o${i}">${shuffle(m.opts).map(o=>`<button onclick="answerMC(${i}, this, '${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div><div class="fb" id="m${i}"></div></div>`).join('');
+}
+function answerMC(i, btn, val){
+  const m = mcCur[i];
+  const box = $('o'+i);
+  box.querySelectorAll('button').forEach(b => b.disabled = true);
+  btn.classList.add('sel');
+  $('m'+i).innerHTML = val === m.a ? '<span class="ok">✔ Correcto</span>' : `<span class="ko">✘ La respuesta es: <b>${m.a}</b></span>`;
+}
+
+// ---- 5. ordenar ----
+let ordCur = null, ordPicked = [], ordPool = [];
+function renderOrder(){
+  ordCur = ORDER[Math.floor(Math.random()*ORDER.length)];
+  ordPicked = [];
+  ordPool = shuffle(ordCur.words.map((w,i)=>({w,i})));
+  drawOrder();
+}
+function drawOrder(){
+  $('order').innerHTML = `<p><b>${ordCur.es}</b></p>
+    <div id="built" class="chips">${ordPicked.map((p,k)=>`<button class="sel" onclick="unpick(${k})">${p.w}</button>`).join('') || '<span class="note">(vacío)</span>'}</div>
+    <div class="chips">${ordPool.map((p,k)=>`<button onclick="pickW(${k})">${p.w}</button>`).join('')}</div>
+    <div class="fb" id="ordFb"></div>`;
+}
+function pickW(k){ ordPicked.push(ordPool.splice(k,1)[0]); drawOrder(); }
+function unpick(k){ ordPool.push(ordPicked.splice(k,1)[0]); drawOrder(); }
+function checkOrder(){
+  if (!ordCur) return;
+  const built = ordPicked.map(p=>p.w).join(' ');
+  const want = ordCur.words.join(' ');
+  $('ordFb').innerHTML = built === want ? '<span class="ok">✔ ¡Perfecto!</span>' : `<span class="ko">✘ El orden correcto es: <b>${want}</b></span>`;
+}
+
+// ---- arranque ----
+// ---- 6. frase suelta ----
+const LOOSE = [
+  {en:"The crowd is cheering for our team.", es:["la multitud anima a nuestro equipo","el público aplaude a nuestro equipo"]},
+  {en:"Put your hands up if you love football!", es:["¡levanta las manos si te gusta el fútbol!","¡pon las manos arriba si te encanta el fútbol!"]},
+  {en:"The players are running on the field.", es:["los jugadores corren por el campo"]},
+  {en:"We will celebrate until the morning.", es:["celebraremos hasta la mañana"]}
+];
+let looseCur = null;
+function renderLoose(){
+  looseCur = LOOSE[Math.floor(Math.random()*LOOSE.length)];
+  $('loose').innerHTML = `<p><b>${looseCur.en}</b></p><input id="looseIn" class="gap" style="width:100%" placeholder="Escribe tu traducción"><div class="fb" id="looseFb"></div>`;
+}
+function checkLoose(){
+  if (!looseCur) return;
+  const v = $('looseIn').value.trim().toLowerCase().replace(/[.!?¡¿]/g,'');
+  const ok = looseCur.es.some(t => v === t.toLowerCase().replace(/[.!?¡¿]/g,''));
+  $('looseFb').innerHTML = ok ? '<span class="ok">✔ Correcto</span>' : `<span class="ko">✘ Una traducción válida es: <b>${looseCur.es[0]}</b></span>`;
+}
+
+// ---- arranque ----
+renderMatch(); renderFill(); renderMC(); renderOrder(); renderLoose();
+</script>
+</body>
+</html>

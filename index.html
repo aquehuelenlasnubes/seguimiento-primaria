@@ -65,8 +65,8 @@ var norm=function(s){return String(s).toLowerCase().normalize("NFKD").replace(/[
 /* ---------- ASIGNATURAS ---------- */
 var PN=["Contenidos de estudio (en gallego)","Pruebas por tema"];
 var S=[
-{id:"mat",n:"Matemáticas",e:"🔢",p:["Webs de los temas 5 a 12"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Matemáticas · Tema 2 · Sumas y restas","mat_t2_sumas"],["Matemáticas · Tema 3 · La multiplicación","mat_t3_multiplicacion"],["Matemáticas · Tema 4 · Ángulos y polígonos","mat_t4_angulos_poligonos"],["La misión de los números","mat_basica_problemas"]]},
-{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"],["What time is it?","ing_basica_hora"],["English Numbers Lab","ing_basica_numeros"],["Pronoun Quest","ing_basica_pronombres"],["TV Time!","ing_tema2"]]},
+{id:"mat",n:"Matemáticas",e:"🔢",p:["Webs de los temas 5 a 12"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Matemáticas · Tema 2 · Sumas y restas","mat_t2_sumas"],["Matemáticas · Tema 3 · La multiplicación","mat_t3_multiplicacion"],["Matemáticas · Tema 4 · Ángulos y polígonos","mat_t4_angulos_poligonos"],["La misión de los números","mat_basica_problemas"],["Cómo resolver un problema","mat_como_resolver_problema"]]},
+{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"],["What time is it?","ing_basica_hora"],["English Numbers Lab","ing_basica_numeros"],["Pronoun Quest","ing_basica_pronombres"],["TV Time!","ing_tema2"],["Inglés con Dai Dai · Monográfico","ing_dai_dai"]]},
 {id:"len",n:"Lengua castellana",e:"📖",p:["Web del Tema 2 · ¡Te lo regalo! (aún sin enlazar)","Cuestionario con nota del Tema 1 y del Tema 2 (el Tema 1 solo tiene juegos)"],l:[["Lengua Castellana · Tema 1","8VLf3jqeU7V3m6Eymm2wq5"],["Aprendo Lengua · Primaria","6j7zCp4FGvCVukLc1pBoqE"],["Refuerzo de Lengua","LAs6Ddh19kzjTqdpDAaeS7"]]},
 {id:"gal",n:"Lingua galega",e:"🌿",p:["Temas seguintes (falta o índice do libro)"],l:[["Lingua galega · Temas 1 e 2","BBS46ZcgfbFF3i5r9LXmSF"]]},
 {id:"nat",n:"Naturais (en galego)",e:"🔬",p:PN,l:[]},
@@ -88,11 +88,13 @@ mat:[Tm("Tema 1 · Números de cuatro y de cinco cifras",["Números de cuatro y 
  Tm("Tema 10 · El tiempo y el dinero",["El reloj","Horas, minutos y segundos","Otras unidades de tiempo","Problemas con dinero","Comp. de números de 2 cifras","Calcular el doble","Hallar la mitad de decenas y centenas"],[]),
  Tm("Tema 11 · Longitud",["Unidades menores que el metro","Unidades mayores que el metro","Problemas con unidades de longitud","Comp. de números de 2 cifras","Calcular el doble","Calcular la mitad"],[]),
  Tm("Tema 12 · Capacidad y masa",["Unidades menores que el litro","Unidades mayores que el litro","Unidades menores que el gramo","Unidades mayores que el gramo","Comp. de números de 2 cifras","Multiplicar por 5","Dividir entre 5"],[]),
- Tm("Monográfico · Problemas · La misión de los números",["Elegir la operación","Resolver problemas","Completar la operación que falta"],["mat_basica_problemas"])],
+ Tm("Monográfico · Problemas · La misión de los números",["Elegir la operación","Resolver problemas","Completar la operación que falta"],["mat_basica_problemas"]),
+ Tm("Monográfico · Cómo resolver un problema",["Los cinco pasos","Un ejemplo resuelto","Práctica"],["mat_como_resolver_problema"])],
 ing:[Tm("Prueba de nivel · English Check",["Vocabulario básico","Gramática hasta 3.º","Comprensión lectora"],[],"ingn"),
  Tm("Go Far! 4 · Unit 1 · Super Sports",["Deportes (vocabulario)","Play, go o do","Good at / bad at","Mayúsculas en días y meses","Do you…? y respuestas cortas","Be a good sport"],["MTaSVwGbeZyHxqoBRAW1bb","8sBmedALaUzhnQU2WqwDNm"],"ingu"),
  Tm("English Basics Lab",["Verbos to be y have got (afirmativa, negativa y preguntas)","Colores","Partes del cuerpo","La hora (What time is it?)","Números del 1 al 100","Pronombres personales"],["PL3MU4xxapkQ1yqP6pTYE7","ing_basica_hora","ing_basica_numeros","ing_basica_pronombres"]),
- Tm("Tema 2 · TV Time!",["TV programmes (vocabulario)"],["ing_tema2"])],
+ Tm("Tema 2 · TV Time!",["TV programmes (vocabulario)"],["ing_tema2"]),
+ Tm("Monográfico · Dai Dai",["Vocabulario clave","Unir palabra y significado","Completar la frase","Elegir la opción correcta","Ordenar palabras","Traducir frases"],["ing_dai_dai"])],
 len:[Tm("Para empezar · La lengua que hablamos",[]),
  Tm("Tema 1 · En familia",["Campo semántico","Palabras agudas, llanas y esdrújulas","El sintagma nominal"],["8VLf3jqeU7V3m6Eymm2wq5"],0,"Los tres humanitos"),
  Tm("Tema 2 · ¡Te lo regalo!",["Campo léxico","Acentuación de palabras agudas","Los pronombres personales"],[],0,"El califa y el pastor"),
