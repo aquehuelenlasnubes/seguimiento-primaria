@@ -65,8 +65,8 @@ var norm=function(s){return String(s).toLowerCase().normalize("NFKD").replace(/[
 /* ---------- ASIGNATURAS ---------- */
 var PN=["Contenidos de estudio (en gallego)","Pruebas por tema"];
 var S=[
-{id:"mat",n:"Matemáticas",e:"🔢",p:["Temas 3 en adelante (falta el índice del libro)"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Matemáticas · Tema 2 · Sumas y restas","mat_t2_sumas"]]},
-{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"]]},
+{id:"mat",n:"Matemáticas",e:"🔢",p:["Webs de los temas 5 a 12"],l:[["Mates 4.º · Tema 1","ENoULFSosD5BBERasrEiFV"],["Monográfico · Números romanos","PShD7MAo9AcyiNL58PQoNG"],["Matemáticas · Tema 2 · Sumas y restas","mat_t2_sumas"],["Matemáticas · Tema 3 · La multiplicación","mat_t3_multiplicacion"],["Matemáticas · Tema 4 · Ángulos y polígonos","mat_t4_angulos_poligonos"],["La misión de los números","mat_basica_problemas"]]},
+{id:"ing",n:"Inglés",e:"🇬🇧",p:["Quiz de English Basics Lab (enlazado, aún sin integrar)"],l:[["English Basics Lab","PL3MU4xxapkQ1yqP6pTYE7"],["Super Sports · Capitán Guau y Pipo","MTaSVwGbeZyHxqoBRAW1bb"],["Super Sports · Go Far! 4 · Unit 1","8sBmedALaUzhnQU2WqwDNm"],["What time is it?","ing_basica_hora"],["English Numbers Lab","ing_basica_numeros"],["Pronoun Quest","ing_basica_pronombres"],["TV Time!","ing_tema2"]]},
 {id:"len",n:"Lengua castellana",e:"📖",p:["Web del Tema 2 · ¡Te lo regalo! (aún sin enlazar)","Cuestionario con nota del Tema 1 y del Tema 2 (el Tema 1 solo tiene juegos)"],l:[["Lengua Castellana · Tema 1","8VLf3jqeU7V3m6Eymm2wq5"],["Aprendo Lengua · Primaria","6j7zCp4FGvCVukLc1pBoqE"],["Refuerzo de Lengua","LAs6Ddh19kzjTqdpDAaeS7"]]},
 {id:"gal",n:"Lingua galega",e:"🌿",p:["Temas seguintes (falta o índice do libro)"],l:[["Lingua galega · Temas 1 e 2","BBS46ZcgfbFF3i5r9LXmSF"]]},
 {id:"nat",n:"Naturais (en galego)",e:"🔬",p:PN,l:[]},
@@ -75,13 +75,24 @@ var S=[
 /* ---------- TEMARIO ---------- */
 var Tm=function(t,c,l,k,r){return {t:t,c:c,l:l||[],k:k,r:r}};
 var X0={
-mat:[Tm("Tema 1 · Números de hasta cinco cifras",["Valor de las cifras (UM, DM)","Lectura y escritura","Descomposición","Comparar, anterior y posterior","Aproximaciones","Números ordinales","Números romanos","Problemas"],["ENoULFSosD5BBERasrEiFV"],"mat1"),
+mat:[Tm("Tema 1 · Números de cuatro y de cinco cifras",["Números de cuatro y de cinco cifras","Aproximaciones","Números ordinales","Números romanos","Complementarios del 10 y del 100","Sumar decenas y centenas","Restar decenas y centenas"],["ENoULFSosD5BBERasrEiFV"],"mat1"),
  Tm("Monográfico · Números romanos",["Lectura y escritura de números romanos"],["PShD7MAo9AcyiNL58PQoNG"]),
- Tm("Tema 2 · Sumas y restas",["Propiedad conmutativa","Propiedad asociativa","Operaciones combinadas","Estimar"],["mat_t2_sumas"]),
- Tm("Temas siguientes",[])],
+ Tm("Tema 2 · Sumas y restas",["Propiedades conmutativa y asociativa","Operaciones combinadas","Estimaciones de sumas y restas","Complementarios de centenas","Sumar decenas","Restar decenas"],["mat_t2_sumas"]),
+ Tm("Tema 3 · La multiplicación",["Multiplicación por números de 1 cifra","Estimación de productos","Multiplicación por números de 2 cifras","Propiedades de la multiplicación","Operaciones combinadas","Comp. de números de 1 cifra","Sumar 11","Restar 11"],["mat_t3_multiplicacion"]),
+ Tm("Tema 4 · Ángulos y polígonos",["Ángulos","Polígonos","Perímetro. Área con un cuadrado unidad","Clasificación de triángulos","Clasificación de cuadriláteros","Clasificación de paralelogramos","Comp. de números de 1 cifra","Sumar 21, 31...","Restar 21, 31..."],["mat_t4_angulos_poligonos"]),
+ Tm("Tema 5 · La división",["División exacta y división entera","Prueba de la división","Divisiones con ceros en el cociente","Problemas de varias operaciones","Comp. de números de 1 cifra","Sumar 9","Restar 9"],[]),
+ Tm("Tema 6 · Práctica de la división",["Divisiones con divisor de 2 cifras","Propiedad de la división","Operaciones combinadas","Complementarios de decenas","Sumar 19, 29...","Restar 19, 29..."],[]),
+ Tm("Tema 7 · Fracciones",["Fracciones","Fracción de un conjunto","Comparación de fracciones con la unidad","Comparación con igual denominador","Comparación con igual numerador","Fracción de un número","Comp. de números de 2 cifras","Multiplicar por 10, 100 y 1.000","Dividir entre 10, 100 y 1.000"],[]),
+ Tm("Tema 8 · Los cuerpos geométricos",["Prismas","Pirámides","Clasificación de prismas y pirámides","Cuerpos redondos","Comp. de números de 2 cifras","Multiplicar por decenas, centenas...","Dividir decenas, centenas..."],[]),
+ Tm("Tema 9 · Números decimales",["Unidades decimales","Números decimales","Comparación de números decimales","Suma de números decimales","Resta de números decimales","Comp. de números de 2 cifras","Calcular el doble","Hallar la mitad"],[]),
+ Tm("Tema 10 · El tiempo y el dinero",["El reloj","Horas, minutos y segundos","Otras unidades de tiempo","Problemas con dinero","Comp. de números de 2 cifras","Calcular el doble","Hallar la mitad de decenas y centenas"],[]),
+ Tm("Tema 11 · Longitud",["Unidades menores que el metro","Unidades mayores que el metro","Problemas con unidades de longitud","Comp. de números de 2 cifras","Calcular el doble","Calcular la mitad"],[]),
+ Tm("Tema 12 · Capacidad y masa",["Unidades menores que el litro","Unidades mayores que el litro","Unidades menores que el gramo","Unidades mayores que el gramo","Comp. de números de 2 cifras","Multiplicar por 5","Dividir entre 5"],[]),
+ Tm("Monográfico · Problemas · La misión de los números",["Elegir la operación","Resolver problemas","Completar la operación que falta"],["mat_basica_problemas"])],
 ing:[Tm("Prueba de nivel · English Check",["Vocabulario básico","Gramática hasta 3.º","Comprensión lectora"],[],"ingn"),
  Tm("Go Far! 4 · Unit 1 · Super Sports",["Deportes (vocabulario)","Play, go o do","Good at / bad at","Mayúsculas en días y meses","Do you…? y respuestas cortas","Be a good sport"],["MTaSVwGbeZyHxqoBRAW1bb","8sBmedALaUzhnQU2WqwDNm"],"ingu"),
- Tm("English Basics Lab",["Verbos to be y have got (afirmativa, negativa y preguntas)","Colores","Partes del cuerpo"],["PL3MU4xxapkQ1yqP6pTYE7"])],
+ Tm("English Basics Lab",["Verbos to be y have got (afirmativa, negativa y preguntas)","Colores","Partes del cuerpo","La hora (What time is it?)","Números del 1 al 100","Pronombres personales"],["PL3MU4xxapkQ1yqP6pTYE7","ing_basica_hora","ing_basica_numeros","ing_basica_pronombres"]),
+ Tm("Tema 2 · TV Time!",["TV programmes (vocabulario)"],["ing_tema2"])],
 len:[Tm("Para empezar · La lengua que hablamos",[]),
  Tm("Tema 1 · En familia",["Campo semántico","Palabras agudas, llanas y esdrújulas","El sintagma nominal"],["8VLf3jqeU7V3m6Eymm2wq5"],0,"Los tres humanitos"),
  Tm("Tema 2 · ¡Te lo regalo!",["Campo léxico","Acentuación de palabras agudas","Los pronombres personales"],[],0,"El califa y el pastor"),
@@ -113,7 +124,7 @@ nat:[Tm("Proba de nivel de Naturais",["15 preguntas · de 1.º a 3.º · uns 10 
  Tm("Tema 4 · Producimos de forma responsable?",["Actividades produtivas","Transformación do medio","Consumo responsable"]),
  Tm("Tema 5 · Coñecemos a Prehistoria",["Paleolítico","Neolítico","Idade dos Metais","Arte da Prehistoria"]),
  Tm("Tema 6 · O mundo na Idade Antiga",["Grecia e Roma","Chegada dos romanos","Vida romana"])]};
-function ml(id){return "material/"+id+".html"}
+function ml(id){return "material/"+id.toLowerCase()+".html"}
 function tema(id){var xs=X0[id];return "<h2>Temario</h2>"+(xs.length?xs.map(function(x){var ok=x.l.length;return '<div class="card"><div class="top"><b>'+E(x.t)+'</b></div>'+(x.r?'<p class="mu">Lectura: '+E(x.r)+"</p>":"")+(x.c.length?"<ul>"+x.c.map(function(c){return "<li>"+E(c)+"</li>"}).join("")+"</ul>":"")+(ok||x.k?"<p>"+x.l.map(function(m,i){return '<a href="'+ml(m)+'" target="_blank" rel="noopener noreferrer">📘 '+(x.l.length>1?"Material "+(i+1):"Abrir material")+"</a>"}).join(" · ")+(x.k?(ok?" ":"")+'<button class="btn" data-a="start" data-id="'+x.k+'">Hacer prueba</button>':"")+"</p>":"")+"</div>"}).join(""):'<p class="mu">Sin temario todavía: pásame el índice del libro y lo añado.</p>')}
 
 /* ---------- PRUEBAS REUTILIZADAS ---------- */
